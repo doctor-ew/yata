@@ -1,3 +1,4 @@
+import {createSourceHealth, recoveryPlayback, HEALTH_TTL} from './source-health.mjs';
 import{applyChannelRegistry,catalogChannels}from'./channels.mjs';
 import{defaultChannelRegistry}from'./channel-registry.mjs';
 import{RELEASES}from'./release-notes.mjs';
@@ -43,6 +44,7 @@ import { parseSourceUrl, parseDuration, importArchive, validateCatalog, parseCat
   readCatalog, buildSchedule, schedulePosition, stationSource, timeLabel, MAX_IMPORT_BYTES, COMMERCIAL_SHOW_ID, STORAGE_KEY } from './domain.mjs';
 import { createVideoSession, createYouTubeSession } from './players.mjs';
 
+const sourceHealth = createSourceHealth();
 initializeAppearance();
 initializeAnalytics();
 const analytics=getAnalytics(),watchTracker=createWatchTracker({record:(...args)=>analytics.record(...args)});let watchDimensions=null,analyticsPlayFailure=-1;
@@ -414,7 +416,7 @@ function openShow(showId, preserveFilters = false) {
     }));
   }
   const filtered = browseEpisodes(show, {query: $('episode-search').value, season: $('episode-season').value});
-  $('show-episode-count').textContent = `${filtered.length} of ${show.episodes.length} available items. Collections and VHS recordings may contain more than one story.`;
+  $('show-episode-count').textContent = `${filtered.length} of ${show.episodes.length} listed items. Collections and VHS recordings may contain more than one story.`;
   const rows = filtered.map(e => {
     const row = element('article', null, 'episode-row');
     row.append(element('h3', e.title), element('p', episodeDetail(e, show.id === MOVIE_SHOW_ID), 'episode-meta'));
@@ -434,7 +436,7 @@ function openShow(showId, preserveFilters = false) {
       },'text-button'));
     }
     row.append(sources);
-    const statuses = e.sources.map(s => `${providerName[s.provider]}: ${parseSourceUrl(s.url).kind === 'external' ? `opens on ${providerName[s.provider]}` : s.availability === 'verified' ? 'source checked; availability may change' : 'playback not checked'}`);
+    const statuses = e.sources.map(s => `${providerName[s.provider]}: ${parseSourceUrl(s.url).kind === 'external' ? `opens on ${providerName[s.provider]}` : sourceHealth.blocked(s) ? 'temporarily unavailable; Retry can recheck' : s.availability === 'verified' ? 'source checked; availability may change' : 'playback not checked'}`);
     row.append(element('p', statuses.join(' · ') || 'No sources attached', 'episode-meta'));
     const tools = element('div', null, 'episode-tools');
     const shareSource = stationSource(e) || e.sources[0];
@@ -517,7 +519,7 @@ function playerError(message, generation) {
   $('playback-state').textContent = 'PLAYBACK NEEDS ATTENTION';
 }
 
-function playEpisode(show, episode, source, offset = 0, mode = 'start', queueMode = mode === 'live' ? 'station' : 'show', queuePosition = null, autoPlay = true) {
+async function playEpisode(show, episode, source, offset = 0, mode = 'start', queueMode = mode === 'live' ? 'station' : 'show', queuePosition = null, autoPlay = true, recoveryAttempts = 0) {
   if(!ownerMode&&!publicCatalogReady)return;
   stopPlayer();
   const generation = playerGeneration;
@@ -550,8 +552,24 @@ function playEpisode(show, episode, source, offset = 0, mode = 'start', queueMod
       renderGuide(); renderLibrary();
     }
   };
+  let recovering = false;
+  const recover = message => {
+    if (generation !== playerGeneration || recovering) return;
+    recovering = true;
+    sourceHealth.fail(source);
+    const next = recoveryAttempts < 3 && autoPlay ? recoveryPlayback(catalog, active, sourceHealth) : null;
+    if (!next) { playerError(`${message} No automatic fallback remains. Retry or choose another episode.`, generation); return; }
+    notify(next.sameEpisode ? 'Trying another source for this episode.' : 'Source unavailable. Skipping to the next playable episode.');
+    void playEpisode(next.show, next.episode, next.source, next.sameEpisode ? (session?.getState?.().currentTime || offset) : 0,
+      'start', queueMode, next.queuePosition, autoPlay, recoveryAttempts + 1);
+  };
   const ended = () => { if (generation === playerGeneration){sampleWatch();advance(false);} };
-  const error = message => playerError(message, generation);
+  const error = (message, detail) => { if (!recovering) { if (detail?.kind === 'source') recover(message); else playerError(message, generation); } };
+  if (source.provider === 'archive') {
+    await sourceHealth.check(source);
+    if (generation !== playerGeneration) return;
+    if (sourceHealth.blocked(source)) { recover('This Archive source is currently unavailable.'); return; }
+  }
   if (source.provider === 'archive') {
     const video = element('video'); video.controls = true; video.playsInline = true; video.preload = 'metadata';
     video.setAttribute('aria-label', `${show.title}: ${episode.title}`);
@@ -562,8 +580,8 @@ function playEpisode(show, episode, source, offset = 0, mode = 'start', queueMod
     for(const event of ['canplay','loadeddata','pause'])video.addEventListener(event,()=>{if(generation===playerGeneration)showTuningStatic(false);});
     video.addEventListener('seeked',()=>{if(generation===playerGeneration)playbackLifecycle.save();});
     video.addEventListener('loadedmetadata',()=>{if(generation===playerGeneration&&!autoPlay){showTuningStatic(false);$('playback-state').textContent='PAUSED';}});
-    video.addEventListener('playing', () => { if (generation === playerGeneration) { showTuningStatic(false);$('playback-state').textContent = 'PLAYING · ARCHIVE'; $('player-error').hidden = true; } });
-    video.addEventListener('pause', () => { if (generation === playerGeneration){playbackLifecycle.save();markTimeShift();$('playback-state').textContent = 'PAUSED';} });
+    video.addEventListener('playing', () => { if (generation === playerGeneration) { recoveryAttempts = 0; showTuningStatic(false);$('playback-state').textContent = 'PLAYING · ARCHIVE'; $('player-error').hidden = true; } });
+    video.addEventListener('pause', () => { if (generation === playerGeneration && !recovering){playbackLifecycle.save();markTimeShift();$('playback-state').textContent = 'PAUSED';} });
     episodeInformation.show(show,episode,source,video);
     if(autoPlay)session.play();
   } else if (source.provider === 'youtube') {
@@ -573,7 +591,7 @@ function playEpisode(show, episode, source, offset = 0, mode = 'start', queueMod
       onState: state => {
         if (generation !== playerGeneration) return;
         showTuningStatic(state===3);sampleWatch(); document.dispatchEvent(new Event('yata:playback-state'));
-        if (state === 1) { $('playback-state').textContent = 'PLAYING · YOUTUBE'; $('player-error').hidden = true; }
+        if (state === 1) { recoveryAttempts = 0; $('playback-state').textContent = 'PLAYING · YOUTUBE'; $('player-error').hidden = true; }
         if (state === 2){playbackLifecycle.save();markTimeShift();$('playback-state').textContent = 'PAUSED';}
         if (state === 3) $('playback-state').textContent = 'BUFFERING';
       } });
@@ -776,7 +794,7 @@ $('retry').addEventListener('click', () => {
   if (!active) return;
   const show = catalog.shows.find(s => s.id === active.showId), episode = show?.episodes.find(e => e.id === active.episodeId);
   const source = episode?.sources.find(s => s.id === active.sourceId);
-  if (source) playEpisode(show, episode, source, active.offset, active.mode, active.queueMode, active.queuePosition);
+  if (source) { sourceHealth.retry(source); void playEpisode(show, episode, source, active.offset, active.mode, active.queueMode, active.queuePosition); }
 });
 $('bumpers').addEventListener('change', async () => {
   const enabled = $('bumpers').checked;
@@ -1188,3 +1206,11 @@ function showPublicCatalogError(error){
   $('public-catalog-message').textContent=`The shared catalog could not be loaded: ${error.message} Your previous browser draft is unchanged.`;
   $('retry-shared-catalog').hidden=false;$('public-catalog-state').hidden=false;
 }
+
+// Revalidate the active Archive collection while visible; cached failures expire.
+setInterval(() => {
+  if (document.hidden || !active) return;
+  const episode = catalog.shows.find(s => s.id === active.showId)?.episodes.find(e => e.id === active.episodeId);
+  const source = episode?.sources.find(s => s.id === active.sourceId);
+  if (source?.provider === 'archive') void sourceHealth.check(source);
+}, HEALTH_TTL);

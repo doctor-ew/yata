@@ -70,3 +70,19 @@ test('YouTube video advancement happens once and loader failures are actionable'
   await failed.ready; assert.equal(error, 'offline');
 });
 test('repeated metadata after an iOS interruption never rewinds to the original offset',async()=>{const v=new FakeVideo(),s=createVideoSession(v,{url:'https://archive.org/download/sample/a.mp4',offset:10});v.dispatchEvent(new Event('loadedmetadata'));v.currentTime=67;s.pause();v.dispatchEvent(new Event('loadedmetadata'));assert.equal(v.currentTime,67);await s.play();assert.equal(v.currentTime,67);s.dispose();});
+
+test('autoplay denial is distinct from a source failure for automatic recovery', async () => {
+  const video=new FakeVideo(),details=[];
+  video.play=()=>Promise.reject(new Error('gesture required'));
+  const session=createVideoSession(video,{url:'https://archive.org/download/sample/a.mp4',onError:(_message,detail)=>details.push(detail)});
+  await session.play();video.dispatchEvent(new Event('error'));
+  assert.deepEqual(details,[undefined,{kind:'source'}]);session.dispose();
+});
+
+test('a source that never loads times out, while disposal cancels recovery', async () => {
+  const video=new FakeVideo(),errors=[];
+  const session=createVideoSession(video,{url:'https://archive.org/download/sample/a.mp4',loadTimeoutMs:5,onError:(_m,d)=>errors.push(d)});
+  await session.play();await new Promise(r=>setTimeout(r,15));assert.deepEqual(errors,[{kind:'source'}]);session.dispose();
+  const other=createVideoSession(new FakeVideo(),{url:'https://archive.org/download/sample/b.mp4',loadTimeoutMs:5,onError:assert.fail});
+  await other.play();other.dispose();await new Promise(r=>setTimeout(r,15));
+});

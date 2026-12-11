@@ -2,6 +2,11 @@
 
 User-visible changes to YATA web, Android and Arcade. Versioned dates use GitHub release publication dates in UTC. Early web milestones are backfilled from repository history. Android downloads are debug-signed sideload prereleases; iOS/TestFlight is not released. Media availability can change.
 
+## Unreleased
+
+- Archive source-health checks retain episode listings while skipping collections confirmed unavailable. Playback tries an alternative source or the next episode, with bounded recovery and explicit Retry. Temporary metadata failures and autoplay restrictions do not mark collections removed.
+- Added a read-only published-catalog source-health audit command.
+
 ## 0.8.22 — 2026-11-20
 
 - Channel 11 is Game Shows: 20 existing vintage game-show collections have their own lineup. Nickelodeon game shows stay on Nick.

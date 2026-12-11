@@ -1,18 +1,19 @@
 import { seekPosition } from './transport.mjs';
 import { parseSourceUrl } from './domain.mjs';
 
-export function createVideoSession(video, { url, offset = 0, onEnd = () => {}, onVerified = () => {}, onError = () => {} }) {
-  let disposed = false, ended = false, metadataReady = false, failed = false, initialSeekApplied = false;
+export function createVideoSession(video, { url, offset = 0, onEnd = () => {}, onVerified = () => {}, onError = () => {}, loadTimeoutMs = 20000 }) {
+  let disposed = false, ended = false, metadataReady = false, failed = false, initialSeekApplied = false, loadTimer;
+  const clearLoadTimer = () => clearTimeout(loadTimer);
   const metadata = () => {
     if (disposed) return;
-    metadataReady = true; failed = false;
+    clearLoadTimer(); metadataReady = true; failed = false;
     if (Number.isFinite(video.duration) && video.duration > 0) {
       if(!initialSeekApplied){video.currentTime = Math.max(0, Math.min(offset, Math.max(0, video.duration - 0.1)));initialSeekApplied=true;}
       onVerified(video.duration);
     }
   };
   const finish = () => { if (!disposed && !ended) { ended = true; onEnd(); } };
-  const error = () => { failed = true; if (!disposed) onError('This video could not be loaded. Retry, skip, or open the original source.'); };
+  const error = () => { clearLoadTimer(); failed = true; if (!disposed) onError('This video could not be loaded. Retry, skip, or open the original source.', {kind: 'source'}); };
   video.addEventListener('loadedmetadata', metadata);
   video.addEventListener('ended', finish);
   video.addEventListener('error', error);
@@ -20,8 +21,11 @@ export function createVideoSession(video, { url, offset = 0, onEnd = () => {}, o
   return {
     async play() {
       if (disposed) return;
+      if (!metadataReady && !failed && !loadTimer) loadTimer = setTimeout(() => {
+        if (!disposed && !metadataReady) { failed = true; onError('This video took too long to load.', {kind: 'source'}); }
+      }, loadTimeoutMs);
       try { await video.play(); }
-      catch { if (!disposed) onError('Playback needs your click. Use the player’s Play control, or Retry.'); }
+      catch { clearLoadTimer(); if (!disposed) onError('Playback needs your click. Use the player’s Play control, or Retry.'); }
     },
     pause() { if (!disposed) video.pause(); },
     getState() { return { ready: !disposed && metadataReady && !failed, currentTime: Number(video.currentTime) || 0,
@@ -36,7 +40,7 @@ export function createVideoSession(video, { url, offset = 0, onEnd = () => {}, o
     setMuted(value) { if (!disposed) video.muted = !!value; },
     dispose() {
       if (disposed) return;
-      disposed = true;
+      disposed = true; clearLoadTimer();
       video.removeEventListener('loadedmetadata', metadata);
       video.removeEventListener('ended', finish);
       video.removeEventListener('error', error);
@@ -94,7 +98,7 @@ export function createYouTubeSession(host, { source, offset = 0, origin = global
       events: {
         onReady: safe(event => { playerReady = true; event.target.playVideo(); }),
         onAutoplayBlocked: safe(() => onError('YouTube needs a click. Press Play in the embedded player.')),
-        onError: safe(event => { failed = true; onError(YOUTUBE_ERRORS[event.data] || 'YouTube playback failed. Retry or open the original source.'); }),
+        onError: safe(event => { failed = true; onError(YOUTUBE_ERRORS[event.data] || 'YouTube playback failed. Retry or open the original source.', {kind: [100, 101, 150].includes(event.data) ? 'source' : 'player'}); }),
         onStateChange: safe(event => {
           onState(event.data);
           if (event.data === 1) {
