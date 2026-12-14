@@ -1,0 +1,7 @@
+{
+  "scope": "Exact text equality plus model/dimension validation from staged snapshot",
+  "results": {
+    "reused": 4191,
+    "new-text": 95
+  }
+}

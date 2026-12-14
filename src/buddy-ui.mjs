@@ -109,7 +109,7 @@ export function mountBuddy({getCatalog=()=>({shows:[],settings:{}}),isReady=()=>
   const matched=catalogBuddyEvidence(result,getCatalog());picks.replaceChildren();
   if(!matched.length)return;
   picks.append(node('p','Episode-summary sources · may contain spoilers'));
-  for(const item of matched){const row=node('div',null,'buddy-evidence'),link=node('a',`${item.showTitle} · ${item.episodeTitle} — TVmaze`);link.href=item.sourceUrl;link.target='_blank';link.rel='noopener noreferrer';row.append(link);
+  for(const item of matched){const row=node('div',null,'buddy-evidence'),link=node('a',`${item.showTitle} · ${item.episodeTitle} — ${item.provider}`);link.href=item.sourceUrl;link.target='_blank';link.rel='noopener noreferrer';row.append(link);if(item.provider==='Wikipedia'){const license=node('a','CC BY-SA 4.0 · adapted');license.href='https://creativecommons.org/licenses/by-sa/4.0/';license.target='_blank';license.rel='noopener noreferrer';row.append(license);}
    if(onPlayEvidence)row.append(button('Play this episode',async()=>{const current=catalogBuddyEvidence({answer:'Source',retrieval:{status:'ok',results:[item]}},getCatalog())[0];if(!current){status.textContent='That checked episode is no longer available.';return;}try{if(await onPlayEvidence({showId:current.showId,episodeId:current.episodeId,sourceId:current.sourceId})){panel.close();}else status.textContent='That episode could not be played.';}catch(error){status.textContent=error.message;}}));
    picks.append(row);
   }

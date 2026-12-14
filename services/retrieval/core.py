@@ -49,14 +49,21 @@ def validate_corpus(raw):
             raise ValueError('Inconsistent evidence text')
         url = urlsplit(doc.get('sourceUrl', ''))
         match = doc.get('match', {})
-        if (doc.get('provider') != 'TVmaze' or doc.get('license') != 'CC BY-SA'
-                or url.scheme != 'https' or url.netloc != 'www.tvmaze.com'
-                or not re.fullmatch(r'/episodes/[1-9][0-9]*/[^/]+', url.path)
-                or type(match.get('providerEpisodeId')) is not int
-                or not url.path.startswith(f"/episodes/{match['providerEpisodeId']}/")
-                or match.get('providerSeason') != doc['season']
-                or type(match.get('providerNumber')) is not int or match['providerNumber'] < 1
-                or (match.get('providerNumber') != doc['number'] and match.get('method') != 'canonical-title-numbering-variant')):
+        tvmaze = (doc.get('provider') == 'TVmaze' and doc.get('license') == 'CC BY-SA'
+                  and url.scheme == 'https' and url.netloc == 'www.tvmaze.com'
+                  and re.fullmatch(r'/episodes/[1-9][0-9]*/[^/]+', url.path)
+                  and type(match.get('providerEpisodeId')) is int
+                  and url.path.startswith(f"/episodes/{match['providerEpisodeId']}/")
+                  and match.get('providerSeason') == doc['season']
+                  and type(match.get('providerNumber')) is int and match['providerNumber'] > 0
+                  and (match.get('providerNumber') == doc['number'] or match.get('method') == 'canonical-title-numbering-variant'))
+        wikipedia = (doc.get('provider') == 'Wikipedia' and doc.get('license') == 'CC BY-SA 4.0'
+                     and re.fullmatch(r'https://en\.wikipedia\.org/w/index\.php\?title=List_of_G\.I\._Joe:_A_Real_American_Hero_episodes&oldid=[1-9][0-9]*#ep[1-9][0-9]*', doc.get('sourceUrl', ''))
+                     and doc.get('showId') == 'gi-joe' and match.get('method') == 'reviewed-episode-crosswalk'
+                     and str(match.get('sourceRevision')) == url.query.split('oldid=')[-1]
+                     and match.get('sourceAnchor') == url.fragment
+                     and match.get('providerSeason') == doc['season'] and match.get('providerNumber') == doc['number'])
+        if not (tvmaze or wikipedia):
             raise ValueError('Unverified provider mapping')
         record = {k: v for k, v in doc.items() if k not in ('evidenceId', 'fetchedAt')}
         if digest(canonical_bytes(record)) != doc['evidenceId']:
@@ -79,18 +86,21 @@ def validate_query(event):
 
 def words(value):
     text = unicodedata.normalize('NFKD', value).encode('ascii', 'ignore').decode().lower()
+    text = re.sub(r'\b(?:[a-z]\.){2,}', lambda m: m.group().replace('.', ''), text)
     return re.findall(r'[a-z0-9]+', text)
 
 
+STOP_WORDS = set('a an and are as at be being by do does episode everyone find for from has have he her his i in into is it its me my of on one or our she that the their them then there these they this those to was were what when where which who with you looking remember'.split())
+
+
 def lexical_results(documents, query):
-    tokens = set(words(query))
-    if not tokens:
-        return []
+    tokens = set(words(query)) - STOP_WORDS
+    rows = [(doc, set(words(doc['episodeTitle'])), set(words(doc['summary']))) for doc in documents]
+    frequencies = Counter(word for _, title, summary in rows for word in title | summary)
+    weights = {word: math.log(1 + len(documents) / (1 + frequencies[word])) for word in tokens}
     ranked = []
-    for doc in documents:
-        title = set(words(doc['showTitle'] + ' ' + doc['episodeTitle']))
-        summary = set(words(doc['summary']))
-        score = len(tokens & title) * 2 + len(tokens & summary)
+    for doc, title, summary in rows:
+        score = sum(weights[w] * 2 for w in tokens & title) + sum(weights[w] for w in tokens & summary)
         if score:
             ranked.append((score, doc['evidenceId']))
     return [eid for _, eid in sorted(ranked, key=lambda x: (-x[0], x[1]))]
@@ -118,14 +128,18 @@ def semantic_candidates(raw, documents=None, query=''):
         return []
     rows = [r for r in raw if isinstance(r, dict) and HEX.fullmatch(str(r.get('evidenceId', '')))
             and type(r.get('distance')) in (int, float) and math.isfinite(r['distance']) and 0 <= r['distance'] <= 2]
+    documents = documents or {}
+    scoped = named_series_documents(list(documents.values()), query) if documents and all('showTitle' in d for d in documents.values()) else []
+    if scoped:
+        documents = {d['evidenceId']: d for d in scoped}
+        rows = [r for r in rows if r['evidenceId'] in documents]
     rows.sort(key=lambda r: r['distance'])
     if not rows or rows[0]['distance'] > 0.85:
         return []
-    # Near ties need independent rare-word corroboration, not a forced nearest-neighbor answer.
-    if len(rows) > 1 and rows[1]['distance'] - rows[0]['distance'] < 0.035:
-        documents = documents or {}
+    # Named-series matches and near ties need plot-word corroboration, not just a related title.
+    if scoped or (len(rows) > 1 and rows[1]['distance'] - rows[0]['distance'] < 0.035):
         stop = set('a an and are as at be being by do does episode everyone find for from has have he her his i in into is it its me my of on one or our she that the their them then there these they this those to was were what when where which who with you'.split())
-        terms = {eid: set(words(doc['text'])) - stop for eid, doc in documents.items()}
+        terms = {eid: set(words(doc['text'])) - stop - set(words(doc.get('showTitle', ''))) for eid, doc in documents.items()}
         frequencies = Counter(word for tokens in terms.values() for word in tokens)
         rare = {word for word in set(words(query)) - stop if 0 < frequencies[word] <= max(2, len(documents) // 10)}
         return [r['evidenceId'] for r in rows if r['distance'] <= rows[0]['distance'] + 0.12
@@ -156,21 +170,37 @@ def document_reservation(text):
         raise ValueError('Invalid embedding text')
     return max(1, math.ceil(len(text.encode('utf-8')) / 40))
 
+def series_aliases(title):
+    title = re.sub(r'\s*\(\d{4}[^)]*\)\s*$', '', title)
+    title = re.sub(r'^the\s+', '', title, flags=re.I)
+    return {' '.join(words(t)) for t in [title, title.split(':', 1)[0]] if len(' '.join(words(t))) >= 4}
+
+
 def named_series_documents(documents, query):
-    """Derive series scope solely from current corpus titles, never fixed aliases."""
-    phrase = ' ' + ' '.join(words(re.sub(r'\s*\(\d{4}[^)]*\)\s*$', '', query))) + ' '
+    """Scope by corpus titles and their subtitle-free primary names; no invented IDs."""
+    phrase = ' ' + ' '.join(words(query)) + ' '
     names = {}
     for doc in documents:
-        title = re.sub(r'\s*\(\d{4}[^)]*\)\s*$', '', doc['showTitle'])
-        title = re.sub(r'^the\s+', '', title, flags=re.I)
-        key = ' '.join(words(title))
-        if len(key) >= 4 and ' ' + key + ' ' in phrase:
-            names[doc['showId']] = len(key)
+        for key in series_aliases(doc['showTitle']):
+            if ' ' + key + ' ' in phrase:
+                names[doc['showId']] = max(names.get(doc['showId'], 0), len(key))
     if not names:
         return []
     longest = max(names.values())
-    selected = {key for key, length in names.items() if length == longest}
-    return [doc for doc in documents if doc['showId'] in selected]
+    return [doc for doc in documents if names.get(doc['showId']) == longest]
+
+
+def story_query(documents, query):
+    """Remove request boilerplate and an explicit series name from vector input."""
+    scoped = named_series_documents(documents, query)
+    if not scoped:
+        return query
+    phrase = ' ' + ' '.join(words(query)) + ' '
+    for alias in sorted({a for d in scoped for a in series_aliases(d['showTitle'])}, key=len, reverse=True):
+        phrase = phrase.replace(' ' + alias + ' ', ' ')
+    terms = [w for w in phrase.split() if w not in STOP_WORDS]
+    return ' '.join(terms) if len(terms) >= 2 else query
+
 
 def jev_candidates(documents, query, maximum=40):
     """A bounded shortlist; explicit series are scoped before lexical ranking."""
@@ -180,9 +210,8 @@ def jev_candidates(documents, query, maximum=40):
     ordered = [by_id[eid] for eid in ranked if eid in by_id]
     seen = {doc['evidenceId'] for doc in ordered}
     ordered += [doc for doc in scope if doc['evidenceId'] not in seen]
-    # Keep all named-series episodes when they fit the provider's bounded state.
-    named = bool(named_series_documents(documents, query))
-    cap = 100 if named else maximum
+    # Keep the ranked state within the buddy's latency budget, including named series.
+    cap = min(maximum, 40)
     from jev import request_body
     output = []
     for doc in ordered[:cap]:

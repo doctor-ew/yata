@@ -20,3 +20,9 @@ test('named-series searches label alternatives instead of claiming an exact matc
  const result=normalizeBuddyConversation(fixture());result.answer='Play Street Hawk';result.retrieval.results[0].showId='street-hawk';const scoped=scopeEpisodeConversation(result,[{id:'knight-rider',title:'Knight Rider'}]);assert.equal(scoped.retrieval.results.length,1);assert.match(scoped.answer,/alternatives from other shows/);assert.doesNotMatch(scoped.answer,/Street Hawk/);assert.match(scoped.answer,/Playback has not changed/);
  result.retrieval.results[0].showId='knight-rider';assert.equal(scopeEpisodeConversation(result,[{id:'knight-rider',title:'Knight Rider'}]),result);assert.equal(scopeEpisodeConversation(result,[]),result);
 });
+
+test('reviewed G.I. Joe Wikipedia revisions retain citations; other hosts and injected parameters fail closed',()=>{
+ const x=fixture(),r=x.retrieval.results[0];Object.assign(r,{showId:'gi-joe',provider:'Wikipedia',license:'CC BY-SA 4.0',sourceUrl:'https://en.wikipedia.org/w/index.php?title=List_of_G.I._Joe:_A_Real_American_Hero_episodes&oldid=1381928546#ep39'});
+ assert.equal(normalizeBuddyConversation(x).retrieval.results[0].provider,'Wikipedia');
+ for(const change of [{showId:'other'},{license:'CC0'},{sourceUrl:r.sourceUrl.replace('en.wikipedia.org','evil.example')},{sourceUrl:r.sourceUrl+'&x=1'},{sourceUrl:r.sourceUrl.replace('oldid=1381928546','oldid=bad')}]){const copy=structuredClone(x);Object.assign(copy.retrieval.results[0],change);assert.equal(normalizeBuddyConversation(copy).retrieval.results.length,0);}
+});

@@ -1,0 +1,15 @@
+{
+  "nodeTests": {
+    "passed": 317,
+    "failed": 0
+  },
+  "pythonTests": {
+    "passed": 55,
+    "failed": 0
+  },
+  "syntaxChecks": "npm run check passed",
+  "backendOverlayChecks": "Only episodeRetrieval.js changed; valid Wikipedia evidence accepted, wrong host rejected",
+  "publicWebHashes": "4 of 4 matched",
+  "nativePackagesRebuilt": false,
+  "audioLanguageFullyReviewed": false
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "manifest": "data/published-catalog-v3-manifest.json",
+    "revision": "42d8a7a9fa6fd43f2fe5fee1bbca479b69143d78be0ee4adb75315da39e57221",
+    "verifiedFirstYouTube": 95,
+    "archiveUnchecked": 95
+  },
+  {
+    "manifest": "data/published-catalog-v2-manifest.json",
+    "revision": "3818a58ce0f8ba17e9c37f53fa3be3b841df70d9304b1b5abc31a439449e7fd8",
+    "verifiedFirstYouTube": 95,
+    "archiveUnchecked": 95
+  }
+]

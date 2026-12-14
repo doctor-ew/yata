@@ -1,0 +1,532 @@
+{
+  "method": "Source-aware developer fixtures, not blind validation",
+  "results": [
+    {
+      "case": "viper",
+      "query": "Find the G.I. Joe episode where Barbecue gets mysterious phone calls from the Viper",
+      "strategy": "hybrid",
+      "expectedEpisodeId": "episode-2470",
+      "elapsedSeconds": 11.32,
+      "response": {
+        "status": "ok",
+        "version": 1,
+        "catalogRevision": "42d8a7a9fa6fd43f2fe5fee1bbca479b69143d78be0ee4adb75315da39e57221",
+        "corpusRevision": "23fa611ef05027b01ac4fde09b96b0e8250ae9a512c1d8ecc54dc1466a45a8b1",
+        "searchKind": "cached-hybrid",
+        "degraded": false,
+        "results": [
+          {
+            "evidenceId": "7ca6e2c6b67f6ff7a84c0959defda1672c69e404c454dcca008e13f9ff0e2362",
+            "showId": "gi-joe",
+            "episodeId": "episode-2470",
+            "sourceId": "youtube-0FsegbfG1qU",
+            "showTitle": "G.I. Joe: A Real American Hero",
+            "episodeTitle": "The Viper is Coming",
+            "season": 1,
+            "number": 39,
+            "provider": "Wikipedia",
+            "sourceUrl": "https://en.wikipedia.org/w/index.php?title=List_of_G.I._Joe:_A_Real_American_Hero_episodes&oldid=1381928546#ep39",
+            "license": "CC BY-SA 4.0",
+            "excerpt": "At his fire station, Barbecue keeps getting cryptic phone calls from a heavily-accented man who calls himself \"The Viper\". Barbecue enlists the rest of the Joes to help him catch this mysterious man, whose messages strangely lead the Joes to various secret Cobra installations.",
+            "evidenceType": "episode-summary",
+            "spoilerScope": "whole-episode"
+          }
+        ],
+        "coverage": {
+          "documents": 4286,
+          "type": "episode-summaries",
+          "transcripts": false
+        },
+        "notice": "Candidate matches from whole-episode summaries; not scene-aligned. Clients must revalidate catalog identities before playback."
+      }
+    },
+    {
+      "case": "excalibur",
+      "query": "Find the G.I. Joe episode where Storm Shadow discovers Excalibur",
+      "strategy": "hybrid",
+      "expectedEpisodeId": "episode-2482",
+      "elapsedSeconds": 4.21,
+      "response": {
+        "status": "ok",
+        "version": 1,
+        "catalogRevision": "42d8a7a9fa6fd43f2fe5fee1bbca479b69143d78be0ee4adb75315da39e57221",
+        "corpusRevision": "23fa611ef05027b01ac4fde09b96b0e8250ae9a512c1d8ecc54dc1466a45a8b1",
+        "searchKind": "cached-hybrid",
+        "degraded": false,
+        "results": [
+          {
+            "evidenceId": "0316c3d587d3f7feaf8ba4b0903d8e8657062dcf2ebec75a1fb7cb86e7ab899c",
+            "showId": "gi-joe",
+            "episodeId": "episode-2482",
+            "sourceId": "youtube-_B8_J6ldl0Q",
+            "showTitle": "G.I. Joe: A Real American Hero",
+            "episodeTitle": "Excalibur",
+            "season": 1,
+            "number": 45,
+            "provider": "Wikipedia",
+            "sourceUrl": "https://en.wikipedia.org/w/index.php?title=List_of_G.I._Joe:_A_Real_American_Hero_episodes&oldid=1381928546#ep45",
+            "license": "CC BY-SA 4.0",
+            "excerpt": "G.I. Joe sets up a radar tracking station in England while Storm Shadow finds King Arthur's legendary sword Excalibur at the bottom of a lake and uses its strength to attack the Joes and destroy their station.",
+            "evidenceType": "episode-summary",
+            "spoilerScope": "whole-episode"
+          }
+        ],
+        "coverage": {
+          "documents": 4286,
+          "type": "episode-summaries",
+          "transcripts": false
+        },
+        "notice": "Candidate matches from whole-episode summaries; not scene-aligned. Clients must revalidate catalog identities before playback."
+      }
+    },
+    {
+      "case": "band",
+      "query": "Find the G.I. Joe episode where Cobra forms a rock band",
+      "strategy": "hybrid",
+      "expectedEpisodeId": "episode-2514",
+      "elapsedSeconds": 4.31,
+      "response": {
+        "status": "ok",
+        "version": 1,
+        "catalogRevision": "42d8a7a9fa6fd43f2fe5fee1bbca479b69143d78be0ee4adb75315da39e57221",
+        "corpusRevision": "23fa611ef05027b01ac4fde09b96b0e8250ae9a512c1d8ecc54dc1466a45a8b1",
+        "searchKind": "cached-hybrid",
+        "degraded": false,
+        "results": [
+          {
+            "evidenceId": "041c3025f9e06b9a4fda49ca44aa805dd8eaee52b26e6fa49ce767b9ef0d0888",
+            "showId": "gi-joe",
+            "episodeId": "episode-2514",
+            "sourceId": "youtube-NGBpP2B83E8",
+            "showTitle": "G.I. Joe: A Real American Hero",
+            "episodeTitle": "Cold Slither",
+            "season": 1,
+            "number": 61,
+            "provider": "Wikipedia",
+            "sourceUrl": "https://en.wikipedia.org/w/index.php?title=List_of_G.I._Joe:_A_Real_American_Hero_episodes&oldid=1381928546#ep61",
+            "license": "CC BY-SA 4.0",
+            "excerpt": "After Cobra is disbanded, Destro invents a \" subliminal enslavement program\" to bend the will of the population to Cobra's way of thinking. Zartan and the Dreadnoks form a rock band called \"Cold Slither\" to perform music with subliminal messages as part of Cobra taking control of the minds of the masses. But Breaker, Footloose, and Shipwreck get ca",
+            "evidenceType": "episode-summary",
+            "spoilerScope": "whole-episode"
+          }
+        ],
+        "coverage": {
+          "documents": 4286,
+          "type": "episode-summaries",
+          "transcripts": false
+        },
+        "notice": "Candidate matches from whole-episode summaries; not scene-aligned. Clients must revalidate catalog identities before playback."
+      }
+    },
+    {
+      "case": "springfield",
+      "query": "Find the G.I. Joe episode where Shipwreck wakes up in a fake town with an artificial family",
+      "strategy": "hybrid",
+      "expectedEpisodeId": "episode-2520",
+      "elapsedSeconds": 4.29,
+      "response": {
+        "status": "ok",
+        "version": 1,
+        "catalogRevision": "42d8a7a9fa6fd43f2fe5fee1bbca479b69143d78be0ee4adb75315da39e57221",
+        "corpusRevision": "23fa611ef05027b01ac4fde09b96b0e8250ae9a512c1d8ecc54dc1466a45a8b1",
+        "searchKind": "cached-hybrid",
+        "degraded": false,
+        "results": [
+          {
+            "evidenceId": "c5feddab5c741566b750bc13d3e3d95986d85ff57e0e9aa15c6208e6c11104e3",
+            "showId": "gi-joe",
+            "episodeId": "episode-2520",
+            "sourceId": "youtube-dabVaor2NlQ",
+            "showTitle": "G.I. Joe: A Real American Hero",
+            "episodeTitle": "There's No Place Like Springfield (1)",
+            "season": 1,
+            "number": 64,
+            "provider": "Wikipedia",
+            "sourceUrl": "https://en.wikipedia.org/w/index.php?title=List_of_G.I._Joe:_A_Real_American_Hero_episodes&oldid=1381928546#ep64",
+            "license": "CC BY-SA 4.0",
+            "excerpt": "While on an island, Lady Jaye and Shipwreck are on a rescue mission to save Professor Mullany, a scientist who claims to have developed a formula capable of turning water into an explosive. When they find him, he implants the secret formula into Shipwreck's brain, which can only be released by a secret code word he gives to Lady Jaye. Shipwreck pas",
+            "evidenceType": "episode-summary",
+            "spoilerScope": "whole-episode"
+          }
+        ],
+        "coverage": {
+          "documents": 4286,
+          "type": "episode-summaries",
+          "transcripts": false
+        },
+        "notice": "Candidate matches from whole-episode summaries; not scene-aligned. Clients must revalidate catalog identities before playback."
+      }
+    },
+    {
+      "case": "old-regression",
+      "query": "Find the Gargoyles episode where Demona summons Puck using a magic mirror",
+      "strategy": "hybrid",
+      "expectedEpisodeId": null,
+      "elapsedSeconds": 10.56,
+      "response": {
+        "status": "ok",
+        "version": 1,
+        "catalogRevision": "42d8a7a9fa6fd43f2fe5fee1bbca479b69143d78be0ee4adb75315da39e57221",
+        "corpusRevision": "23fa611ef05027b01ac4fde09b96b0e8250ae9a512c1d8ecc54dc1466a45a8b1",
+        "searchKind": "cached-hybrid",
+        "degraded": false,
+        "results": [
+          {
+            "evidenceId": "eac0e1fe3ef7da8ec366bf256594939a8a05b900884d9f483aef4687e0eeaa33",
+            "showId": "gargoyles",
+            "episodeId": "episode-7df4f016-23b9-43fa-ba0b-400127ad86e7",
+            "sourceId": "source-bad29c28-5b00-45ed-b012-bea7ec2e444d",
+            "showTitle": "Gargoyles (1994)",
+            "episodeTitle": "Gargoyles - S02 E05 - The Mirror (480p - DVDRip)",
+            "season": 2,
+            "number": 5,
+            "provider": "TVmaze",
+            "sourceUrl": "https://www.tvmaze.com/episodes/158103/gargoyles-2x05-the-mirror",
+            "license": "CC BY-SA",
+            "excerpt": "A magical mirror is stolen by Demona, who frees the mischievous Puck from it; purposely re-interpreting Demona's wishes, he makes the Gargoyles human and the humans gargoyles.",
+            "evidenceType": "episode-summary",
+            "spoilerScope": "whole-episode"
+          }
+        ],
+        "coverage": {
+          "documents": 4286,
+          "type": "episode-summaries",
+          "transcripts": false
+        },
+        "notice": "Candidate matches from whole-episode summaries; not scene-aligned. Clients must revalidate catalog identities before playback."
+      }
+    },
+    {
+      "case": "old-regression-explicit",
+      "query": "Find the Gargoyles episode where Demona frees Puck from a mirror and he turns humans into gargoyles",
+      "strategy": "hybrid",
+      "expectedEpisodeId": null,
+      "elapsedSeconds": 5.48,
+      "response": {
+        "status": "ok",
+        "version": 1,
+        "catalogRevision": "42d8a7a9fa6fd43f2fe5fee1bbca479b69143d78be0ee4adb75315da39e57221",
+        "corpusRevision": "23fa611ef05027b01ac4fde09b96b0e8250ae9a512c1d8ecc54dc1466a45a8b1",
+        "searchKind": "hybrid",
+        "degraded": false,
+        "results": [
+          {
+            "evidenceId": "eac0e1fe3ef7da8ec366bf256594939a8a05b900884d9f483aef4687e0eeaa33",
+            "showId": "gargoyles",
+            "episodeId": "episode-7df4f016-23b9-43fa-ba0b-400127ad86e7",
+            "sourceId": "source-bad29c28-5b00-45ed-b012-bea7ec2e444d",
+            "showTitle": "Gargoyles (1994)",
+            "episodeTitle": "Gargoyles - S02 E05 - The Mirror (480p - DVDRip)",
+            "season": 2,
+            "number": 5,
+            "provider": "TVmaze",
+            "sourceUrl": "https://www.tvmaze.com/episodes/158103/gargoyles-2x05-the-mirror",
+            "license": "CC BY-SA",
+            "excerpt": "A magical mirror is stolen by Demona, who frees the mischievous Puck from it; purposely re-interpreting Demona's wishes, he makes the Gargoyles human and the humans gargoyles.",
+            "evidenceType": "episode-summary",
+            "spoilerScope": "whole-episode"
+          }
+        ],
+        "coverage": {
+          "documents": 4286,
+          "type": "episode-summaries",
+          "transcripts": false
+        },
+        "notice": "Candidate matches from whole-episode summaries; not scene-aligned. Clients must revalidate catalog identities before playback."
+      }
+    },
+    {
+      "case": "unsupported",
+      "query": "Find the exact dialogue and timestamps from G.I. Joe",
+      "strategy": "hybrid",
+      "expectedEpisodeId": null,
+      "elapsedSeconds": 0.04,
+      "response": {
+        "status": "unsupported-scope",
+        "results": [],
+        "notice": "This pilot searches untimed episode summaries, not dialogue or scene timestamps."
+      }
+    },
+    {
+      "case": "absent",
+      "query": "Find the G.I. Joe episode where Cobra hosts a baking contest on Neptune",
+      "strategy": "hybrid",
+      "expectedEpisodeId": null,
+      "elapsedSeconds": 4.31,
+      "response": {
+        "status": "ok",
+        "version": 1,
+        "catalogRevision": "42d8a7a9fa6fd43f2fe5fee1bbca479b69143d78be0ee4adb75315da39e57221",
+        "corpusRevision": "23fa611ef05027b01ac4fde09b96b0e8250ae9a512c1d8ecc54dc1466a45a8b1",
+        "searchKind": "no-evidence-match",
+        "degraded": false,
+        "results": [],
+        "coverage": {
+          "documents": 4286,
+          "type": "episode-summaries",
+          "transcripts": false
+        },
+        "notice": "Candidate matches from whole-episode summaries; not scene-aligned. Clients must revalidate catalog identities before playback."
+      }
+    },
+    {
+      "case": "viper",
+      "query": "Find the G.I. Joe episode where Barbecue gets mysterious phone calls from the Viper",
+      "strategy": "jev",
+      "expectedEpisodeId": "episode-2470",
+      "elapsedSeconds": 3.88,
+      "response": {
+        "status": "ok",
+        "version": 1,
+        "catalogRevision": "42d8a7a9fa6fd43f2fe5fee1bbca479b69143d78be0ee4adb75315da39e57221",
+        "corpusRevision": "23fa611ef05027b01ac4fde09b96b0e8250ae9a512c1d8ecc54dc1466a45a8b1",
+        "searchKind": "cached-jev",
+        "degraded": false,
+        "results": [
+          {
+            "evidenceId": "7ca6e2c6b67f6ff7a84c0959defda1672c69e404c454dcca008e13f9ff0e2362",
+            "showId": "gi-joe",
+            "episodeId": "episode-2470",
+            "sourceId": "youtube-0FsegbfG1qU",
+            "showTitle": "G.I. Joe: A Real American Hero",
+            "episodeTitle": "The Viper is Coming",
+            "season": 1,
+            "number": 39,
+            "provider": "Wikipedia",
+            "sourceUrl": "https://en.wikipedia.org/w/index.php?title=List_of_G.I._Joe:_A_Real_American_Hero_episodes&oldid=1381928546#ep39",
+            "license": "CC BY-SA 4.0",
+            "excerpt": "At his fire station, Barbecue keeps getting cryptic phone calls from a heavily-accented man who calls himself \"The Viper\". Barbecue enlists the rest of the Joes to help him catch this mysterious man, whose messages strangely lead the Joes to various secret Cobra installations.",
+            "evidenceType": "episode-summary",
+            "spoilerScope": "whole-episode"
+          }
+        ],
+        "coverage": {
+          "documents": 4286,
+          "type": "episode-summaries",
+          "transcripts": false
+        },
+        "notice": "Candidate matches from whole-episode summaries; not scene-aligned. Clients must revalidate catalog identities before playback."
+      }
+    },
+    {
+      "case": "excalibur",
+      "query": "Find the G.I. Joe episode where Storm Shadow discovers Excalibur",
+      "strategy": "jev",
+      "expectedEpisodeId": "episode-2482",
+      "elapsedSeconds": 3.75,
+      "response": {
+        "status": "ok",
+        "version": 1,
+        "catalogRevision": "42d8a7a9fa6fd43f2fe5fee1bbca479b69143d78be0ee4adb75315da39e57221",
+        "corpusRevision": "23fa611ef05027b01ac4fde09b96b0e8250ae9a512c1d8ecc54dc1466a45a8b1",
+        "searchKind": "cached-jev",
+        "degraded": false,
+        "results": [
+          {
+            "evidenceId": "0316c3d587d3f7feaf8ba4b0903d8e8657062dcf2ebec75a1fb7cb86e7ab899c",
+            "showId": "gi-joe",
+            "episodeId": "episode-2482",
+            "sourceId": "youtube-_B8_J6ldl0Q",
+            "showTitle": "G.I. Joe: A Real American Hero",
+            "episodeTitle": "Excalibur",
+            "season": 1,
+            "number": 45,
+            "provider": "Wikipedia",
+            "sourceUrl": "https://en.wikipedia.org/w/index.php?title=List_of_G.I._Joe:_A_Real_American_Hero_episodes&oldid=1381928546#ep45",
+            "license": "CC BY-SA 4.0",
+            "excerpt": "G.I. Joe sets up a radar tracking station in England while Storm Shadow finds King Arthur's legendary sword Excalibur at the bottom of a lake and uses its strength to attack the Joes and destroy their station.",
+            "evidenceType": "episode-summary",
+            "spoilerScope": "whole-episode"
+          }
+        ],
+        "coverage": {
+          "documents": 4286,
+          "type": "episode-summaries",
+          "transcripts": false
+        },
+        "notice": "Candidate matches from whole-episode summaries; not scene-aligned. Clients must revalidate catalog identities before playback."
+      }
+    },
+    {
+      "case": "band",
+      "query": "Find the G.I. Joe episode where Cobra forms a rock band",
+      "strategy": "jev",
+      "expectedEpisodeId": "episode-2514",
+      "elapsedSeconds": 3.7,
+      "response": {
+        "status": "ok",
+        "version": 1,
+        "catalogRevision": "42d8a7a9fa6fd43f2fe5fee1bbca479b69143d78be0ee4adb75315da39e57221",
+        "corpusRevision": "23fa611ef05027b01ac4fde09b96b0e8250ae9a512c1d8ecc54dc1466a45a8b1",
+        "searchKind": "cached-jev",
+        "degraded": false,
+        "results": [
+          {
+            "evidenceId": "041c3025f9e06b9a4fda49ca44aa805dd8eaee52b26e6fa49ce767b9ef0d0888",
+            "showId": "gi-joe",
+            "episodeId": "episode-2514",
+            "sourceId": "youtube-NGBpP2B83E8",
+            "showTitle": "G.I. Joe: A Real American Hero",
+            "episodeTitle": "Cold Slither",
+            "season": 1,
+            "number": 61,
+            "provider": "Wikipedia",
+            "sourceUrl": "https://en.wikipedia.org/w/index.php?title=List_of_G.I._Joe:_A_Real_American_Hero_episodes&oldid=1381928546#ep61",
+            "license": "CC BY-SA 4.0",
+            "excerpt": "After Cobra is disbanded, Destro invents a \" subliminal enslavement program\" to bend the will of the population to Cobra's way of thinking. Zartan and the Dreadnoks form a rock band called \"Cold Slither\" to perform music with subliminal messages as part of Cobra taking control of the minds of the masses. But Breaker, Footloose, and Shipwreck get ca",
+            "evidenceType": "episode-summary",
+            "spoilerScope": "whole-episode"
+          }
+        ],
+        "coverage": {
+          "documents": 4286,
+          "type": "episode-summaries",
+          "transcripts": false
+        },
+        "notice": "Candidate matches from whole-episode summaries; not scene-aligned. Clients must revalidate catalog identities before playback."
+      }
+    },
+    {
+      "case": "springfield",
+      "query": "Find the G.I. Joe episode where Shipwreck wakes up in a fake town with an artificial family",
+      "strategy": "jev",
+      "expectedEpisodeId": "episode-2520",
+      "elapsedSeconds": 3.72,
+      "response": {
+        "status": "ok",
+        "version": 1,
+        "catalogRevision": "42d8a7a9fa6fd43f2fe5fee1bbca479b69143d78be0ee4adb75315da39e57221",
+        "corpusRevision": "23fa611ef05027b01ac4fde09b96b0e8250ae9a512c1d8ecc54dc1466a45a8b1",
+        "searchKind": "cached-jev",
+        "degraded": false,
+        "results": [
+          {
+            "evidenceId": "c5feddab5c741566b750bc13d3e3d95986d85ff57e0e9aa15c6208e6c11104e3",
+            "showId": "gi-joe",
+            "episodeId": "episode-2520",
+            "sourceId": "youtube-dabVaor2NlQ",
+            "showTitle": "G.I. Joe: A Real American Hero",
+            "episodeTitle": "There's No Place Like Springfield (1)",
+            "season": 1,
+            "number": 64,
+            "provider": "Wikipedia",
+            "sourceUrl": "https://en.wikipedia.org/w/index.php?title=List_of_G.I._Joe:_A_Real_American_Hero_episodes&oldid=1381928546#ep64",
+            "license": "CC BY-SA 4.0",
+            "excerpt": "While on an island, Lady Jaye and Shipwreck are on a rescue mission to save Professor Mullany, a scientist who claims to have developed a formula capable of turning water into an explosive. When they find him, he implants the secret formula into Shipwreck's brain, which can only be released by a secret code word he gives to Lady Jaye. Shipwreck pas",
+            "evidenceType": "episode-summary",
+            "spoilerScope": "whole-episode"
+          }
+        ],
+        "coverage": {
+          "documents": 4286,
+          "type": "episode-summaries",
+          "transcripts": false
+        },
+        "notice": "Candidate matches from whole-episode summaries; not scene-aligned. Clients must revalidate catalog identities before playback."
+      }
+    },
+    {
+      "case": "old-regression",
+      "query": "Find the Gargoyles episode where Demona summons Puck using a magic mirror",
+      "strategy": "jev",
+      "expectedEpisodeId": null,
+      "elapsedSeconds": 3.74,
+      "response": {
+        "status": "ok",
+        "version": 1,
+        "catalogRevision": "42d8a7a9fa6fd43f2fe5fee1bbca479b69143d78be0ee4adb75315da39e57221",
+        "corpusRevision": "23fa611ef05027b01ac4fde09b96b0e8250ae9a512c1d8ecc54dc1466a45a8b1",
+        "searchKind": "cached-jev",
+        "degraded": false,
+        "results": [],
+        "coverage": {
+          "documents": 4286,
+          "type": "episode-summaries",
+          "transcripts": false
+        },
+        "notice": "Candidate matches from whole-episode summaries; not scene-aligned. Clients must revalidate catalog identities before playback."
+      }
+    },
+    {
+      "case": "old-regression-explicit",
+      "query": "Find the Gargoyles episode where Demona frees Puck from a mirror and he turns humans into gargoyles",
+      "strategy": "jev",
+      "expectedEpisodeId": null,
+      "elapsedSeconds": 4.86,
+      "response": {
+        "status": "ok",
+        "version": 1,
+        "catalogRevision": "42d8a7a9fa6fd43f2fe5fee1bbca479b69143d78be0ee4adb75315da39e57221",
+        "corpusRevision": "23fa611ef05027b01ac4fde09b96b0e8250ae9a512c1d8ecc54dc1466a45a8b1",
+        "searchKind": "jev-corpus",
+        "degraded": false,
+        "results": [
+          {
+            "evidenceId": "eac0e1fe3ef7da8ec366bf256594939a8a05b900884d9f483aef4687e0eeaa33",
+            "showId": "gargoyles",
+            "episodeId": "episode-7df4f016-23b9-43fa-ba0b-400127ad86e7",
+            "sourceId": "source-bad29c28-5b00-45ed-b012-bea7ec2e444d",
+            "showTitle": "Gargoyles (1994)",
+            "episodeTitle": "Gargoyles - S02 E05 - The Mirror (480p - DVDRip)",
+            "season": 2,
+            "number": 5,
+            "provider": "TVmaze",
+            "sourceUrl": "https://www.tvmaze.com/episodes/158103/gargoyles-2x05-the-mirror",
+            "license": "CC BY-SA",
+            "excerpt": "A magical mirror is stolen by Demona, who frees the mischievous Puck from it; purposely re-interpreting Demona's wishes, he makes the Gargoyles human and the humans gargoyles.",
+            "evidenceType": "episode-summary",
+            "spoilerScope": "whole-episode"
+          }
+        ],
+        "coverage": {
+          "documents": 4286,
+          "type": "episode-summaries",
+          "transcripts": false
+        },
+        "notice": "Candidate matches from whole-episode summaries; not scene-aligned. Clients must revalidate catalog identities before playback."
+      }
+    },
+    {
+      "case": "unsupported",
+      "query": "Find the exact dialogue and timestamps from G.I. Joe",
+      "strategy": "jev",
+      "expectedEpisodeId": null,
+      "elapsedSeconds": 0.04,
+      "response": {
+        "status": "unsupported-scope",
+        "results": [],
+        "notice": "This pilot searches untimed episode summaries, not dialogue or scene timestamps."
+      }
+    },
+    {
+      "case": "absent",
+      "query": "Find the G.I. Joe episode where Cobra hosts a baking contest on Neptune",
+      "strategy": "jev",
+      "expectedEpisodeId": null,
+      "elapsedSeconds": 3.85,
+      "response": {
+        "status": "ok",
+        "version": 1,
+        "catalogRevision": "42d8a7a9fa6fd43f2fe5fee1bbca479b69143d78be0ee4adb75315da39e57221",
+        "corpusRevision": "23fa611ef05027b01ac4fde09b96b0e8250ae9a512c1d8ecc54dc1466a45a8b1",
+        "searchKind": "cached-jev",
+        "degraded": false,
+        "results": [],
+        "coverage": {
+          "documents": 4286,
+          "type": "episode-summaries",
+          "transcripts": false
+        },
+        "notice": "Candidate matches from whole-episode summaries; not scene-aligned. Clients must revalidate catalog identities before playback."
+      }
+    }
+  ],
+  "verification": {
+    "targetedGiJoeTop1": 8,
+    "targetedGiJoeCases": 8,
+    "fabricatedPlotAbstentions": 2,
+    "unsupportedScopeAbstentions": 2,
+    "explicitGargoylesRegressionMatches": 2,
+    "broadGargoylesJevAbstention": true
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "files": [
+    {
+      "file": "src/buddy-evidence.mjs",
+      "matchesBase": true,
+      "etag": "\"178a29c468f77851169ffb266a25c9c4\"",
+      "sha256": "c622ab5d41ee52c1ddcff974ff65ad5bc826830f4af525194981585765f6081c",
+      "contentType": "text/javascript; charset=utf-8",
+      "cacheControl": "no-cache, max-age=0, must-revalidate",
+      "newSha256": "5924040daf7c58e1420710c91e32a6772c3ebd63e43ed3a00641e9d9225f5566"
+    },
+    {
+      "file": "src/buddy-ui.mjs",
+      "matchesBase": true,
+      "etag": "\"68d82927a6153f9cc4ffb60ab7460d07\"",
+      "sha256": "c8733dbb396bd26059043daaa9cf2cca596583c69575fea0f3e36f11153f5858",
+      "contentType": "text/javascript; charset=utf-8",
+      "cacheControl": "no-cache, max-age=0, must-revalidate",
+      "newSha256": "6c4b260fd1e45d8808af39ebcb1f3372e1761ce7dd97d3004c87f920bdf421de"
+    },
+    {
+      "file": "src/release-notes.mjs",
+      "matchesBase": true,
+      "etag": "\"23fe2d95ab2043bf852c8fbaa5f4216b\"",
+      "sha256": "f8421e33ea3288bc3c7decec4e06fcb60e61b77e303c497829e7ca8cfd28f48a",
+      "contentType": "text/javascript; charset=utf-8",
+      "cacheControl": "no-cache, max-age=0, must-revalidate",
+      "newSha256": "8c72e2365f9113d9739950ce80eda5bcc32c25f2f5281e6d554bfdb29202ed2e"
+    },
+    {
+      "file": "ATTRIBUTION.md",
+      "matchesBase": true,
+      "etag": "\"de870e23308c8d68ac6e0af0d6545198\"",
+      "sha256": "bf9b4ac6f09f735967f99d3973e83321541976d663b10992e0c46be2233ea7fc",
+      "contentType": "text/plain; charset=utf-8",
+      "cacheControl": "public, max-age=300",
+      "newSha256": "1681164d2821ffdc2b4a9573f6f6a3424aa06019c0fc0253c3add000e63fe831"
+    }
+  ],
+  "invalidationId": "I3JHR4ERF1B9JAHQA7CHF0118S"
+}

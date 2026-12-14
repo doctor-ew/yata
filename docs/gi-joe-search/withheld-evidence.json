@@ -1,0 +1,162 @@
+{
+  "reason": "No verified standalone source after Dukes repair; YouTube sign-in required",
+  "documents": [
+    {
+      "evidenceId": "620b69c80b7ecde6107900de342a7d8789ffd978d17ff5aee55f9aa6dc4b78fd",
+      "showId": "dukes",
+      "episodeId": "episode-124",
+      "sourceId": "source-125",
+      "catalogRevision": "aa5adc5243ae04ef039595851f5ac18ad0b360f7d4b45b1d9fb204bf09043c06",
+      "showTitle": "The Dukes of Hazzard",
+      "episodeTitle": "The Dukes Of Hazzard S04E04 Coltrane vs Duke",
+      "season": 4,
+      "number": 4,
+      "summary": "The Dukes are sued by Roscoe Coltrane after the sheriff alleges that they caused him personal injury. The lawsuit could force the Dukes to sell their farm.",
+      "text": "The Dukes of Hazzard \u2014 The Dukes Of Hazzard S04E04 Coltrane vs Duke\nThe Dukes are sued by Roscoe Coltrane after the sheriff alleges that they caused him personal injury. The lawsuit could force the Dukes to sell their farm.",
+      "provider": "TVmaze",
+      "sourceUrl": "https://www.tvmaze.com/episodes/281159/the-dukes-of-hazzard-4x04-coltrane-vs-duke",
+      "license": "CC BY-SA",
+      "match": {
+        "method": "canonical-title",
+        "providerShowId": 4284,
+        "providerEpisodeId": 281159,
+        "providerEpisodeTitle": "Coltrane vs. Duke",
+        "providerSeason": 4,
+        "providerNumber": 4
+      },
+      "fetchedAt": "2026-11-19T01:57:08.695Z"
+    }
+  ],
+  "rebound": [
+    {
+      "episodeId": "episode-1",
+      "oldSourceId": "source-2",
+      "sourceId": "youtube-8S23j_wMSM4"
+    },
+    {
+      "episodeId": "episode-3",
+      "oldSourceId": "source-4",
+      "sourceId": "youtube-uhW5_JEz5Lk"
+    },
+    {
+      "episodeId": "episode-26",
+      "oldSourceId": "source-27",
+      "sourceId": "youtube-v71xR3pk6Uc"
+    },
+    {
+      "episodeId": "episode-28",
+      "oldSourceId": "source-29",
+      "sourceId": "youtube-BZe6t4NBFUE"
+    },
+    {
+      "episodeId": "episode-30",
+      "oldSourceId": "source-31",
+      "sourceId": "youtube-v-cgD9_XH2g"
+    },
+    {
+      "episodeId": "episode-32",
+      "oldSourceId": "source-33",
+      "sourceId": "youtube-13KSTLIc-jo"
+    },
+    {
+      "episodeId": "episode-34",
+      "oldSourceId": "source-35",
+      "sourceId": "youtube-Q_nXKr7sf2c"
+    },
+    {
+      "episodeId": "episode-36",
+      "oldSourceId": "source-37",
+      "sourceId": "youtube-GGv9C4CCI18"
+    },
+    {
+      "episodeId": "episode-38",
+      "oldSourceId": "source-39",
+      "sourceId": "youtube-U-bWv7PEO94"
+    },
+    {
+      "episodeId": "episode-40",
+      "oldSourceId": "source-41",
+      "sourceId": "youtube-sCI62TD_7A4"
+    },
+    {
+      "episodeId": "episode-42",
+      "oldSourceId": "source-43",
+      "sourceId": "youtube-W98engj0h6Y"
+    },
+    {
+      "episodeId": "episode-44",
+      "oldSourceId": "source-45",
+      "sourceId": "youtube-HpiC5zf9I14"
+    },
+    {
+      "episodeId": "episode-46",
+      "oldSourceId": "source-47",
+      "sourceId": "youtube-fCEZvdIJ6is"
+    },
+    {
+      "episodeId": "episode-50",
+      "oldSourceId": "source-51",
+      "sourceId": "youtube-BY35CwLeJrI"
+    },
+    {
+      "episodeId": "episode-52",
+      "oldSourceId": "source-53",
+      "sourceId": "youtube-s-7PYuJ-hWA"
+    },
+    {
+      "episodeId": "episode-54",
+      "oldSourceId": "source-55",
+      "sourceId": "youtube-TV32WcO0DIc"
+    },
+    {
+      "episodeId": "episode-56",
+      "oldSourceId": "source-57",
+      "sourceId": "youtube-UyjnQ3OaK08"
+    },
+    {
+      "episodeId": "episode-58",
+      "oldSourceId": "source-59",
+      "sourceId": "youtube-sC0bzaX-nxM"
+    },
+    {
+      "episodeId": "episode-60",
+      "oldSourceId": "source-61",
+      "sourceId": "youtube-w4EMtB4TQQM"
+    },
+    {
+      "episodeId": "episode-62",
+      "oldSourceId": "source-63",
+      "sourceId": "youtube-ouiM0sxRdcE"
+    },
+    {
+      "episodeId": "episode-64",
+      "oldSourceId": "source-65",
+      "sourceId": "youtube-bx_Y7UJc-5Q"
+    },
+    {
+      "episodeId": "episode-66",
+      "oldSourceId": "source-67",
+      "sourceId": "youtube-6ZS3rEZCr-g"
+    },
+    {
+      "episodeId": "episode-68",
+      "oldSourceId": "source-69",
+      "sourceId": "youtube-9A1obCsUxxo"
+    },
+    {
+      "episodeId": "episode-70",
+      "oldSourceId": "source-71",
+      "sourceId": "youtube-DiIjrOfuStQ"
+    },
+    {
+      "episodeId": "episode-84",
+      "oldSourceId": "source-85",
+      "sourceId": "youtube-WAUBlv0q-bw"
+    },
+    {
+      "episodeId": "episode-184",
+      "oldSourceId": "source-185",
+      "sourceId": "youtube-1-KZamdSDl4"
+    }
+  ]
+}
