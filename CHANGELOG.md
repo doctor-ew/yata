@@ -2,6 +2,12 @@
 
 User-visible changes to YATA web, Android and Arcade. Versioned dates use GitHub release publication dates in UTC. Early web milestones are backfilled from repository history. Android downloads are debug-signed sideload prereleases; iOS/TestFlight is not released. Media availability can change.
 
+## Remote Dukes content update — 2026-12-14
+
+- Published 147 official YouTube episode links for The Dukes of Hazzard to the current and compatibility catalog feeds, including the previously missing Ding, Dong, The Boss Is Dead.
+- 100 US free-with-ads entries report embedded playback allowed; 47 age-restricted entries are excluded from automatic rotation and labeled to use Original on YouTube with sign-in. These are provider metadata checks, not full-episode audio verification.
+- Retained attribution and Archive alternatives, marking the removed Archive collection unverified. Other shows and channel assignments are unchanged. No app binary or web application deployment is included.
+
 ## Unreleased
 
 - Archive source-health checks retain episode listings while skipping collections confirmed unavailable. Playback tries an alternative source or the next episode, with bounded recovery and explicit Retry. Temporary metadata failures and autoplay restrictions do not mark collections removed.

@@ -1,0 +1,16 @@
+[
+  {
+    "manifestUrl": "data/published-catalog-v3-manifest.json",
+    "revision": "d609250c33ebeca7d021d110db1c950be22e45cf59b81ef91a4277999b3842fc",
+    "episodes": 147,
+    "rotationEligible": 100,
+    "externalOnly": 47
+  },
+  {
+    "manifestUrl": "data/published-catalog-v2-manifest.json",
+    "revision": "dbaf647434b8fc93953f0ec9260593c9ca4cd79099c317832b55ebc8b37c8bdd",
+    "episodes": 147,
+    "rotationEligible": 100,
+    "externalOnly": 47
+  }
+]

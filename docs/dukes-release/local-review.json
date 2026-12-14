@@ -1,0 +1,765 @@
+{
+  "baseRevision": "e6fcea9b8cae48d80eb226b34651cd79a0b4f96ccc15cbf73a659f77bf978023",
+  "revision": "d609250c33ebeca7d021d110db1c950be22e45cf59b81ef91a4277999b3842fc",
+  "counts": {
+    "shows": 351,
+    "episodes": 14264,
+    "sources": 14724
+  },
+  "diff": {
+    "addedShows": [],
+    "removedShows": [],
+    "changedShows": [
+      {
+        "id": "dukes",
+        "title": "The Dukes of Hazzard"
+      }
+    ],
+    "addedEpisodes": [
+      {
+        "showId": "dukes",
+        "id": "dukes-ding-dong-boss-dead",
+        "title": "Ding, Dong, The Boss Is Dead"
+      }
+    ],
+    "removedEpisodes": [],
+    "addedSources": [
+      {
+        "showId": "dukes",
+        "episodeId": "dukes-high-octane",
+        "url": "https://www.youtube.com/watch?v=-kqT_BArdN8"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-1",
+        "url": "https://www.youtube.com/watch?v=8S23j_wMSM4"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-3",
+        "url": "https://www.youtube.com/watch?v=uhW5_JEz5Lk"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-5",
+        "url": "https://www.youtube.com/watch?v=I21926tC6TY"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-7",
+        "url": "https://www.youtube.com/watch?v=Pf2W9HClCZc"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-10",
+        "url": "https://www.youtube.com/watch?v=FJiEAghpsqo"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-12",
+        "url": "https://www.youtube.com/watch?v=P2UE4lf-PPE"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-14",
+        "url": "https://www.youtube.com/watch?v=TvQFvPiHOTg"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-16",
+        "url": "https://www.youtube.com/watch?v=TWs6qCrccpQ"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-18",
+        "url": "https://www.youtube.com/watch?v=pP8nJrLKXEQ"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-20",
+        "url": "https://www.youtube.com/watch?v=Zv7rIS-m7hI"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-22",
+        "url": "https://www.youtube.com/watch?v=oQPt4C4wKaA"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-24",
+        "url": "https://www.youtube.com/watch?v=bPt3XdBWW70"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-26",
+        "url": "https://www.youtube.com/watch?v=v71xR3pk6Uc"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-28",
+        "url": "https://www.youtube.com/watch?v=BZe6t4NBFUE"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-30",
+        "url": "https://www.youtube.com/watch?v=v-cgD9_XH2g"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-32",
+        "url": "https://www.youtube.com/watch?v=13KSTLIc-jo"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-34",
+        "url": "https://www.youtube.com/watch?v=Q_nXKr7sf2c"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-36",
+        "url": "https://www.youtube.com/watch?v=GGv9C4CCI18"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-38",
+        "url": "https://www.youtube.com/watch?v=U-bWv7PEO94"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-40",
+        "url": "https://www.youtube.com/watch?v=sCI62TD_7A4"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-42",
+        "url": "https://www.youtube.com/watch?v=W98engj0h6Y"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-44",
+        "url": "https://www.youtube.com/watch?v=HpiC5zf9I14"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-46",
+        "url": "https://www.youtube.com/watch?v=fCEZvdIJ6is"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-48",
+        "url": "https://www.youtube.com/watch?v=vG5CDtO0nRU"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-50",
+        "url": "https://www.youtube.com/watch?v=BY35CwLeJrI"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-52",
+        "url": "https://www.youtube.com/watch?v=s-7PYuJ-hWA"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-54",
+        "url": "https://www.youtube.com/watch?v=TV32WcO0DIc"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-56",
+        "url": "https://www.youtube.com/watch?v=UyjnQ3OaK08"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-58",
+        "url": "https://www.youtube.com/watch?v=sC0bzaX-nxM"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-60",
+        "url": "https://www.youtube.com/watch?v=w4EMtB4TQQM"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-62",
+        "url": "https://www.youtube.com/watch?v=ouiM0sxRdcE"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-64",
+        "url": "https://www.youtube.com/watch?v=bx_Y7UJc-5Q"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-66",
+        "url": "https://www.youtube.com/watch?v=6ZS3rEZCr-g"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-68",
+        "url": "https://www.youtube.com/watch?v=9A1obCsUxxo"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-70",
+        "url": "https://www.youtube.com/watch?v=DiIjrOfuStQ"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-72",
+        "url": "https://www.youtube.com/watch?v=gfqKuuErNWQ"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-74",
+        "url": "https://www.youtube.com/watch?v=vOH3y0xd4Rw"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-76",
+        "url": "https://www.youtube.com/watch?v=YVlXXj3BDuU"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-78",
+        "url": "https://www.youtube.com/watch?v=mra6PTdTa9k"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-80",
+        "url": "https://www.youtube.com/watch?v=L73U0p-AcBs"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-82",
+        "url": "https://www.youtube.com/watch?v=uaj-QH-JP2E"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-84",
+        "url": "https://www.youtube.com/watch?v=WAUBlv0q-bw"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-86",
+        "url": "https://www.youtube.com/watch?v=bXg1VKQYXLQ"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-88",
+        "url": "https://www.youtube.com/watch?v=CYPSDGEVtm8"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-90",
+        "url": "https://www.youtube.com/watch?v=WmXQ4wFSwOk"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-92",
+        "url": "https://www.youtube.com/watch?v=DTMD9joSOcA"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-94",
+        "url": "https://www.youtube.com/watch?v=8RsDIellyH0"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-96",
+        "url": "https://www.youtube.com/watch?v=hIbjiHGBK44"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-98",
+        "url": "https://www.youtube.com/watch?v=rdX61ahdWX4"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-100",
+        "url": "https://www.youtube.com/watch?v=NHXbQMhsII0"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-102",
+        "url": "https://www.youtube.com/watch?v=5dzvFWPmnpo"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-104",
+        "url": "https://www.youtube.com/watch?v=Cfwr2eJcN3w"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-106",
+        "url": "https://www.youtube.com/watch?v=ZeaVrnzROfg"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-108",
+        "url": "https://www.youtube.com/watch?v=ICBHKhOc_is"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-110",
+        "url": "https://www.youtube.com/watch?v=BGtoAU-_h1w"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-112",
+        "url": "https://www.youtube.com/watch?v=8224XT0QriA"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-114",
+        "url": "https://www.youtube.com/watch?v=h8u_JfObP40"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-116",
+        "url": "https://www.youtube.com/watch?v=70X7V0_yNFo"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-118",
+        "url": "https://www.youtube.com/watch?v=jqmdwQUnnmQ"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-120",
+        "url": "https://www.youtube.com/watch?v=RdUAZqSmi6k"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-122",
+        "url": "https://www.youtube.com/watch?v=-gKhhqBVWao"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-124",
+        "url": "https://www.youtube.com/watch?v=y6BrP-Oe8Q4"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-126",
+        "url": "https://www.youtube.com/watch?v=INt6NO1Frhk"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-128",
+        "url": "https://www.youtube.com/watch?v=7X-8oUoVfZw"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-130",
+        "url": "https://www.youtube.com/watch?v=USgFxqmDWUE"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-132",
+        "url": "https://www.youtube.com/watch?v=pzPV7JwBRkw"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-134",
+        "url": "https://www.youtube.com/watch?v=u6NoVbLZO_4"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-136",
+        "url": "https://www.youtube.com/watch?v=uvhGnB3bld8"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-138",
+        "url": "https://www.youtube.com/watch?v=qnLKlTd97vk"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-140",
+        "url": "https://www.youtube.com/watch?v=wqg9Aab_7zI"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-142",
+        "url": "https://www.youtube.com/watch?v=yMd_9Ie8dIg"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-144",
+        "url": "https://www.youtube.com/watch?v=2QFFSFW1qx8"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-146",
+        "url": "https://www.youtube.com/watch?v=nxOlTtexDDg"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-148",
+        "url": "https://www.youtube.com/watch?v=OIkMA7VHsSw"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-150",
+        "url": "https://www.youtube.com/watch?v=fVI25XQszwo"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-152",
+        "url": "https://www.youtube.com/watch?v=Glwf570YFYk"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-154",
+        "url": "https://www.youtube.com/watch?v=W6ZourU-1PM"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-156",
+        "url": "https://www.youtube.com/watch?v=GKtJZ73EnyA"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-158",
+        "url": "https://www.youtube.com/watch?v=8Ekk6LZrR1g"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-160",
+        "url": "https://www.youtube.com/watch?v=IrYZ_BoDT0c"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-162",
+        "url": "https://www.youtube.com/watch?v=lG58v3N_XAk"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-164",
+        "url": "https://www.youtube.com/watch?v=hcGEpq2v1O4"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-166",
+        "url": "https://www.youtube.com/watch?v=I6980avEYGA"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-168",
+        "url": "https://www.youtube.com/watch?v=ngO1whvPug4"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-170",
+        "url": "https://www.youtube.com/watch?v=_xmiPsggVmw"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-172",
+        "url": "https://www.youtube.com/watch?v=txZsygOOnw8"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-174",
+        "url": "https://www.youtube.com/watch?v=bc4o98nWckU"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-176",
+        "url": "https://www.youtube.com/watch?v=G7tKEBoh4yA"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-178",
+        "url": "https://www.youtube.com/watch?v=sLmS2zuiN8M"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-180",
+        "url": "https://www.youtube.com/watch?v=rw2c4zJ2msE"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-182",
+        "url": "https://www.youtube.com/watch?v=9q9iAO4ag14"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-184",
+        "url": "https://www.youtube.com/watch?v=1-KZamdSDl4"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-186",
+        "url": "https://www.youtube.com/watch?v=03X4wcUXBpA"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-188",
+        "url": "https://www.youtube.com/watch?v=N9TFZT-v5ko"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-190",
+        "url": "https://www.youtube.com/watch?v=Xkm2Y-2bwxg"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-192",
+        "url": "https://www.youtube.com/watch?v=NEK5iqVrfpc"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-194",
+        "url": "https://www.youtube.com/watch?v=DodL_Ru69U8"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-196",
+        "url": "https://www.youtube.com/watch?v=NhV9IISrPCc"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-198",
+        "url": "https://www.youtube.com/watch?v=FlmqK6bFY2o"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-200",
+        "url": "https://www.youtube.com/watch?v=BBCKPx-rWyk"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-202",
+        "url": "https://www.youtube.com/watch?v=qdAqA_XPsUU"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-204",
+        "url": "https://www.youtube.com/watch?v=SFXocETSI98"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-206",
+        "url": "https://www.youtube.com/watch?v=NBFdashbwFQ"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-208",
+        "url": "https://www.youtube.com/watch?v=d3QPJA1Zp70"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-210",
+        "url": "https://www.youtube.com/watch?v=_yKzeQECDcA"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-212",
+        "url": "https://www.youtube.com/watch?v=ZRDl9DkScUA"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-214",
+        "url": "https://www.youtube.com/watch?v=r4LGAA1zWzo"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-216",
+        "url": "https://www.youtube.com/watch?v=YY8_7hG4OJ4"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-218",
+        "url": "https://www.youtube.com/watch?v=Gbb28XQeyWI"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-220",
+        "url": "https://www.youtube.com/watch?v=kzR2281yWh0"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-222",
+        "url": "https://www.youtube.com/watch?v=MTIgXXpyou0"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-224",
+        "url": "https://www.youtube.com/watch?v=NLJzILH_x8M"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-226",
+        "url": "https://www.youtube.com/watch?v=WoySHn05RIw"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-228",
+        "url": "https://www.youtube.com/watch?v=578TgueJ8bs"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-230",
+        "url": "https://www.youtube.com/watch?v=F2TtgL9DXYw"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-232",
+        "url": "https://www.youtube.com/watch?v=zUDSUpbaBGI"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-234",
+        "url": "https://www.youtube.com/watch?v=no_Gehc71MY"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-236",
+        "url": "https://www.youtube.com/watch?v=4zAMmvfomas"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-238",
+        "url": "https://www.youtube.com/watch?v=vRkiSALbD7s"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-240",
+        "url": "https://www.youtube.com/watch?v=_PLlnzf7jmM"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-242",
+        "url": "https://www.youtube.com/watch?v=FRj8mIiI7r8"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-244",
+        "url": "https://www.youtube.com/watch?v=Jbki3a6zu8E"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-246",
+        "url": "https://www.youtube.com/watch?v=4HSx_sLgcdg"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-248",
+        "url": "https://www.youtube.com/watch?v=vhhomLuXnFs"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-250",
+        "url": "https://www.youtube.com/watch?v=3AWK8mJxrtI"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-252",
+        "url": "https://www.youtube.com/watch?v=zfjn8tthRgw"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-254",
+        "url": "https://www.youtube.com/watch?v=HEirAT8QXKQ"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-256",
+        "url": "https://www.youtube.com/watch?v=Gi2Ijfzz-Eg"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-258",
+        "url": "https://www.youtube.com/watch?v=plvGhYk0USk"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-260",
+        "url": "https://www.youtube.com/watch?v=mgeQ-CzgARw"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-262",
+        "url": "https://www.youtube.com/watch?v=nRc15SUEXmA"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-264",
+        "url": "https://www.youtube.com/watch?v=86_BMJQPN1U"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-266",
+        "url": "https://www.youtube.com/watch?v=mwvm3L5biIs"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-268",
+        "url": "https://www.youtube.com/watch?v=_wDD3chIaTA"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-270",
+        "url": "https://www.youtube.com/watch?v=1_KV7-QTi-0"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-272",
+        "url": "https://www.youtube.com/watch?v=NkAbmXhBLvQ"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-274",
+        "url": "https://www.youtube.com/watch?v=53enit7hvpY"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-276",
+        "url": "https://www.youtube.com/watch?v=7QPgJtDm4Hw"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-278",
+        "url": "https://www.youtube.com/watch?v=7ea-qxgYIqE"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-280",
+        "url": "https://www.youtube.com/watch?v=KVWCXi1Z9ck"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-282",
+        "url": "https://www.youtube.com/watch?v=OjjiOnJRlo8"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-284",
+        "url": "https://www.youtube.com/watch?v=-J9WvMZsJFI"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-286",
+        "url": "https://www.youtube.com/watch?v=xU4V2Ol_THc"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-288",
+        "url": "https://www.youtube.com/watch?v=IEJSsXE9kbs"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "episode-290",
+        "url": "https://www.youtube.com/watch?v=vcPEwuuAoBA"
+      },
+      {
+        "showId": "dukes",
+        "episodeId": "dukes-ding-dong-boss-dead",
+        "url": "https://www.youtube.com/watch?v=G7Oflp-F1Ig"
+      }
+    ],
+    "removedSources": []
+  }
+}
