@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-14",
+  "url": "https://doctorew.com/tv/",
+  "query": "Which GI Joe episode has Cobra starting a rock band?",
+  "result": "Cold Slither",
+  "provider": "Wikipedia",
+  "citation": "https://en.wikipedia.org/w/index.php?title=List_of_G.I._Joe:_A_Real_American_Hero_episodes&oldid=1381928546#ep61",
+  "licenseLink": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "searchPreservedPausedPlaybackAtSeconds": 98.2718,
+  "clicked": "Play this episode",
+  "dialogClosed": true,
+  "videoId": "NGBpP2B83E8",
+  "afterClick": {"currentTime": 9.600382, "duration": 1338.321, "paused": false, "readyState": 4},
+  "finalState": "Paused after verification",
+  "audioLanguageFullyReviewed": false
+}

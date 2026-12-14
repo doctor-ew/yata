@@ -1,0 +1,10 @@
+{
+  "ingestion": {
+    "status": "ready",
+    "documents": 4286,
+    "corpusRevision": "23fa611ef05027b01ac4fde09b96b0e8250ae9a512c1d8ecc54dc1466a45a8b1",
+    "catalogRevision": "42d8a7a9fa6fd43f2fe5fee1bbca479b69143d78be0ee4adb75315da39e57221"
+  },
+  "evaluation": null,
+  "ingestionReservationMicrousd": 33412
+}

@@ -164,7 +164,7 @@ class ExpandedCoverageTests(unittest.TestCase):
             d.update(showId='new-series' if n > 100 else 'other-series', showTitle='The Newly Added Series (1985)' if n > 100 else 'Unrelated Series')
             docs.append(d)
         selected = core.jev_candidates(docs, 'Play the episode of Newly Added Series where a rider escapes')
-        self.assertEqual(len(selected), 50)
+        self.assertEqual(len(selected), 40)  # Ranked named-series state respects the chat latency bound.
         self.assertEqual({d['showId'] for d in selected}, {'new-series'})
         self.assertLessEqual(len(core.jev_candidates(docs, 'a rider escapes')), 40)
         huge = [{**d, 'summary': 'é' * 3000} for d in docs]

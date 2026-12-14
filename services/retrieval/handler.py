@@ -4,7 +4,7 @@ import os
 import re
 import time
 from core import (MODEL, DIMENSIONS, canonical_bytes, digest, validate_corpus, validate_query,
-                  exact_titles, lexical_results, merge_rankings, semantic_candidates, validate_embedding, public_result, MAX_CORPUS_BYTES, RESERVATION, document_reservation, jev_candidates)
+                  exact_titles, lexical_results, merge_rankings, semantic_candidates, validate_embedding, public_result, MAX_CORPUS_BYTES, RESERVATION, document_reservation, jev_candidates, story_query)
 from budget import reserve
 
 
@@ -158,7 +158,7 @@ def handler(event, context, *, runtime=None):
             ids = exact
         elif event.get('strategy') == 'jev':
             from jev import MODEL as JEV_MODEL
-            key = digest(canonical_bytes(['jev-choice-shortlist-v3', JEV_MODEL, revision, query.casefold()]))
+            key = digest(canonical_bytes(['jev-choice-shortlist-v5', JEV_MODEL, revision, query.casefold()]))
             cached = runtime.cached(key, embedding=False)
             kind = 'cached-jev' if cached is not None else 'jev-corpus'
             if cached is None:
@@ -175,12 +175,12 @@ def handler(event, context, *, runtime=None):
                 ids = [eid for eid in cached.get('possibleIds', []) if eid in docs][:3]
                 kind = 'jev-possibilities'
         else:
-            key = digest(canonical_bytes(['candidates-v2', MODEL, DIMENSIONS, revision, query.casefold()]))
+            key = digest(canonical_bytes(['candidates-v3', MODEL, DIMENSIONS, revision, query.casefold()]))
             try:
                 cached = runtime.cached(key)
                 kind = 'cached-hybrid' if cached is not None else 'hybrid'
                 if cached is None:
-                    vector = runtime.embed(query)
+                    vector = runtime.embed(story_query(corpus['documents'], query))
                     cached = {'vector': vector, 'candidates': runtime.query(vector, revision)}
                     try:
                         runtime.cache(key, cached)
