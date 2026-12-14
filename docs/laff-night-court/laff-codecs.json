@@ -1,0 +1,530 @@
+[
+  {
+    "name": "Scooby's Laff-A-Lympics - 01 The Swiss Alps & Tokyo, Japan.mp4",
+    "probe": {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "profile": "Main",
+          "codec_type": "video"
+        },
+        {
+          "codec_name": "aac",
+          "profile": "LC",
+          "codec_type": "audio",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "1431.125000"
+      }
+    },
+    "exit": 0
+  },
+  {
+    "name": "Scooby's Laff-A-Lympics - 02 Acapulco & England.mp4",
+    "probe": {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "profile": "Main",
+          "codec_type": "video"
+        },
+        {
+          "codec_name": "aac",
+          "profile": "LC",
+          "codec_type": "audio",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "1435.669000"
+      }
+    },
+    "exit": 0
+  },
+  {
+    "name": "Scooby's Laff-A-Lympics - 03 Florida & China.mp4",
+    "probe": {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "profile": "Main",
+          "codec_type": "video"
+        },
+        {
+          "codec_name": "aac",
+          "profile": "LC",
+          "codec_type": "audio",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "1429.867000"
+      }
+    },
+    "exit": 0
+  },
+  {
+    "name": "Scooby's Laff-A-Lympics - 04 The Sahara Desert & Scotland.mp4",
+    "probe": {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "profile": "Main",
+          "codec_type": "video"
+        },
+        {
+          "codec_name": "aac",
+          "profile": "LC",
+          "codec_type": "audio",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "1433.088000"
+      }
+    },
+    "exit": 0
+  },
+  {
+    "name": "Scooby's Laff-A-Lympics - 05 France & Australia.mp4",
+    "probe": {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "profile": "Main",
+          "codec_type": "video"
+        },
+        {
+          "codec_name": "aac",
+          "profile": "LC",
+          "codec_type": "audio",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "1413.611000"
+      }
+    },
+    "exit": 0
+  },
+  {
+    "name": "Scooby's Laff-A-Lympics - 06 Athens, Greece & The Ozarks.mp4",
+    "probe": {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "profile": "Main",
+          "codec_type": "video"
+        },
+        {
+          "codec_name": "aac",
+          "profile": "LC",
+          "codec_type": "audio",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "1429.461000"
+      }
+    },
+    "exit": 0
+  },
+  {
+    "name": "Scooby's Laff-A-Lympics - 07 Italy & Kitty Hawk, North Carolina.mp4",
+    "probe": {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "profile": "Main",
+          "codec_type": "video"
+        },
+        {
+          "codec_name": "aac",
+          "profile": "LC",
+          "codec_type": "audio",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "1419.477000"
+      }
+    },
+    "exit": 0
+  },
+  {
+    "name": "Scooby's Laff-A-Lympics - 08 Egypt & Sherwood Forest.mp4",
+    "probe": {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "profile": "Main",
+          "codec_type": "video"
+        },
+        {
+          "codec_name": "aac",
+          "profile": "LC",
+          "codec_type": "audio",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "1394.219000"
+      }
+    },
+    "exit": 0
+  },
+  {
+    "name": "Scooby's Laff-A-Lympics - 09 Spain & The Himalayas.mp4",
+    "probe": {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "profile": "Main",
+          "codec_type": "video"
+        },
+        {
+          "codec_name": "aac",
+          "profile": "LC",
+          "codec_type": "audio",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "1440.683000"
+      }
+    },
+    "exit": 0
+  },
+  {
+    "name": "Scooby's Laff-A-Lympics - 10 India & Israel .mp4",
+    "probe": {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "profile": "Main",
+          "codec_type": "video"
+        },
+        {
+          "codec_name": "aac",
+          "profile": "LC",
+          "codec_type": "audio",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "1433.451000"
+      }
+    },
+    "exit": 0
+  },
+  {
+    "name": "Scooby's Laff-A-Lympics - 11 Africa & San Francisco.mp4",
+    "probe": {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "profile": "Main",
+          "codec_type": "video"
+        },
+        {
+          "codec_name": "aac",
+          "profile": "LC",
+          "codec_type": "audio",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "1432.384000"
+      }
+    },
+    "exit": 0
+  },
+  {
+    "name": "Scooby's Laff-A-Lympics - 12 The Grand Canyon & Ireland.mp4",
+    "probe": {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "profile": "Main",
+          "codec_type": "video"
+        },
+        {
+          "codec_name": "aac",
+          "profile": "LC",
+          "codec_type": "audio",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "1423.915000"
+      }
+    },
+    "exit": 0
+  },
+  {
+    "name": "Scooby's Laff-A-Lympics - 13 Hawaii & Norway.mp4",
+    "probe": {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "profile": "Main",
+          "codec_type": "video"
+        },
+        {
+          "codec_name": "aac",
+          "profile": "LC",
+          "codec_type": "audio",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "1426.197000"
+      }
+    },
+    "exit": 0
+  },
+  {
+    "name": "Scooby's Laff-A-Lympics - 14 North Pole & Tahiti.mp4",
+    "probe": {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "profile": "Main",
+          "codec_type": "video"
+        },
+        {
+          "codec_name": "aac",
+          "profile": "LC",
+          "codec_type": "audio",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "1425.365000"
+      }
+    },
+    "exit": 0
+  },
+  {
+    "name": "Scooby's Laff-A-Lympics - 15 Arizona & Holland.mp4",
+    "probe": {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "profile": "Main",
+          "codec_type": "video"
+        },
+        {
+          "codec_name": "aac",
+          "profile": "LC",
+          "codec_type": "audio",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "1422.955000"
+      }
+    },
+    "exit": 0
+  },
+  {
+    "name": "Scooby's Laff-A-Lympics - 16 Quebec & Baghdad.mp4",
+    "probe": {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "profile": "Main",
+          "codec_type": "video"
+        },
+        {
+          "codec_name": "aac",
+          "profile": "LC",
+          "codec_type": "audio",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "1424.043000"
+      }
+    },
+    "exit": 0
+  },
+  {
+    "name": "Scooby's Laff-A-Lympics - 17 Russia & Caribbean .mp4",
+    "probe": {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "profile": "Main",
+          "codec_type": "video"
+        },
+        {
+          "codec_name": "aac",
+          "profile": "LC",
+          "codec_type": "audio",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "1446.229000"
+      }
+    },
+    "exit": 0
+  },
+  {
+    "name": "Scooby's Laff-A-Lympics - 18 New York & Turkey.mp4",
+    "probe": {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "profile": "Main",
+          "codec_type": "video"
+        },
+        {
+          "codec_name": "aac",
+          "profile": "LC",
+          "codec_type": "audio",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "1447.339000"
+      }
+    },
+    "exit": 0
+  },
+  {
+    "name": "Scooby's Laff-A-Lympics - 19 South America & Transylvanis.mp4",
+    "probe": {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "profile": "Main",
+          "codec_type": "video"
+        },
+        {
+          "codec_name": "aac",
+          "profile": "LC",
+          "codec_type": "audio",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "1445.141000"
+      }
+    },
+    "exit": 0
+  },
+  {
+    "name": "Scooby's Laff-A-Lympics - 20 French Riviera & New Zealand.mp4",
+    "probe": {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "profile": "Main",
+          "codec_type": "video"
+        },
+        {
+          "codec_name": "aac",
+          "profile": "LC",
+          "codec_type": "audio",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "1446.187000"
+      }
+    },
+    "exit": 0
+  },
+  {
+    "name": "Scooby's Laff-A-Lympics - 21 New Orleans & Atlantis.mp4",
+    "probe": {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "profile": "Main",
+          "codec_type": "video"
+        },
+        {
+          "codec_name": "aac",
+          "profile": "LC",
+          "codec_type": "audio",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "1428.331000"
+      }
+    },
+    "exit": 0
+  },
+  {
+    "name": "Scooby's Laff-A-Lympics - 22 Morocco & Wshington.mp4",
+    "probe": {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "profile": "Main",
+          "codec_type": "video"
+        },
+        {
+          "codec_name": "aac",
+          "profile": "LC",
+          "codec_type": "audio",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "1438.336000"
+      }
+    },
+    "exit": 0
+  },
+  {
+    "name": "Scooby's Laff-A-Lympics - 23 Canada & Warsaw, Poland.mp4",
+    "probe": {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "profile": "Main",
+          "codec_type": "video"
+        },
+        {
+          "codec_name": "aac",
+          "profile": "LC",
+          "codec_type": "audio",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "1446.805000"
+      }
+    },
+    "exit": 0
+  },
+  {
+    "name": "Scooby's Laff-A-Lympics - 24 Siam & The Moon.mp4",
+    "probe": {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "profile": "Main",
+          "codec_type": "video"
+        },
+        {
+          "codec_name": "aac",
+          "profile": "LC",
+          "codec_type": "audio",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "1439.851000"
+      }
+    },
+    "exit": 0
+  }
+]

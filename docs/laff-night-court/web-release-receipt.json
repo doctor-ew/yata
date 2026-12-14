@@ -1,0 +1,13 @@
+{
+  "files": [
+    {
+      "file": "src/release-notes.mjs",
+      "etag": "\"015dfaf460deeab8210fa337fe0cc8f2\"",
+      "contentType": "text/javascript; charset=utf-8",
+      "cacheControl": "no-cache, max-age=0, must-revalidate",
+      "oldSha256": "8c72e2365f9113d9739950ce80eda5bcc32c25f2f5281e6d554bfdb29202ed2e",
+      "newSha256": "e99e0300e519486180cadf5dd9b0bbecda0bcf1dfbddb3f686a21582b03d4633"
+    }
+  ],
+  "invalidationId": "IBXDCFGAIX0ZUOPOJV12H54E1S"
+}
