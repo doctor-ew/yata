@@ -49,14 +49,21 @@ def validate_corpus(raw):
             raise ValueError('Inconsistent evidence text')
         url = urlsplit(doc.get('sourceUrl', ''))
         match = doc.get('match', {})
-        if (doc.get('provider') != 'TVmaze' or doc.get('license') != 'CC BY-SA'
-                or url.scheme != 'https' or url.netloc != 'www.tvmaze.com'
-                or not re.fullmatch(r'/episodes/[1-9][0-9]*/[^/]+', url.path)
-                or type(match.get('providerEpisodeId')) is not int
-                or not url.path.startswith(f"/episodes/{match['providerEpisodeId']}/")
-                or match.get('providerSeason') != doc['season']
-                or type(match.get('providerNumber')) is not int or match['providerNumber'] < 1
-                or (match.get('providerNumber') != doc['number'] and match.get('method') != 'canonical-title-numbering-variant')):
+        tvmaze = (doc.get('provider') == 'TVmaze' and doc.get('license') == 'CC BY-SA'
+                  and url.scheme == 'https' and url.netloc == 'www.tvmaze.com'
+                  and re.fullmatch(r'/episodes/[1-9][0-9]*/[^/]+', url.path)
+                  and type(match.get('providerEpisodeId')) is int
+                  and url.path.startswith(f"/episodes/{match['providerEpisodeId']}/")
+                  and match.get('providerSeason') == doc['season']
+                  and type(match.get('providerNumber')) is int and match['providerNumber'] > 0
+                  and (match.get('providerNumber') == doc['number'] or match.get('method') == 'canonical-title-numbering-variant'))
+        wikipedia = (doc.get('provider') == 'Wikipedia' and doc.get('license') == 'CC BY-SA 4.0'
+                     and re.fullmatch(r'https://en\.wikipedia\.org/w/index\.php\?title=List_of_G\.I\._Joe:_A_Real_American_Hero_episodes&oldid=[1-9][0-9]*#ep[1-9][0-9]*', doc.get('sourceUrl', ''))
+                     and doc.get('showId') == 'gi-joe' and match.get('method') == 'reviewed-episode-crosswalk'
+                     and str(match.get('sourceRevision')) == url.query.split('oldid=')[-1]
+                     and match.get('sourceAnchor') == url.fragment
+                     and match.get('providerSeason') == doc['season'] and match.get('providerNumber') == doc['number'])
+        if not (tvmaze or wikipedia):
             raise ValueError('Unverified provider mapping')
         record = {k: v for k, v in doc.items() if k not in ('evidenceId', 'fetchedAt')}
         if digest(canonical_bytes(record)) != doc['evidenceId']:

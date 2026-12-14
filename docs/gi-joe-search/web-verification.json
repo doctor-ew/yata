@@ -1,0 +1,18 @@
+[
+  {
+    "file": "src/buddy-evidence.mjs",
+    "matches": true
+  },
+  {
+    "file": "src/buddy-ui.mjs",
+    "matches": true
+  },
+  {
+    "file": "src/release-notes.mjs",
+    "matches": true
+  },
+  {
+    "file": "ATTRIBUTION.md",
+    "matches": true
+  }
+]

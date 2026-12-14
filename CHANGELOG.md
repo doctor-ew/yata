@@ -1,5 +1,14 @@
 # YATA changelog
 
+## 2026-12-14 — G.I. Joe content and search update
+
+- 2026-12-14 remote content and web search update: repaired 95 G.I. Joe episodes with official Hasbro YouTube sources and added attributed whole-episode plot search. Search results require your selection before playback; exact dialogue and timestamps are not indexed.
+
+- Repaired 95 original-era G.I. Joe entries with official Hasbro YouTube sources; retained unavailable Archive links for provenance. Other shows and channel assignments are unchanged.
+- Added 95 attributed Wikipedia episode summaries to plot search. Existing searchable coverage is retained except one Dukes episode with no verified direct source; 26 Dukes search bindings now use their published YouTube replacements.
+- Search citations identify Wikipedia and its CC BY-SA 4.0 license. Whole-episode summaries support story queries, not exact dialogue or scene timestamps. Existing native packages have not been rebuilt.
+
+
 User-visible changes to YATA web, Android and Arcade. Versioned dates use GitHub release publication dates in UTC. Early web milestones are backfilled from repository history. Android downloads are debug-signed sideload prereleases; iOS/TestFlight is not released. Media availability can change.
 
 ## Unreleased

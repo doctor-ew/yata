@@ -1,0 +1,27 @@
+{
+  "artifactSha256": "c9e82d424377e2969c1a549597dd73adb19150c1af299797002841c21bbbec3a",
+  "changes": {
+    "yata-episode-retrieval-pilot": [
+      {
+        "action": "Modify",
+        "type": "AWS::Lambda::Function",
+        "logicalId": "Ingest",
+        "replacement": "False"
+      },
+      {
+        "action": "Modify",
+        "type": "AWS::Lambda::Function",
+        "logicalId": "Search",
+        "replacement": "False"
+      }
+    ]
+  },
+  "outputs": {
+    "AllowanceTable": "yata-episode-retrieval-pilot-Allowance-F27OTGPT1OBC",
+    "IngestFunction": "yata-episode-retrieval-pilot-ingest",
+    "EvidenceBucket": "yata-episode-retrieval-pilot-evidence-fpuh9n6z8p7x",
+    "VectorIndexArn": "arn:aws:s3vectors:us-east-1:432230020714:bucket/yata-episodes-pilot-432230020714/index/episode-summaries-v1",
+    "JevCredentialArn": "arn:aws:secretsmanager:us-east-1:432230020714:secret:JevCredential-MJz2os516Lxf-NFvANO",
+    "SearchFunction": "yata-episode-retrieval-pilot-search"
+  }
+}
