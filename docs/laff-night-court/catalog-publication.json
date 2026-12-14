@@ -1,0 +1,32 @@
+{
+  "version": 2,
+  "requires": [
+    "channel-registry-v1"
+  ],
+  "channelIds": [
+    "mixed",
+    "action",
+    "scifi",
+    "cartoons",
+    "nick",
+    "game-shows",
+    "comedy",
+    "drama",
+    "seventies",
+    "late-night"
+  ],
+  "revision": "ff7188207d64a640d3f138a4658a2d71135a842931b6afc2fd4bbbb2120d8886",
+  "catalog": "data/catalogs/ff7188207d64a640d3f138a4658a2d71135a842931b6afc2fd4bbbb2120d8886.json",
+  "updatedAt": "2026-12-14T19:48:36.363Z",
+  "counts": {
+    "shows": 352,
+    "episodes": 14288,
+    "sources": 14843
+  },
+  "manifestPath": "data/published-catalog-v3-manifest.json",
+  "invalidationId": "I2FW4TQ9BX3ZQ7WY5U3KP7NM9P",
+  "cacheInvalidationPending": false,
+  "unchanged": false,
+  "compatibilityPending": false,
+  "compatibilityRevision": "3a775a4a52b1af987adacd172eead0fb407f149c1483c22edacaba6cba2b798f"
+}

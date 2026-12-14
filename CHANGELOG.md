@@ -1,5 +1,9 @@
 # YATA changelog
 
+## 2026-12-14 — Laff-A-Lympics catalog addition
+
+- 2026-12-14 catalog update: added all 24 Laff-A-Lympics episodes to Saturday Morning, with season and episode selection and original Archive source links. Source availability and codecs were checked; full-episode audio and language review remains incomplete.
+
 ## 2026-12-14 — G.I. Joe content and search update
 
 - 2026-12-14 remote content and web search update: repaired 95 G.I. Joe episodes with official Hasbro YouTube sources and added attributed whole-episode plot search. Search results require your selection before playback; exact dialogue and timestamps are not indexed.
