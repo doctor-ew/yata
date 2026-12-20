@@ -124,7 +124,7 @@
     "episodeId": "ad-9e5275f123f7b2c67f6a",
     "archiveItem": "https://archive.org/details/1984-at-t-long-distance-how-much-will-it-cost-fred-to-call-them-tv-commercial",
     "file": "1984 AT&T Long Distance How much will it cost Fred to call them? TV Commercial.mp4",
-    "durationSeconds": 31.0,
+    "durationSeconds": 31,
     "codec": "h264/aac",
     "sha256": "2595c7bc154a675de6d7e2a09f0e35d31ea6252144d8aa5e34bf9f53cbe340b4",
     "rights": null,
@@ -201,7 +201,7 @@
     "episodeId": "ad-47247f55f27b5787bf4e",
     "archiveItem": "https://archive.org/details/1987-chevrolet-performance-week-commercial",
     "file": "1987 Chevrolet Performance Week Commercial.ia.mp4",
-    "durationSeconds": 30.0,
+    "durationSeconds": 30,
     "codec": "h264/aac",
     "sha256": "488efc45adc52c9f3afd1e51d61369f4464176a91aacd3176b2946bb1fe3fbec",
     "rights": null,
@@ -361,5 +361,1196 @@
     "rights": null,
     "licenseDeclaration": null,
     "checkedOn": "2026-12-19"
+  },
+  {
+    "episodeId": "ad-96e5d398a9b529afa8d4",
+    "archiveItem": "https://archive.org/details/youtube-z5LvqRl9g5A",
+    "file": "z5LvqRl9g5A.mp4",
+    "durationSeconds": 29.63,
+    "codec": "h264/aac",
+    "sha256": "c257965c76b6b3050eb60c7086bc2e860493166fb83b43df5bb54936b9fc3565",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "0123270531316363",
+      "0f0f1f373b636363",
+      "0b03070f0f0f0703",
+      "171f17073b636363",
+      "3b2b2b6b6b6b6b6b",
+      "332b0f1f1e0f1f17"
+    ]
+  },
+  {
+    "episodeId": "ad-6ee246dd3e5389df64e5",
+    "archiveItem": "https://archive.org/details/1989-seiko-watches-the-future-of-time-tv-commercial",
+    "file": "1989 Seiko Watches _The future of time_ TV Commercial.mp4",
+    "durationSeconds": 30.33,
+    "codec": "h264/aac",
+    "sha256": "0ce0ce1593e2750e2ba6bf397428aa3d48575b9f45943f5f849abb9e17e59ebe",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "1111391736691919",
+      "332d4d0f0f0d0923",
+      "43090d0f0d4d3135",
+      "332b0b53030f2703",
+      "4746474b4b434f0b",
+      "001e16160c0c0c00"
+    ]
+  },
+  {
+    "episodeId": "ad-20f7b1e7bfa40b735fa2",
+    "archiveItem": "https://archive.org/details/radio-shack-bicycle-radios-commercial-1976",
+    "file": "Radio Shack 'Bicycle Radios' Commercial (1976).mp4",
+    "durationSeconds": 34.18,
+    "codec": "h264/aac",
+    "sha256": "0cd8c62132c8b524617f693278648285ab57bf375478d4e265163bcd21b6a8a0",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "424343536b01033f",
+      "66670f1e1c1e3f1d",
+      "030b3b3b33370333",
+      "0405271b1b0b4d0f",
+      "0f1b3b3b25251b3b",
+      "0f0f0f2d0f0c1818",
+      "0000001a2a000000"
+    ]
+  },
+  {
+    "episodeId": "ad-41264d4ce0a6232055bf",
+    "archiveItem": "https://archive.org/details/CLE-B14_10996-12801",
+    "file": "10996_IBM-PC-Ad-ABC-WEWS-5_1985-09-18.ia.mp4",
+    "durationSeconds": 60.2,
+    "codec": "h264/aac",
+    "sha256": "6818a331340eff953126d87e73bc841b8a6362e269e77ba8d335fbf953374266",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "c2f7e3c3f3e7c7c7",
+      "200c9e8e0e9e4820",
+      "6361793d3a3a3a19",
+      "4347979635393d24",
+      "6b7335e7b791b3db",
+      "6b27b5b9ab2b29cb",
+      "d9c9d9fc141dddcd",
+      "3c38f938bab33b3b",
+      "1e12324df53d7306",
+      "9a1c3879f8d8ccdc",
+      "ca26343617134333",
+      "01419a86861ac001"
+    ]
+  },
+  {
+    "episodeId": "ad-75bf35cc50bc6e0830a7",
+    "archiveItem": "https://archive.org/details/Commodore_64_1983_Commodore_US_a2.avi",
+    "file": "Commodore_64_1983_Commodore_US_a2.mp4",
+    "durationSeconds": 30.03,
+    "codec": "h264/aac",
+    "sha256": "a8d5f0d985d0527a8da193aeb3b9119a843a141a6b0a50265b319322894ba001",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "3c802f2f4a6a2000",
+      "cdecececd4336169",
+      "376379fbf1370727",
+      "1fb0b9f8c4432f67",
+      "3fc9cdcdc9c12307",
+      "3f494b4951c12327"
+    ]
+  },
+  {
+    "episodeId": "ad-5141930ee15bef5ea550",
+    "archiveItem": "https://archive.org/details/Commodore_64_1982_Commodore_US",
+    "file": "Commodore_64_1982_Commodore_US.ia.mp4",
+    "durationSeconds": 9.96,
+    "codec": "h264/aac",
+    "sha256": "01e6f922281ac467eae3c20c5aecf43d7b5a0ff772669ca70b4c2b94e318daf2",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "00181c1c1c3c1918",
+      "7f7f1717f9f1c3b4"
+    ]
+  },
+  {
+    "episodeId": "ad-b22a6b99aedc32c3971a",
+    "archiveItem": "https://archive.org/details/Commodore_64_1985_Commodore_US_repaired_audio",
+    "file": "Commodore_64_1985_Commodore_US_Repaired_Audio.ia.mp4",
+    "durationSeconds": 29.94,
+    "codec": "h264/aac",
+    "sha256": "ec492582d8b86d889ae1dcce4d8541519ef0cb295f26b64260636d0114026d21",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "49c1990d4dcfc6cd",
+      "1707233313696165",
+      "51c9296967614f0f",
+      "357171777797b787",
+      "59c1c3e7e3c34343",
+      "7c37f753a3c7c3cd"
+    ]
+  },
+  {
+    "episodeId": "ad-20df8f25539ff0333c74",
+    "archiveItem": "https://archive.org/details/youtube-IDTeHBTfv2U",
+    "file": "IDTeHBTfv2U.mp4",
+    "durationSeconds": 30.95,
+    "codec": "h264/aac",
+    "sha256": "f9710b4a9a713cb45599b922299248adff3a63093b0e9faedcbad703a876ff25",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "0103030d0e1c1c41",
+      "c90d011736509323",
+      "7d794dccd6c6e761",
+      "01010141c1c1c141",
+      "47515a5c68785851",
+      "4d61717971e1a161"
+    ]
+  },
+  {
+    "episodeId": "ad-c0de97c7239eb73dc65f",
+    "archiveItem": "https://archive.org/details/Radioshack_09-27-1978",
+    "file": "Radioshack_09-27-1978.mp4",
+    "durationSeconds": 30.06,
+    "codec": "h264/aac",
+    "sha256": "3b96af84f0306e5d10dd028518f513b81d7b48a3ad813710b236655de5bba61a",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "755bab3531315575",
+      "091838795d670d0f",
+      "496d431f1f1b2267",
+      "0f0f263f394d4d49",
+      "191f260a42080909",
+      "0f0f0f4d0f0f1e1c"
+    ]
+  },
+  {
+    "episodeId": "ad-f1758e7e2e9c450d31d1",
+    "archiveItem": "https://archive.org/details/memorex-has-the-edge-1986-tv-commercial",
+    "file": "Memorex Has The Edge 1986 TV Commercial.ia.mp4",
+    "durationSeconds": 29.9,
+    "codec": "h264/aac",
+    "sha256": "9fd2ec7630e0593c3f765c67588771900dbb0c158a104640110beae40c363308",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "2181890989090901",
+      "59796dc989494921",
+      "6dcdc5cdcccce871",
+      "71a9899999995d2d",
+      "6169e5a5a5a53539",
+      "7959373b49d9590f"
+    ]
+  },
+  {
+    "episodeId": "ad-ea61eac4c0acb37ec86f",
+    "archiveItem": "https://archive.org/details/youtube-hF30pK3a7-g",
+    "file": "hF30pK3a7-g.mp4",
+    "durationSeconds": 29.64,
+    "codec": "h264/aac",
+    "sha256": "961b2e5bac2f74e563da15e98683fba53553eaeb329e20adae7d22d4ec195fe6",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "26244ff1e18f1f19",
+      "0d456705cdcd3319",
+      "497131e1d9cdcdd9",
+      "0f17174b4d482f2f",
+      "9959357531b1b173",
+      "9c8c47554d5d131d"
+    ]
+  },
+  {
+    "episodeId": "ad-024777f8c8b15fadba9b",
+    "archiveItem": "https://archive.org/details/1989-radio-shack-tandy-1000-sl-commercial",
+    "file": "1989 Radio Shack - Tandy 1000 SL Commercial.ia.mp4",
+    "durationSeconds": 29.83,
+    "codec": "h264/aac",
+    "sha256": "a3d76d2272d3adcf311d65cd5fe3ae384d218b87d69aa44b68e4f0646b82b6df",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "101a382a3b330719",
+      "1e3f3b3f1f034307",
+      "26020b19010d0f07",
+      "1c0808080c2e6a3e",
+      "23331313131f7326",
+      "161701090d133131"
+    ]
+  },
+  {
+    "episodeId": "ad-02d2e9251bc1010aae33",
+    "archiveItem": "https://archive.org/details/RadioShackModel1001984TVCommercial",
+    "file": "Radio Shack Model 100 1984 TV commercial.mp4",
+    "durationSeconds": 30.92,
+    "codec": "h264/aac",
+    "sha256": "581a524c52bb1dd022a91e8bec2650af88d600b31a825dd2d407f3eb9730de58",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "735d4f0745677b77",
+      "0720312cb0a49911",
+      "47631d1d1f131396",
+      "c0f011730d0d1d4d",
+      "3f2d036323360f4f",
+      "362e3f3b0b063d00"
+    ]
+  },
+  {
+    "episodeId": "ad-3e2550d95ae8c9c37a7e",
+    "archiveItem": "https://archive.org/details/1978-panasonic-vhs-vcr-commercial",
+    "file": "1978 Panasonic VHS VCR commercial.mp4",
+    "durationSeconds": 30.39,
+    "codec": "h264/aac",
+    "sha256": "aa1b99120413061b1639bd69aa02d1a894bbbba472a55533b89ff42b9c67039b",
+    "rights": null,
+    "licenseDeclaration": "https://creativecommons.org/licenses/by-nd/4.0/",
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "0101070f71714579",
+      "07614d4959795359",
+      "f3cfcf4f4f2f2f2f",
+      "9f870f0f96316974",
+      "bf8f0f1f16314179",
+      "61970f277164c8c0"
+    ]
+  },
+  {
+    "episodeId": "ad-31f063b875fafb665bc4",
+    "archiveItem": "https://archive.org/details/panasonic-vcr-commercial",
+    "file": "Panasonic VCR Commercial.mp4",
+    "durationSeconds": 29.82,
+    "codec": "h264/aac",
+    "sha256": "07badec07c526b6f5761d303c7eccd477cbd1e93c908c62daf841d3b8a94c8bb",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "0b2b0b1b53030303",
+      "1319131313032727",
+      "0f3f331b39030707",
+      "163737161e1e2e0e",
+      "0b03271b1f17132a",
+      "2b2303274707072b"
+    ]
+  },
+  {
+    "episodeId": "ad-8e2239b62bda1bee931f",
+    "archiveItem": "https://archive.org/details/youtube-WVZNS-u9xOA",
+    "file": "WVZNS-u9xOA.mp4",
+    "durationSeconds": 31.09,
+    "codec": "h264/aac",
+    "sha256": "97c40814723218d1e087968f219cabb473efaf5ed3e0e8f324a8074ece047c82",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "41410d07078d0545",
+      "2b9b1b0f2705032b",
+      "6f3f1d9d3c3a3c33",
+      "313d3c1c5f5b4b4f",
+      "193d0d4b4367e52d",
+      "0f070707073b3f1d"
+    ]
+  },
+  {
+    "episodeId": "ad-bdd825cff73a63c20e41",
+    "archiveItem": "https://archive.org/details/1986-wrigleys-doublemint-gum-double-your-pleasure-tv-commercial",
+    "file": "1986 Wrigley's Doublemint Gum _Double Your Pleasure_ TV Commercial.mp4",
+    "durationSeconds": 30.53,
+    "codec": "h264/aac",
+    "sha256": "c10850be0cffa886c27d3b51b6569f59605390c21bba4e2a6ac6c5654787e24e",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "0703133b1b1b1b1b",
+      "0f17333337270323",
+      "131b1b236379733f",
+      "2b2d2d0b2b2b2b0d",
+      "13072b2b2f2b2b0f",
+      "070d17171f1b1b1f"
+    ]
+  },
+  {
+    "episodeId": "ad-d677217d5231d3826d2e",
+    "archiveItem": "https://archive.org/details/CLE-B41_121620-122525",
+    "file": "121620_Juicy-Fruit-Ad-TNT_1989-09-17.ia.mp4",
+    "durationSeconds": 30.18,
+    "codec": "h264/aac",
+    "sha256": "b014865944d6d7ce7be32fe8c16e20ea8f81f8cd024fa4765c284e888c5fd690",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "bfdfc5c3c28a149c",
+      "5931311533b6b67a",
+      "b2f9b9b991b32333",
+      "2f2d3d371f1b1319",
+      "5c1c3a3a7e767cec",
+      "810f0f1b1b9b151f"
+    ]
+  },
+  {
+    "episodeId": "ad-db545817639794d89427",
+    "archiveItem": "https://archive.org/details/mc-donalds-99c-big-mac-1985-tv-commercial",
+    "file": "McDonalds 99c Big Mac 1985 TV Commercial.ia.mp4",
+    "durationSeconds": 30.07,
+    "codec": "h264/aac",
+    "sha256": "c68c38e91851d07156ae63a28295ffc26fb3d933fb50eb70a35e8d119dc88c12",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "0019010703030203",
+      "84f078580c1c9c1c",
+      "4171333b191d1c1b",
+      "8263623b1e1c1c1e",
+      "078597869e9e3a1e",
+      "060636161e1e3b0f"
+    ]
+  },
+  {
+    "episodeId": "ad-82bd153a71d14a2cc9a8",
+    "archiveItem": "https://archive.org/details/CLE-B27_309251-310151",
+    "file": "309251_Wendys-Big-Classic-Cheeseburger-Ad-TBS_1989-08-27.ia.mp4",
+    "durationSeconds": 30,
+    "codec": "h264/aac",
+    "sha256": "c2158aa37617d361c34dcfd57fd3d61cf5f759d33784023d48a66425373a1a42",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "dad655bbbab637b7",
+      "f382cece445470b2",
+      "3c3927af9fcf8f9f",
+      "393aba16333737b7",
+      "ccdcdf97337735b5",
+      "1ec7cfef8fcf3e3e"
+    ]
+  },
+  {
+    "episodeId": "ad-d370c2e217bf556442b4",
+    "archiveItem": "https://archive.org/details/CLE-B14_495063-495976",
+    "file": "495063_Pizza-Hut-Pan-Pizza-Ad-ABC-WEWS-5_1986-11-28.ia.mp4",
+    "durationSeconds": 30.44,
+    "codec": "h264/aac",
+    "sha256": "5d8928cd741f5cb7b3244fcb8bab4e0e0488d88b81db8aa35bc52dfd01708e53",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "c9633f3c78e49dd9",
+      "f3f37373f179739f",
+      "0949a18161416159",
+      "3cb631373736b838",
+      "131b191931797a73",
+      "11111d3630713cf8"
+    ]
+  },
+  {
+    "episodeId": "ad-60e1adbf12ee345b1a91",
+    "archiveItem": "https://archive.org/details/burger-king-search-for-herb-1985-tv-commercial",
+    "file": "Burger King - Search For Herb (1985) TV Commercial.ia.mp4",
+    "durationSeconds": 30.19,
+    "codec": "h264/aac",
+    "sha256": "f99a78e0ee4491c8009cdd2281637dd6aa6ca61082cbc95d1a1d30edf77f711f",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "1b191d15678b9ba9",
+      "1c2e6bb9f1757979",
+      "0145c848504141c5",
+      "3f1f79ec891c3e78",
+      "1f3f7f7f5f3b7b77",
+      "860f2d3f5dd5ca2e"
+    ]
+  },
+  {
+    "episodeId": "ad-824e6a257335dc231847",
+    "archiveItem": "https://archive.org/details/1985-wendys-breakfast-yours-for-a-song-tv-commercial",
+    "file": "1985 Wendy's Breakfast _Yours for a song_ TV Commercial.mp4",
+    "durationSeconds": 30.28,
+    "codec": "h264/aac",
+    "sha256": "c8eb80ac1906587adcf69deb2312cf1cc021bda3076cf6c49af8946933b0f8bf",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "171f1f0f27171323",
+      "171f1f0f27171323",
+      "231b1b1b1d592b09",
+      "231b091f1d5b2b0b",
+      "031333233b23630b",
+      "171f1f0f271f0327"
+    ]
+  },
+  {
+    "episodeId": "ad-40001507dd589ecbe4ef",
+    "archiveItem": "https://archive.org/details/morgan-freeman-alka-selsa",
+    "file": "Morgan Freeman Alka Selsa.ia.mp4",
+    "durationSeconds": 20.03,
+    "codec": "h264/aac",
+    "sha256": "4b888a22120c1e5b25fd18079442a0ee373c10540ee42d157fe945312a7eb5ad",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "779f2f1f4f6f3743",
+      "6da72f355b5b6f57",
+      "2bbb2d2e2e472f26",
+      "5f66437333252c3a"
+    ]
+  },
+  {
+    "episodeId": "ad-7a854245aceae2d7cd63",
+    "archiveItem": "https://archive.org/details/wendys-chicken-club-1984",
+    "file": "Wendy's Chicken Club 1984.mp4",
+    "durationSeconds": 30.36,
+    "codec": "h264/aac",
+    "sha256": "c4ba79ccf1de6ff6ba16f437b4db3f3d4d1bbb06db57bb06b5b153ddc40534b5",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "838686e6c42cec93",
+      "83a6ccc6464ccc13",
+      "0386e6c64a4ec6ab",
+      "8e07070f61390c0f",
+      "0402670313061620",
+      "040c0e171e060e0c"
+    ]
+  },
+  {
+    "episodeId": "ad-447e3b0c33ad65a70f11",
+    "archiveItem": "https://archive.org/details/mc-donalds-larry-bird-1980-tv-commercial",
+    "file": "McDonalds - Larry Bird 1980 TV Commercial.ia.mp4",
+    "durationSeconds": 30.07,
+    "codec": "h264/aac",
+    "sha256": "57a84f75e10807cf89a30106127de6ae159aaac2a3eaf38f1b41bfc12c361546",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "0c091b0307074fcd",
+      "0901131327952230",
+      "0387860753c30703",
+      "03331b0305253cd0",
+      "09393b37150f179c",
+      "000f1f33170f0b02"
+    ]
+  },
+  {
+    "episodeId": "ad-14737ed5b81b9d5acc86",
+    "archiveItem": "https://archive.org/details/oscar-mayer-bun-length-hot-dog-commercial-1988",
+    "file": "Oscar Mayer Bun Length Hot Dog Commercial 1988.mp4",
+    "durationSeconds": 16.07,
+    "codec": "h264/aac",
+    "sha256": "1624fddcbc20379f8b7b5eb83de6dc999a6abafe25168882273f78d9627bfd3a",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "b7a7adcdcf3cf47c",
+      "b7b46ac33169b0b6",
+      "6636462c0c181003"
+    ]
+  },
+  {
+    "episodeId": "ad-ddbe45248230cf45ccdb",
+    "archiveItem": "https://archive.org/details/1973-commercial-for-kfc-2",
+    "file": "1973 commercial for KFC (2).mp4",
+    "durationSeconds": 32.96,
+    "codec": "h264/aac",
+    "sha256": "13e988800aef7daf5977471fced731f9476d3f32c2c8c028fe2c3bc16d460c07",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "4161357d0f63c38d",
+      "51716161c1898908",
+      "51717161d1464244",
+      "5171696965657131",
+      "12d4d8697b3b7d46",
+      "7169656163737175",
+      "655159d15371585c"
+    ]
+  },
+  {
+    "episodeId": "ad-5f141c536b17a53e9d7a",
+    "archiveItem": "https://archive.org/details/CLE-B27_224961-225911",
+    "file": "224961_ATandT-Reach-Out-America-Plan-Promo-CBS-WJW8_1989-07-13.ia.mp4",
+    "durationSeconds": 31.67,
+    "codec": "h264/aac",
+    "sha256": "bdc359213fbf495c25530205dfb2ba8c3ae75f896ec57f81f2e9038ab28008ff",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "010d1f1e0e06372f",
+      "0f0f37370f1f270f",
+      "00332220132e344c",
+      "4c1600282b323048",
+      "482c2c10380c0000",
+      "0000002b3a060e12"
+    ]
+  },
+  {
+    "episodeId": "ad-4fa937b3da87fec23651",
+    "archiveItem": "https://archive.org/details/1989-brut-commercial",
+    "file": "1989 Brut Commercial.ia.mp4",
+    "durationSeconds": 15.3,
+    "codec": "h264/aac",
+    "sha256": "8800282e0aa595a6c726b7efa2c80cc6bb61db91a26e0f2318073c13e366a22a",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "141800100c060616",
+      "4000000d0d0d0d61",
+      "3030313919343474"
+    ]
+  },
+  {
+    "episodeId": "ad-fa79eb3f36a40f5cbeb9",
+    "archiveItem": "https://archive.org/details/CLE-B19_171733-172632",
+    "file": "171733_Polaroid-Spectra-System-Ad-ABC-WEWS-5_1987-11-15.ia.mp4",
+    "durationSeconds": 30,
+    "codec": "h264/aac",
+    "sha256": "7a1a431d452e2ffae6f8e11351a10d336296d7c128840f4c4356db4d2bdfee67",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "d193531353735bf1",
+      "4e07262727271fd8",
+      "991f273726262668",
+      "3a664e4d4d4c3c82",
+      "5ed8cf0d4773333b",
+      "1636330b33171771"
+    ]
+  },
+  {
+    "episodeId": "ad-05d4608e1505fe76e8bd",
+    "archiveItem": "https://archive.org/details/at-t-seeing-tomorrow-1983-tv-commercial",
+    "file": "AT&T Seeing Tomorrow 1983 TV Commercial.ia.mp4",
+    "durationSeconds": 60.51,
+    "codec": "h264/aac",
+    "sha256": "67b74a7dd7355de28251eb9e3c0eff815a98b8610826e5280a76a577c1c5b709",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "196f2f1f1b6b2929",
+      "6373737455442163",
+      "2b5346163357363b",
+      "4347137160684801",
+      "1f1b190f0b274746",
+      "1e1f330f0f0f0f00",
+      "0349495b4b2d6f6e",
+      "3d21632b2d191909",
+      "3d4f5b5979797133",
+      "f13b195d7c6c7875",
+      "4e462d1d37566c78",
+      "694d474747651f1e"
+    ]
+  },
+  {
+    "episodeId": "ad-58a6e544bb4aef5ccce3",
+    "archiveItem": "https://archive.org/details/youtube-Mh7ihzgy-KI",
+    "file": "Mh7ihzgy-KI.mp4",
+    "durationSeconds": 29.28,
+    "codec": "h264/aac",
+    "sha256": "cdb1d9cb1c7dc16dbe4a6aed418529526e227c6e59139dc944036fb3fbcd82f1",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "5f1f5f1b1e0e4b0d",
+      "4f77737b3f6d6d77",
+      "77171f971e575d3c",
+      "c78727274fcb9935",
+      "5547473333434373",
+      "7e6f4f4e4c1c163a"
+    ]
+  },
+  {
+    "episodeId": "ad-bc3ee3d19575b0299d4b",
+    "archiveItem": "https://archive.org/details/chanel-antaeus-1982",
+    "file": "Chanel - Antaeus 1982.ia.mp4",
+    "durationSeconds": 31.21,
+    "codec": "h264/aac",
+    "sha256": "47aefcee7a19268d7665d93494f9033001d21931997c383473c60301c408bc46",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "41616567634b4b4b",
+      "41e1e1c999ad659d",
+      "7d79797963676b6f",
+      "c5a1c971794b4f4f",
+      "c1e131b181e1c109",
+      "0161312121234971"
+    ]
+  },
+  {
+    "episodeId": "ad-15dbf0f520ee9c248070",
+    "archiveItem": "https://archive.org/details/youtube-ijVijP-CDVI",
+    "file": "ijVijP-CDVI.mp4",
+    "durationSeconds": 29.98,
+    "codec": "h264/aac",
+    "sha256": "3e7a31866b27d77efba88d1b3f36474df1e1df8f50e92b808d7ea142a0f973d8",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "66c6c70f0dad9905",
+      "fb7f76bcbb951707",
+      "fb7f6d2cbb150f27",
+      "dbeff7dbd797b727",
+      "b8b2ca9ed3e32e3e",
+      "303b3e23271f0d0f"
+    ]
+  },
+  {
+    "episodeId": "ad-d17c3b843e0afe1bbc04",
+    "archiveItem": "https://archive.org/details/1984-pepto-bismol-its-great-for-heartburn-on-a-cruise-ship-tv-commercial",
+    "file": "1984 Pepto Bismol \"It's great for heartburn on a cruise ship\" TV Commercial.ia.mp4",
+    "durationSeconds": 31.56,
+    "codec": "h264/aac",
+    "sha256": "c444378e0615415f105bc46811672e3090aa61c5974856a5af525f0f64ae17cd",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "2f174f1b331f1b07",
+      "0b331315131b1f03",
+      "330d070f071e3e1f",
+      "0717070f0f1f1b0b",
+      "0e0f2b2b2b2f171b",
+      "0b0b0f0b0b0f270f"
+    ]
+  },
+  {
+    "episodeId": "ad-1f0b0c34e4b599e44166",
+    "archiveItem": "https://archive.org/details/1987-crest-tartar-control-commercial",
+    "file": "1987 Crest - Tartar Control Commercial.ia.mp4",
+    "durationSeconds": 29.77,
+    "codec": "h264/aac",
+    "sha256": "23ad95dbdc940184b7bd5c3e32be8580a71d8760277f5a639a684b07522ec938",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "3139391919393957",
+      "236b612321636361",
+      "21615959593b1b3b",
+      "3933174b47472f2f",
+      "6303050d0c0c040d",
+      "430309090d0d0d0b"
+    ]
+  },
+  {
+    "episodeId": "ad-3c9c7f8254a15398b621",
+    "archiveItem": "https://archive.org/details/1989-kodak-batteries-commercial",
+    "file": "1989 Kodak Batteries Commercial.ia.mp4",
+    "durationSeconds": 15.5,
+    "codec": "h264/aac",
+    "sha256": "3abeb8ff3f57f430cd8dace61306fbf00f93fb0b57a601be5e20483a31bfeeaf",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "000000000c040400",
+      "4641002c2f2f6744",
+      "0f0f061616042c2c"
+    ]
+  },
+  {
+    "episodeId": "ad-fb53ba7645ed64110257",
+    "archiveItem": "https://archive.org/details/1978-oldsmobile-cutlass-salon-commercial_202510",
+    "file": "1978 Oldsmobile Cutlass Salon Commercial.ia.mp4",
+    "durationSeconds": 31.02,
+    "codec": "h264/aac",
+    "sha256": "f286a6eb5b8e52eb99edb5bb051e60908c306ce8962000c64ca63f2176a7fe61",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "1b032383136f450f",
+      "494d4c3557476647",
+      "0f0f2713131f1f0f",
+      "630317070f273171",
+      "1e5f4b970d0f2f2f",
+      "2b09196b0bc17137"
+    ]
+  },
+  {
+    "episodeId": "ad-babc77b338bf877c8f11",
+    "archiveItem": "https://archive.org/details/1988-commercial-for-toyota-landcrusier",
+    "file": "1988 commercial for Toyota Landcrusier.ia.mp4",
+    "durationSeconds": 29.9,
+    "codec": "h264/aac",
+    "sha256": "acc0f8762666d699c71453d725942d06892b9848e7c294053f5de055ad7c8b90",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "080060dcedf1f0e4",
+      "0004040913838585",
+      "caed6c6859527ef8",
+      "b0f2e064ce1e1e38",
+      "189971f43c190280",
+      "0070381ededc1e28"
+    ]
+  },
+  {
+    "episodeId": "ad-9b56cd4999c3388523f3",
+    "archiveItem": "https://archive.org/details/youtube-rrPzRkrMdVU",
+    "file": "rrPzRkrMdVU.mp4",
+    "durationSeconds": 30.25,
+    "codec": "h264/aac",
+    "sha256": "9d17072a1e1db167b491825c0bc33ac6bada833ed51fc476562300dcc9ae7214",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "0307130f49715151",
+      "0745071559617125",
+      "410d693f078dc4f0",
+      "61484f4f4d8d998c",
+      "96316959592d3576",
+      "060e2e2e0f056567"
+    ]
+  },
+  {
+    "episodeId": "ad-610a1bae27ab4cc8a31e",
+    "archiveItem": "https://archive.org/details/buick-rain-man-1989-tv-commercial",
+    "file": "Buick - Rain Man 1989 TV Commercial.ia.mp4",
+    "durationSeconds": 29.94,
+    "codec": "h264/aac",
+    "sha256": "cc20e536ef056390e5981c25ce9aa92cab6ed7b177694f631248eaccc019bdd3",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "41090d6531340606",
+      "0133270d19761100",
+      "947e3f3938c99000",
+      "00003c0f0d1b1c00",
+      "000c0f6d6d600000",
+      "000c0e0d09010000"
+    ]
+  },
+  {
+    "episodeId": "ad-136bb5e785f083106612",
+    "archiveItem": "https://archive.org/details/1972-oldsmobile-cutlass-supreme-commercial-with-james-hampton-alternative-version",
+    "file": "1972 Oldsmobile Cutlass Supreme Commercial with James Hampton (alternative version).mp4",
+    "durationSeconds": 36.15,
+    "codec": "h264/aac",
+    "sha256": "0ca64933b0071917cb95af33f7f8b7b0b87ac1b0fafd49b5cb9af615f3165142",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "00000a161f290000",
+      "2f2f3f3f1f0d2773",
+      "2d0f1f130f373303",
+      "33332727370e0f0d",
+      "19152725395b0307",
+      "0347676336773f03",
+      "00160e1c0c0c0400"
+    ]
+  },
+  {
+    "episodeId": "ad-965a0ed903ad89251428",
+    "archiveItem": "https://archive.org/details/youtube-Szcf42Mlurw",
+    "file": "Szcf42Mlurw.mp4",
+    "durationSeconds": 31.01,
+    "codec": "h264/aac",
+    "sha256": "16e5cb490d5958e1efdf07a2e31d32ae6beee126be528a19ada18ca7661c2776",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "4d4407474793030f",
+      "309114d1181a391d",
+      "25610b4d131b584d",
+      "454d493b3769303a",
+      "0901010173537139",
+      "0404040462730606"
+    ]
+  },
+  {
+    "episodeId": "ad-998015f73fe7fac4014e",
+    "archiveItem": "https://archive.org/details/youtube--0P1QmcY1TA",
+    "file": "-0P1QmcY1TA.mp4",
+    "durationSeconds": 30.11,
+    "codec": "h264/aac",
+    "sha256": "dfbb9b063cd04cb980debf3ecf4fdd16f634cf0e84a99df889bb43e37a35a5ca",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "0c195c5d3939382c",
+      "060f070e0e0c010b",
+      "0f19414d275f0f7e",
+      "023337341183c747",
+      "9f9f9e9fc9989999",
+      "b3afafafcba786c9"
+    ]
+  },
+  {
+    "episodeId": "ad-4191eafa9a78fc7166a3",
+    "archiveItem": "https://archive.org/details/youtube-quvA5xyQqAM",
+    "file": "quvA5xyQqAM.mp4",
+    "durationSeconds": 37.26,
+    "codec": "h264/aac",
+    "sha256": "629a77e4e4934c51d549b480bef2a207d4fed9a5c52e123dbc2155465f589d5e",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "3a2b034b03030303",
+      "2f2f273939191b03",
+      "79656f0d3f353747",
+      "230f0707337b3937",
+      "23034b0565665020",
+      "232b6b69333f1b33",
+      "036371672b2b0f0f"
+    ]
+  },
+  {
+    "episodeId": "ad-cf6e59830ab1f16fd513",
+    "archiveItem": "https://archive.org/details/youtube-EkjckNvddYw",
+    "file": "EkjckNvddYw.mp4",
+    "durationSeconds": 30.21,
+    "codec": "h264/aac",
+    "sha256": "246766a2c6a99babbe9822564b930d403ba228881c6649f5e62c692a47b95955",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "0c3163861d716900",
+      "830b3562cd232b11",
+      "00b01c3c70792b4d",
+      "2013d3d931312405",
+      "30393949632b191c",
+      "00181b3333333c00"
+    ]
+  },
+  {
+    "episodeId": "ad-e971eb3bcc8105e9d4f8",
+    "archiveItem": "https://archive.org/details/youtube-hwRTeWhZzO0",
+    "file": "hwRTeWhZzO0.mp4",
+    "durationSeconds": 30.16,
+    "codec": "h264/aac",
+    "sha256": "a55778a4838ab28a633f0d83044e6a511b3576ee5fb46a4ccd477b75bcc15eaa",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "4b9fd7062d591819",
+      "6b67615db9614171",
+      "656519787c517145",
+      "5d4d71b9e9cd4401",
+      "012163656109494d",
+      "132773e89c746129"
+    ]
+  },
+  {
+    "episodeId": "ad-e348570600f8b065e9c2",
+    "archiveItem": "https://archive.org/details/NissanSentraAndStanzaDatsunMaximaTheSummerOpenHouseOfSavingsAdvert",
+    "file": "Nissan Sentra and Stanza, Datsun Maxima 'The Summer Open House of Savings' Advert.mp4",
+    "durationSeconds": 30.09,
+    "codec": "h264/aac",
+    "sha256": "65f12040cf024eab78c08a94af73620e4303ff2b7274ad16fe714037d62266cb",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "4d072d3116617971",
+      "057f9785919bc784",
+      "fef69e1818880e06",
+      "de344c6666762009",
+      "8414169c8c8c1d0c",
+      "c60d2f7c870b1921"
+    ]
+  },
+  {
+    "episodeId": "ad-3f86771e55a3dcf41517",
+    "archiveItem": "https://archive.org/details/1987-steve-winwood-michelob-beer-commercial",
+    "file": "1987 Steve Winwood Michelob Beer Commercial.ia.mp4",
+    "durationSeconds": 60.1,
+    "codec": "h264/aac",
+    "sha256": "8cbc617953493c167396f7188d44bde27020ee6dcdf0cca66d4a8418882193dd",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "0227360a1e121a18",
+      "0000000000000000",
+      "5410100000000000",
+      "07071b45414b4745",
+      "434747474b230200",
+      "7b73515d59484c00",
+      "1c1c0a2627222b27",
+      "0c0c000008080000",
+      "070707070f0f1f0f",
+      "4b470d0c0d0f0e0e",
+      "0b1b131313131316",
+      "1333232737332327"
+    ]
+  },
+  {
+    "episodeId": "ad-57d72ec841e4041fbc65",
+    "archiveItem": "https://archive.org/details/youtube-cfAQIpnEWVE",
+    "file": "cfAQIpnEWVE.mp4",
+    "durationSeconds": 29.95,
+    "codec": "h264/aac",
+    "sha256": "427f10047069326a08fb8c65ff76ed9badcbc1d2aefd3074ae23b494c486b184",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "612324391d9fc736",
+      "5f25292c2ecb8b47",
+      "0109696767c30425",
+      "d12323612531120f",
+      "8f8b8387cdcc4e4f",
+      "3118193905430f16"
+    ]
+  },
+  {
+    "episodeId": "ad-1b99e2be2dd45ba942c5",
+    "archiveItem": "https://archive.org/details/miller-high-life-christmas-commercial-1977",
+    "file": "miller-high-life-christmas-commercial-1977-ytmp4.savetube.vip.mp4",
+    "durationSeconds": 60.14,
+    "codec": "h264/aac",
+    "sha256": "a316c7a10d3e5372659cffae2a4a2a6aba7b260333c0b99b3dea6c6cdf94d326",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "2d2d67696d757131",
+      "4343d151dccdcdac",
+      "51d113d36c697129",
+      "6160683129297321",
+      "1111191c3c5f5f07",
+      "1101193990112125",
+      "7074f37373717121",
+      "030f2b3b787c5b1b",
+      "6f67766f676141e0",
+      "f1c3135d5d5d7c3c",
+      "e5e1676c547c7818",
+      "40560e0e0e060644"
+    ]
+  },
+  {
+    "episodeId": "ad-8678127db59479979e27",
+    "archiveItem": "https://archive.org/details/youtube-JYr6dZBNhBQ",
+    "file": "JYr6dZBNhBQ.mp4",
+    "durationSeconds": 30.35,
+    "codec": "h264/aac",
+    "sha256": "f1c965c7f56ae87022cc23e4f366047a77868390a7f92050f71ee34e386e7219",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "0b153505c38b884e",
+      "34355c9c9d7cdb99",
+      "52626b659391d95b",
+      "7f7fffede1e3e7f6",
+      "27471b2b2c35ab65",
+      "c58d8b8d2d616167"
+    ]
+  },
+  {
+    "episodeId": "ad-8ca2fafb5698f5d46b07",
+    "archiveItem": "https://archive.org/details/miller-lite-1989-10-01-dwight-clark",
+    "file": "Miller Lite, 1989 10 01, Dwight Clark.mp4",
+    "durationSeconds": 32.23,
+    "codec": "h264/aac",
+    "sha256": "2c9c3d172e05d571e48b2e3baea8d269e81829a2adfa69137e89f1f8d1066898",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "510323494d0f0701",
+      "5107264d4d490d01",
+      "5103274d49490f01",
+      "11133b6d6dcf1f01",
+      "53136b6f6fcf4709",
+      "531303096d4b0f01"
+    ]
+  },
+  {
+    "episodeId": "ad-dfebbac166949bb52eb0",
+    "archiveItem": "https://archive.org/details/joe-piscopo-miller-lite-night-of-the-living-dead",
+    "file": "Joe Piscopo Miller Lite - Night Of The Living Dead.ia.mp4",
+    "durationSeconds": 29.63,
+    "codec": "h264/aac",
+    "sha256": "af35386a08b628f4449d21828887b1574ca6a9ff7091860c7e202d2c6ac7e3fc",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "2022323353414144",
+      "50691e948f259167",
+      "0d25294d0c0c0444",
+      "33b3991d99192d1e",
+      "3030035355541620",
+      "07070b0f57595b0b"
+    ]
+  },
+  {
+    "episodeId": "ad-bded54dcfa9b416ff21d",
+    "archiveItem": "https://archive.org/details/1979-pabst-disco-commercial-with-patrick-swayze",
+    "file": "1979 Pabst Commercial with Patrick Swayze.mp4",
+    "durationSeconds": 60.91,
+    "codec": "h264/aac",
+    "sha256": "fb84415f9006fd0ef786a3c712bc65549467f89106f8038b4a1edb348b549d0a",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "0b0b0d0f0f0f0717",
+      "180d190100091618",
+      "0a181a5b5b1b1e1d",
+      "1d1514159682868e",
+      "0b0f1f1f8f070303",
+      "38785c3333230202",
+      "3036330900100606",
+      "40004818380c851c",
+      "6646471371140000",
+      "32331d9c1d95159d",
+      "2301090d0d0c4505",
+      "0606090848700f4c"
+    ]
+  },
+  {
+    "episodeId": "ad-52eb7ac4a8fc270ff191",
+    "archiveItem": "https://archive.org/details/CLE-B18_134598-135496",
+    "file": "134598_Bud-Light-Ad-Spuds-McKenzie_ABC-WEWS-5_1987-07-04.ia.mp4",
+    "durationSeconds": 29.94,
+    "codec": "h264/aac",
+    "sha256": "dac053b0b376f155328152ecde2ddaf1b54d89ae27637e9e6b78d1b36614633b",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "1c2cccc545652466",
+      "0c9c3e2a75786083",
+      "96d69c1634beac9c",
+      "c8968d941c0e1ed7",
+      "4a42242622908889",
+      "73d3d39f1b19199d"
+    ]
+  },
+  {
+    "episodeId": "ad-9b38a087000bba9f263e",
+    "archiveItem": "https://archive.org/details/1976-budweiser-clydesdales-commercial-done",
+    "file": "1976 Budweiser Clydesdales commercial done.ia.mp4",
+    "durationSeconds": 29.03,
+    "codec": "h264/aac",
+    "sha256": "e6d4794f0f0044760bfa2d697f9dd0a5877ab72900b8dc5e8be36567bf643449",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "17270f1327172327",
+      "0f1f0f2313131b1b",
+      "313139193d2f2f23",
+      "0b2b13273313131b",
+      "172307272363435b",
+      "1f0f0f0707373333"
+    ]
+  },
+  {
+    "episodeId": "ad-6c5c087cee19d9df1358",
+    "archiveItem": "https://archive.org/details/y-2mate.is-charlie-waters-and-d.-d.-lewis-miller-lite-commercial-1983-7q-1-ycu-u_202307",
+    "file": "y2mate.is - Charlie Waters and D.D. Lewis Miller Lite Commercial 1983-7q1YCuUUzyc-480pp-1690644531.ia.mp4",
+    "durationSeconds": 29.84,
+    "codec": "h264/aac",
+    "sha256": "97edc503efd4f98eba2c07d9baf98af210ecc303641bbb4dd78880945e8b6fa8",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "3737171f33330f4d",
+      "1717171b1f2b2b0d",
+      "0b0b13131b0b2b39",
+      "1b0b13133b3f1b2b",
+      "0b1b33130b2f3733",
+      "33331f17171b3322"
+    ]
+  },
+  {
+    "episodeId": "ad-f5d5486bc1596d85619c",
+    "archiveItem": "https://archive.org/details/SEA-F46_120716-121618",
+    "file": "120716_Commercial-Interstitial-Coors-Extra-Gold-Draft-KTSW-11_1989-01-17.ia.mp4",
+    "durationSeconds": 30.09,
+    "codec": "h264/aac",
+    "sha256": "be0d567f5af4651d7f21895369637d4a8aff34556bcd8410d7f1f3cead8ee93b",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "b6b0687474d4d4e6",
+      "b6737646757e0d87",
+      "3e735f2d337b7777",
+      "a790908082a7211b",
+      "30988d2e3a3b3333",
+      "3273531519121313"
+    ]
+  },
+  {
+    "episodeId": "ad-32f1651f564892aa52ba",
+    "archiveItem": "https://archive.org/details/CLE-B19_209619-210075",
+    "file": "209619_Bud-Light-Ad-ABC-WEWS-5_1987-11-15.ia.mp4",
+    "durationSeconds": 15.22,
+    "codec": "h264/aac",
+    "sha256": "251053fd9d614db3cfe73a2dd2529b882afc78e5b973d93b287df7bebe3f6f33",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "59539b1319052c69",
+      "60316161287021b0",
+      "d6161c7633313132"
+    ]
+  },
+  {
+    "episodeId": "ad-0c1326b792551c560c3d",
+    "archiveItem": "https://archive.org/details/CLE-B19_212803-213249",
+    "file": "212803_Bud-Light-Ad-Life-50-Years_ABC-WEWS-5_1987-11-15.ia.mp4",
+    "durationSeconds": 14.9,
+    "codec": "h264/aac",
+    "sha256": "c172cfee442189c743e13df344f061f4990100b5dd5ce3ba145035e5c90c9343",
+    "rights": null,
+    "licenseDeclaration": null,
+    "checkedOn": "2026-12-19",
+    "sampleDHash": [
+      "67dd753d273797be",
+      "c6e662f29296343c",
+      "b7667c5277878b9b"
+    ]
   }
 ]

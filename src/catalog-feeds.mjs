@@ -37,12 +37,12 @@ export async function fetchPublicFeed({url,validate,bundled,cacheKey,fetcher=glo
   const response=await fetcher(url,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(12000)});
   if(!response.ok||Number(response.headers?.get('content-length'))>2000000)throw Error('Feed unavailable.');
   const text=await boundedFeedText(response);
-  const raw=JSON.parse(text),data=validate(raw);
+  const raw=JSON.parse(text),data=await validate(raw);
   try{storage?.setItem(cacheKey,text);}catch{/* Read access remains usable when cache storage is unavailable. */}
   return{data,source:'network'};
  }catch{
-  try{const text=storage?.getItem(cacheKey);if(text&&text.length<=2000000)return{data:validate(JSON.parse(text)),source:'cache'};}catch{}
-  if(bundled!==undefined)return{data:validate(bundled),source:'bundle'};
+  try{const text=storage?.getItem(cacheKey);if(text&&text.length<=2000000)return{data:await validate(JSON.parse(text)),source:'cache'};}catch{}
+  if(bundled!==undefined)return{data:await validate(bundled),source:'bundle'};
   throw Error('No valid public catalog is available.');
  }
 }

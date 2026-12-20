@@ -1,0 +1,1684 @@
+{
+  "version": 1,
+  "revision": "f8bb71b8b67c04a4de1b9d046655078642807fa0a539a19ac71d6da2a5329add",
+  "rules": {
+    "cartoons": [
+      "vintage-commercials",
+      "nickelodeon-bumps"
+    ],
+    "nick": [
+      "vintage-commercials",
+      "nickelodeon-bumps"
+    ],
+    "action": [
+      "vintage-prime-time-bumps",
+      "vintage-auto-bumps",
+      "vintage-beer-bumps"
+    ],
+    "scifi": [
+      "vintage-prime-time-bumps",
+      "vintage-auto-bumps"
+    ],
+    "seventies": [
+      "vintage-prime-time-bumps",
+      "vintage-auto-bumps",
+      "vintage-beer-bumps"
+    ],
+    "comedy": [
+      "vintage-prime-time-bumps"
+    ],
+    "drama": [
+      "vintage-prime-time-bumps",
+      "vintage-beer-bumps"
+    ],
+    "game-shows": [
+      "vintage-prime-time-bumps"
+    ],
+    "late-night": [
+      "vintage-prime-time-bumps",
+      "vintage-beer-bumps",
+      "adult-swim-bumps"
+    ]
+  },
+  "pools": [
+    {
+      "id": "vintage-prime-time-bumps",
+      "title": "Vintage prime-time commercials",
+      "channel": "seventies",
+      "imdbUrl": null,
+      "episodes": [
+        {
+          "id": "ad-8dc32ab0bd748d41399e",
+          "title": "Big Red Gum Commercial 1988",
+          "season": 0,
+          "number": 1,
+          "durationSeconds": 30.16,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-8dc32ab0bd748d41399e",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/big-red-gum-commercial-1988/Big%20Red%20Gum%20Commercial%201988.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-4d8a4488b59df244575c",
+          "title": "1987 Carefree Gum Commercial",
+          "season": 0,
+          "number": 2,
+          "durationSeconds": 14.9,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-4d8a4488b59df244575c",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/1987-carefree-gum-commercial/1987%20Carefree%20Gum%20Commercial.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-9aa6b1fd225a17bb7837",
+          "title": "Carefree Sugarless Gum with Dena Dietrich (1976)",
+          "season": 0,
+          "number": 3,
+          "durationSeconds": 30.12,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-9aa6b1fd225a17bb7837",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/CareFreeSugarlessGumWithDenaDietrich/Care%20Free%20Sugarless%20Gum%20with%20Dena%20Dietrich.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-74e88ba75f5bb75cecb7",
+          "title": "1987 Pepsi Diner I Mean A Pepsi TV Commercial",
+          "season": 0,
+          "number": 4,
+          "durationSeconds": 30.19,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-74e88ba75f5bb75cecb7",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/1987-pepsi-diner-i-mean-a-pepsi-tv-commercial/1987%20Pepsi%20_Diner%20-%20I%20mean%20a%20Pepsi_TV%20Commercial.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-a8f39b279fda913741f1",
+          "title": "1988 Kodak 35mm Cameras For The Best Pictures Of Your Lives TV Commercial",
+          "season": 0,
+          "number": 5,
+          "durationSeconds": 15.65,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-a8f39b279fda913741f1",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/1988-kodak-35mm-cameras-for-the-best-pictures-of-your-lives-tv-commercial/1988%20Kodak%2035mm%20Cameras%20For%20the%20best%20pictures%20of%20your%20lives%20TV%20Commercial.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-4ee2ae21b8a3c810b842",
+          "title": "Kodak Instamatic Movie Camera with Dick Van Dyke (1971)",
+          "season": 0,
+          "number": 6,
+          "durationSeconds": 59.99,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-4ee2ae21b8a3c810b842",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/1971KodakInstamaticMovieCameraWithDickVanDyke/1971%20Kodak%20Instamatic%20Movie%20Camera%20with%20Dick%20Van%20Dyke.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-cb88c259c82cc48ec15c",
+          "title": "Polaroid Pronto Camera Commercial ( Alan Alda, 1976)",
+          "season": 0,
+          "number": 7,
+          "durationSeconds": 34.46,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-cb88c259c82cc48ec15c",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/polaroid-pronto-camera-commercial-alan-alda-1976/Polaroid%20Pronto%20Camera%20Commercial%20%28Alan%20Alda%2C%201976%29.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-97a9dcee792583db1c2d",
+          "title": "1985 AT&T Telephones \"First Class Phones\" TV Commercial",
+          "season": 0,
+          "number": 8,
+          "durationSeconds": 30.65,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-97a9dcee792583db1c2d",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/1985-at-t-telephones-first-class-phones-tv-commercial/1985%20AT%26T%20Telephones%20%22First%20class%20Phones%22%20TV%20Commercial.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-716cc06e4de2d2cdc48f",
+          "title": "Coca-Cola — Coke Adds Life (1977)",
+          "season": 0,
+          "number": 9,
+          "durationSeconds": 30.36,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-716cc06e4de2d2cdc48f",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/1977CocaColaCokeAddsLife/1977%20Coca-Cola%20%28Coke%20Adds%20Life%29.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-884eb6d0b1b1ccaba0cc",
+          "title": "1987 Gatorade Baseball Commercial",
+          "season": 0,
+          "number": 10,
+          "durationSeconds": 30.27,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-884eb6d0b1b1ccaba0cc",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/1987-gatorade-baseball-commercial/1987%20Gatorade%20Baseball%20Commercial.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-3277728eade89419518f",
+          "title": "Maxwell House A. D. C. Coffee Commercial ( 1976)",
+          "season": 0,
+          "number": 11,
+          "durationSeconds": 34.02,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-3277728eade89419518f",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/maxwell-house-a.-d.-c.-coffee-commercial-1976/Maxwell%20House%20A.D.C.%20Coffee%20Commercial%20%281976%29.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-9e5275f123f7b2c67f6a",
+          "title": "1984 AT&T Long Distance How Much Will It Cost Fred To Call Them? TV Commercial",
+          "season": 0,
+          "number": 12,
+          "durationSeconds": 31,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-9e5275f123f7b2c67f6a",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/1984-at-t-long-distance-how-much-will-it-cost-fred-to-call-them-tv-commercial/1984%20AT%26T%20Long%20Distance%20How%20much%20will%20it%20cost%20Fred%20to%20call%20them%3F%20TV%20Commercial.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-e0fcda615789fa44b280",
+          "title": "1977 Big Red gum commercial",
+          "season": 0,
+          "number": 13,
+          "durationSeconds": 30.18,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-e0fcda615789fa44b280",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/youtube-OYaztZSNqFE/OYaztZSNqFE.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-8d8f57b4683173e02691",
+          "title": "1986 Kodak Superlife Batteries Outlasts The Copper Top TV Commercial",
+          "season": 0,
+          "number": 14,
+          "durationSeconds": 30.44,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-8d8f57b4683173e02691",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/1986-kodak-superlife-batteries-outlasts-the-copper-top-tv-commercial/1986%20Kodak%20Superlife%20Batteries%20_Outlasts%20the%20copper%20top_%20TV%20Commercial.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-96e5d398a9b529afa8d4",
+          "title": "De Beers \"A Diamond Is Forever\" Commercial 1988",
+          "season": 0,
+          "number": 15,
+          "durationSeconds": 29.63,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-96e5d398a9b529afa8d4",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/youtube-z5LvqRl9g5A/z5LvqRl9g5A.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-6ee246dd3e5389df64e5",
+          "title": "1989 Seiko Watches The Future Of Time TV Commercial",
+          "season": 0,
+          "number": 16,
+          "durationSeconds": 30.33,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-6ee246dd3e5389df64e5",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/1989-seiko-watches-the-future-of-time-tv-commercial/1989%20Seiko%20Watches%20_The%20future%20of%20time_%20TV%20Commercial.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-20f7b1e7bfa40b735fa2",
+          "title": "Radio Shack ' Bicycle Radios' Commercial ( 1976)",
+          "season": 0,
+          "number": 17,
+          "durationSeconds": 34.18,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-20f7b1e7bfa40b735fa2",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/radio-shack-bicycle-radios-commercial-1976/Radio%20Shack%20%27Bicycle%20Radios%27%20Commercial%20%281976%29.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-41264d4ce0a6232055bf",
+          "title": "IBM PC Ad ABC/WEWS 5 1985-09-18",
+          "season": 0,
+          "number": 18,
+          "durationSeconds": 60.2,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-41264d4ce0a6232055bf",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/CLE-B14_10996-12801/10996_IBM-PC-Ad-ABC-WEWS-5_1985-09-18.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-75bf35cc50bc6e0830a7",
+          "title": "Computer Commercial: Commodore 64 (1983)(Commodore)(US)[a2].avi",
+          "season": 0,
+          "number": 19,
+          "durationSeconds": 30.03,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-75bf35cc50bc6e0830a7",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/Commodore_64_1983_Commodore_US_a2.avi/Commodore_64_1983_Commodore_US_a2.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-5141930ee15bef5ea550",
+          "title": "Computer Commercial: Commodore 64 (1982)(Commodore)(US).mp4",
+          "season": 0,
+          "number": 20,
+          "durationSeconds": 9.96,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-5141930ee15bef5ea550",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/Commodore_64_1982_Commodore_US/Commodore_64_1982_Commodore_US.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-b22a6b99aedc32c3971a",
+          "title": "Computer Commercial: Commodore 64 (1985) (Commodore) (US) (Repaired Audio)",
+          "season": 0,
+          "number": 21,
+          "durationSeconds": 29.94,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-b22a6b99aedc32c3971a",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/Commodore_64_1985_Commodore_US_repaired_audio/Commodore_64_1985_Commodore_US_Repaired_Audio.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-20df8f25539ff0333c74",
+          "title": "Maxell - \"Butler\" (Commercial, 1984)",
+          "season": 0,
+          "number": 22,
+          "durationSeconds": 30.95,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-20df8f25539ff0333c74",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/youtube-IDTeHBTfv2U/IDTeHBTfv2U.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-c0de97c7239eb73dc65f",
+          "title": "Radioshack commercial (USA, 1978)",
+          "season": 0,
+          "number": 23,
+          "durationSeconds": 30.06,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-c0de97c7239eb73dc65f",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/Radioshack_09-27-1978/Radioshack_09-27-1978.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-f1758e7e2e9c450d31d1",
+          "title": "Memorex - Has The Edge - Floppy Discs (1986) TV Commercial",
+          "season": 0,
+          "number": 24,
+          "durationSeconds": 29.9,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-f1758e7e2e9c450d31d1",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/memorex-has-the-edge-1986-tv-commercial/Memorex%20Has%20The%20Edge%201986%20TV%20Commercial.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-ea61eac4c0acb37ec86f",
+          "title": "1980 Panasonic stereo commercial with Earth, Wind and Fire",
+          "season": 0,
+          "number": 25,
+          "durationSeconds": 29.64,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-ea61eac4c0acb37ec86f",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/youtube-hF30pK3a7-g/hF30pK3a7-g.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-024777f8c8b15fadba9b",
+          "title": "1989 RadioShack Tandy 1000 SL Commercial",
+          "season": 0,
+          "number": 26,
+          "durationSeconds": 29.83,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-024777f8c8b15fadba9b",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/1989-radio-shack-tandy-1000-sl-commercial/1989%20Radio%20Shack%20-%20Tandy%201000%20SL%20Commercial.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-02d2e9251bc1010aae33",
+          "title": "Radio Shack Model 100 1984 TV Commercial",
+          "season": 0,
+          "number": 27,
+          "durationSeconds": 30.92,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-02d2e9251bc1010aae33",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/RadioShackModel1001984TVCommercial/Radio%20Shack%20Model%20100%201984%20TV%20commercial.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-3e2550d95ae8c9c37a7e",
+          "title": "1978 Panasonic VHS VCR Commercial",
+          "season": 0,
+          "number": 28,
+          "durationSeconds": 30.39,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-3e2550d95ae8c9c37a7e",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/1978-panasonic-vhs-vcr-commercial/1978%20Panasonic%20VHS%20VCR%20commercial.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-31f063b875fafb665bc4",
+          "title": "Panasonic VCR - So Easy To Programme (1980s) TV Commercial",
+          "season": 0,
+          "number": 29,
+          "durationSeconds": 29.82,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-31f063b875fafb665bc4",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/panasonic-vcr-commercial/Panasonic%20VCR%20Commercial.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-8e2239b62bda1bee931f",
+          "title": "Kodak Film - \"America's Storyteller\" (Commercial #2, 1980)",
+          "season": 0,
+          "number": 30,
+          "durationSeconds": 31.09,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-8e2239b62bda1bee931f",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/youtube-WVZNS-u9xOA/WVZNS-u9xOA.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-bdd825cff73a63c20e41",
+          "title": "1986 Wrigley's Doublemint Gum Double Your Pleasure TV Commercial",
+          "season": 0,
+          "number": 31,
+          "durationSeconds": 30.53,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-bdd825cff73a63c20e41",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/1986-wrigleys-doublemint-gum-double-your-pleasure-tv-commercial/1986%20Wrigley%27s%20Doublemint%20Gum%20_Double%20Your%20Pleasure_%20TV%20Commercial.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-d677217d5231d3826d2e",
+          "title": "Juicy Fruit Ad TNT 1989-09-17",
+          "season": 0,
+          "number": 32,
+          "durationSeconds": 30.18,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-d677217d5231d3826d2e",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/CLE-B41_121620-122525/121620_Juicy-Fruit-Ad-TNT_1989-09-17.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-db545817639794d89427",
+          "title": "McDonald's - 99c Big Mac Offer (1985) TV Commercial",
+          "season": 0,
+          "number": 33,
+          "durationSeconds": 30.07,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-db545817639794d89427",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/mc-donalds-99c-big-mac-1985-tv-commercial/McDonalds%2099c%20Big%20Mac%201985%20TV%20Commercial.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-82bd153a71d14a2cc9a8",
+          "title": "Wendy's Big Classic Cheeseburger Ad TBS 1989-08-27",
+          "season": 0,
+          "number": 34,
+          "durationSeconds": 30,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-82bd153a71d14a2cc9a8",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/CLE-B27_309251-310151/309251_Wendys-Big-Classic-Cheeseburger-Ad-TBS_1989-08-27.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-d370c2e217bf556442b4",
+          "title": "Pizza Hut Pan Pizza Ad ABC/WEWS 5 1986-11-28",
+          "season": 0,
+          "number": 35,
+          "durationSeconds": 30.44,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-d370c2e217bf556442b4",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/CLE-B14_495063-495976/495063_Pizza-Hut-Pan-Pizza-Ad-ABC-WEWS-5_1986-11-28.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-60e1adbf12ee345b1a91",
+          "title": "Burger King - Search For Herb (1985) TV Commercial",
+          "season": 0,
+          "number": 36,
+          "durationSeconds": 30.19,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-60e1adbf12ee345b1a91",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/burger-king-search-for-herb-1985-tv-commercial/Burger%20King%20-%20Search%20For%20Herb%20%281985%29%20TV%20Commercial.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-824e6a257335dc231847",
+          "title": "1985 Wendy's Breakfast Yours For A Song TV Commercial",
+          "season": 0,
+          "number": 37,
+          "durationSeconds": 30.28,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-824e6a257335dc231847",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/1985-wendys-breakfast-yours-for-a-song-tv-commercial/1985%20Wendy%27s%20Breakfast%20_Yours%20for%20a%20song_%20TV%20Commercial.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-40001507dd589ecbe4ef",
+          "title": "Morgan Freeman - Alka Seltzer (1971) TV Commercial",
+          "season": 0,
+          "number": 38,
+          "durationSeconds": 20.03,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-40001507dd589ecbe4ef",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/morgan-freeman-alka-selsa/Morgan%20Freeman%20Alka%20Selsa.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-7a854245aceae2d7cd63",
+          "title": "Wendy's - Chicken Club (1984) TV Commercial",
+          "season": 0,
+          "number": 39,
+          "durationSeconds": 30.36,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-7a854245aceae2d7cd63",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/wendys-chicken-club-1984/Wendy%27s%20Chicken%20Club%201984.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-447e3b0c33ad65a70f11",
+          "title": "McDonald's - Larry Bird - McChicken (1980) TV Commercial",
+          "season": 0,
+          "number": 40,
+          "durationSeconds": 30.07,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-447e3b0c33ad65a70f11",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/mc-donalds-larry-bird-1980-tv-commercial/McDonalds%20-%20Larry%20Bird%201980%20TV%20Commercial.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-14737ed5b81b9d5acc86",
+          "title": "Oscar Mayer Bun Length Hot Dog Commercial 1988",
+          "season": 0,
+          "number": 41,
+          "durationSeconds": 16.07,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-14737ed5b81b9d5acc86",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/oscar-mayer-bun-length-hot-dog-commercial-1988/Oscar%20Mayer%20Bun%20Length%20Hot%20Dog%20Commercial%201988.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-ddbe45248230cf45ccdb",
+          "title": "1973 commercial for KFC (2)",
+          "season": 0,
+          "number": 42,
+          "durationSeconds": 32.96,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-ddbe45248230cf45ccdb",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/1973-commercial-for-kfc-2/1973%20commercial%20for%20KFC%20%282%29.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-5f141c536b17a53e9d7a",
+          "title": "AT&T 'Reach Out America' Plan Promo CBS/WJW 8 1989-07-13",
+          "season": 0,
+          "number": 43,
+          "durationSeconds": 31.67,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-5f141c536b17a53e9d7a",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/CLE-B27_224961-225911/224961_ATandT-Reach-Out-America-Plan-Promo-CBS-WJW8_1989-07-13.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-4fa937b3da87fec23651",
+          "title": "1989 Brut Commercial",
+          "season": 0,
+          "number": 44,
+          "durationSeconds": 15.3,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-4fa937b3da87fec23651",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/1989-brut-commercial/1989%20Brut%20Commercial.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-fa79eb3f36a40f5cbeb9",
+          "title": "Polaroid Spectra System Ad ABC/WEWS 5 1987-11-15",
+          "season": 0,
+          "number": 45,
+          "durationSeconds": 30,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-fa79eb3f36a40f5cbeb9",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/CLE-B19_171733-172632/171733_Polaroid-Spectra-System-Ad-ABC-WEWS-5_1987-11-15.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-05d4608e1505fe76e8bd",
+          "title": "AT&T - Seeing Tomorrow (1983) TV Commercial",
+          "season": 0,
+          "number": 46,
+          "durationSeconds": 60.51,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-05d4608e1505fe76e8bd",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/at-t-seeing-tomorrow-1983-tv-commercial/AT%26T%20Seeing%20Tomorrow%201983%20TV%20Commercial.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-58a6e544bb4aef5ccce3",
+          "title": "English Leather - \"Some Men\" (Commercial, 1980)",
+          "season": 0,
+          "number": 47,
+          "durationSeconds": 29.28,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-58a6e544bb4aef5ccce3",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/youtube-Mh7ihzgy-KI/Mh7ihzgy-KI.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-bc3ee3d19575b0299d4b",
+          "title": "Chanel Antaeus 1982",
+          "season": 0,
+          "number": 48,
+          "durationSeconds": 31.21,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-bc3ee3d19575b0299d4b",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/chanel-antaeus-1982/Chanel%20-%20Antaeus%201982.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-15dbf0f520ee9c248070",
+          "title": "Chiffon Margarine - \"It's Not Nice To Fool Mother Nature!\" (Commercial, 1977)",
+          "season": 0,
+          "number": 49,
+          "durationSeconds": 29.98,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-15dbf0f520ee9c248070",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/youtube-ijVijP-CDVI/ijVijP-CDVI.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-d17c3b843e0afe1bbc04",
+          "title": "1984 Pepto Bismol \" It's Great For Heartburn On A Cruise Ship\" TV Commercial",
+          "season": 0,
+          "number": 50,
+          "durationSeconds": 31.56,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-d17c3b843e0afe1bbc04",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/1984-pepto-bismol-its-great-for-heartburn-on-a-cruise-ship-tv-commercial/1984%20Pepto%20Bismol%20%22It%27s%20great%20for%20heartburn%20on%20a%20cruise%20ship%22%20TV%20Commercial.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-1f0b0c34e4b599e44166",
+          "title": "1987 Crest Tartar Control Commercial",
+          "season": 0,
+          "number": 51,
+          "durationSeconds": 29.77,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-1f0b0c34e4b599e44166",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/1987-crest-tartar-control-commercial/1987%20Crest%20-%20Tartar%20Control%20Commercial.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-3c9c7f8254a15398b621",
+          "title": "1989 Kodak Batteries Commercial",
+          "season": 0,
+          "number": 52,
+          "durationSeconds": 15.5,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-3c9c7f8254a15398b621",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/1989-kodak-batteries-commercial/1989%20Kodak%20Batteries%20Commercial.ia.mp4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vintage-auto-bumps",
+      "title": "Vintage automotive commercials",
+      "channel": "action",
+      "imdbUrl": null,
+      "episodes": [
+        {
+          "id": "ad-869dd26b8908e9f84ab2",
+          "title": "1988 Pontiac Le Mans Car Commercial",
+          "season": 0,
+          "number": 1,
+          "durationSeconds": 29.9,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-869dd26b8908e9f84ab2",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/1988-pontiac-le-mans-car-commercial/1988%20Pontiac%20LeMans%20Car%20Commercial.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-374438c7a513e54bdfe2",
+          "title": "1988 Pontiac Commercial",
+          "season": 0,
+          "number": 2,
+          "durationSeconds": 30.23,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-374438c7a513e54bdfe2",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/1988-pontiac-commercial/1988%20Pontiac%20Commercial.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-5d7dd96de108fcbdfd47",
+          "title": "1987 1988 Pontiac Grand Prix Pontiac Pacesetters Commercial",
+          "season": 0,
+          "number": 3,
+          "durationSeconds": 29.83,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-5d7dd96de108fcbdfd47",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/1987-1988-pontiac-grand-prix-pontiac-pacesetters-commercial/1987%201988%20Pontiac%20Grand%20Prix%20-%20Pontiac%20Pacesetters%20Commercial.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-664d34b8fd50085bf51a",
+          "title": "1978 Pontiac commercial",
+          "season": 0,
+          "number": 4,
+          "durationSeconds": 30.5,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-664d34b8fd50085bf51a",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/youtube-8epD9cCSbN0/8epD9cCSbN0.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-47247f55f27b5787bf4e",
+          "title": "1987 Chevrolet Performance Week Commercial",
+          "season": 0,
+          "number": 5,
+          "durationSeconds": 30,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-47247f55f27b5787bf4e",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/1987-chevrolet-performance-week-commercial/1987%20Chevrolet%20Performance%20Week%20Commercial.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-fb4935c3f1e863173024",
+          "title": "1986 Monroe County Chevy Dealers Chevrolet Caprice Ride In Comfort Rochester Local TV Commercial",
+          "season": 0,
+          "number": 6,
+          "durationSeconds": 30.02,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-fb4935c3f1e863173024",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/1986-monroe-county-chevy-dealers-chevrolet-caprice-ride-in-comfort-rochester-local-tv-commercial/1986%20Monroe%20County%20Chevy%20Dealers%20_Chevrolet%20Caprice%20-%20Ride%20in%20comfort_%20Rochester%20Local%20TV%20Commercial.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-42392425b4599c780da5",
+          "title": "Chevrolet Nova — Futuristic Auction (1987)",
+          "season": 0,
+          "number": 7,
+          "durationSeconds": 30.46,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-42392425b4599c780da5",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/ChevroletNovaFutureAdvert/Chevrolet%20Nova%20%27Future%27%20Advert.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-8aebfcfea527e27cdd3b",
+          "title": "Worthington Ford Lease Purchase Plan Commercial ABC/KOMO 4 1984-12-28",
+          "season": 0,
+          "number": 8,
+          "durationSeconds": 30.42,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-8aebfcfea527e27cdd3b",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/SEA-B03_455858-456770/455858_Worthington-Ford-Lease-Purchase-Plan-Commercial-ABC-KOMO-4_1984-12-28.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-01b52b66e4f821637b74",
+          "title": "1989 Chevrolet Corsica & Beretta Big Savings TV Commercial",
+          "season": 0,
+          "number": 9,
+          "durationSeconds": 30.33,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-01b52b66e4f821637b74",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/1989-chevrolet-corsica-beretta-big-savings-tv-commercial/1989%20Chevrolet%20Corsica%20%26%20Beretta%20Big%20savings%20TV%20Commercial.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-fb53ba7645ed64110257",
+          "title": "1978 Oldsmobile Cutlass Salon Commercial (Aired 1977)",
+          "season": 0,
+          "number": 10,
+          "durationSeconds": 31.02,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-fb53ba7645ed64110257",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/1978-oldsmobile-cutlass-salon-commercial_202510/1978%20Oldsmobile%20Cutlass%20Salon%20Commercial.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-babc77b338bf877c8f11",
+          "title": "1988 commercial for Toyota Landcrusier",
+          "season": 0,
+          "number": 11,
+          "durationSeconds": 29.9,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-babc77b338bf877c8f11",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/1988-commercial-for-toyota-landcrusier/1988%20commercial%20for%20Toyota%20Landcrusier.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-9b56cd4999c3388523f3",
+          "title": "1982 Nissan/Datsun Sentra Commercial 58/43 MPG",
+          "season": 0,
+          "number": 12,
+          "durationSeconds": 30.25,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-9b56cd4999c3388523f3",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/youtube-rrPzRkrMdVU/rrPzRkrMdVU.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-610a1bae27ab4cc8a31e",
+          "title": "Buick Cars - Rain Man VHS (1989) TV Commercial",
+          "season": 0,
+          "number": 13,
+          "durationSeconds": 29.94,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-610a1bae27ab4cc8a31e",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/buick-rain-man-1989-tv-commercial/Buick%20-%20Rain%20Man%201989%20TV%20Commercial.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-136bb5e785f083106612",
+          "title": "1972 Oldsmobile Cutlass Supreme Commercial With James Hampton (alternative Version)",
+          "season": 0,
+          "number": 14,
+          "durationSeconds": 36.15,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-136bb5e785f083106612",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/1972-oldsmobile-cutlass-supreme-commercial-with-james-hampton-alternative-version/1972%20Oldsmobile%20Cutlass%20Supreme%20Commercial%20with%20James%20Hampton%20%28alternative%20version%29.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-965a0ed903ad89251428",
+          "title": "1977 Datsun commercial",
+          "season": 0,
+          "number": 15,
+          "durationSeconds": 31.01,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-965a0ed903ad89251428",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/youtube-Szcf42Mlurw/Szcf42Mlurw.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-998015f73fe7fac4014e",
+          "title": "Carol Buick, Toyota, Subaru & DeLorean with Professor Corey (Commercial, 1981)",
+          "season": 0,
+          "number": 16,
+          "durationSeconds": 30.11,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-998015f73fe7fac4014e",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/youtube--0P1QmcY1TA/-0P1QmcY1TA.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-4191eafa9a78fc7166a3",
+          "title": "Toyota Supra commercial - Dan Gurney (1982) - from 2-inch tape",
+          "season": 0,
+          "number": 17,
+          "durationSeconds": 37.26,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-4191eafa9a78fc7166a3",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/youtube-quvA5xyQqAM/quvA5xyQqAM.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-cf6e59830ab1f16fd513",
+          "title": "Isuzu Commercial (1989)",
+          "season": 0,
+          "number": 18,
+          "durationSeconds": 30.21,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-cf6e59830ab1f16fd513",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/youtube-EkjckNvddYw/EkjckNvddYw.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-e971eb3bcc8105e9d4f8",
+          "title": "Your Chicagoland Buick Dealer - \"Sweetness\" (Commercial, 1980)",
+          "season": 0,
+          "number": 19,
+          "durationSeconds": 30.16,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-e971eb3bcc8105e9d4f8",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/youtube-hwRTeWhZzO0/hwRTeWhZzO0.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-e348570600f8b065e9c2",
+          "title": "Nissan Sentra And Stanza, Datsun Maxima ' The Summer Open House Of Savings' Advert",
+          "season": 0,
+          "number": 20,
+          "durationSeconds": 30.09,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-e348570600f8b065e9c2",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/NissanSentraAndStanzaDatsunMaximaTheSummerOpenHouseOfSavingsAdvert/Nissan%20Sentra%20and%20Stanza%2C%20Datsun%20Maxima%20%27The%20Summer%20Open%20House%20of%20Savings%27%20Advert.mp4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vintage-beer-bumps",
+      "title": "Vintage beer commercials (archival)",
+      "channel": "seventies",
+      "imdbUrl": null,
+      "episodes": [
+        {
+          "id": "ad-66a52994771b3aa4d5c3",
+          "title": "Budweiser (1970s, Duke AdViews)",
+          "season": 0,
+          "number": 1,
+          "durationSeconds": 59.76,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-66a52994771b3aa4d5c3",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/dmbb44419/dmbb44419_512kb.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-9cf61fbc761b1926f603",
+          "title": "Budweiser & Bud Light (1989, Duke AdViews, 00302)",
+          "season": 0,
+          "number": 2,
+          "durationSeconds": 30.7,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-9cf61fbc761b1926f603",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/dmbbvt00302/dmbbvt00302_512kb.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-951224b9c26f31a9719e",
+          "title": "Budweiser & Bud Light (1989, Duke AdViews, 00307)",
+          "season": 0,
+          "number": 3,
+          "durationSeconds": 30.8,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-951224b9c26f31a9719e",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/dmbbvt00307/dmbbvt00307_512kb.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-f7a449a23b22955cf4dd",
+          "title": "Miller Lite Commercial 1985",
+          "season": 0,
+          "number": 4,
+          "durationSeconds": 32.36,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-f7a449a23b22955cf4dd",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/miller-lite-1985/Miller%20Lite%201985.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-f4bb63e773ed0afaa0ca",
+          "title": "Meister Bräu Beer - Cold War (1985) TV Commercial",
+          "season": 0,
+          "number": 5,
+          "durationSeconds": 30.23,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-f4bb63e773ed0afaa0ca",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/meister-brau-beer-1985-tv-commercial/Meister%20Brau%20Beer%20%281985%29%20TV%20Commercial.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-95e4d9e5a5c5a943923c",
+          "title": "1989 Budweiser Commercial",
+          "season": 0,
+          "number": 6,
+          "durationSeconds": 30.37,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-95e4d9e5a5c5a943923c",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/1989-budweiser-commercial/1989%20Budweiser%20Commercial.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-5859a54b15d2417025a3",
+          "title": "1987 Miller High Life Commercial",
+          "season": 0,
+          "number": 7,
+          "durationSeconds": 29.62,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-5859a54b15d2417025a3",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/1987-miller-high-life-commercial/1987%20Miller%20High%20Life%20Commercial.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-49f92587285cffe8c71c",
+          "title": "1987 Stroh's Beer Commercial",
+          "season": 0,
+          "number": 8,
+          "durationSeconds": 30.3,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-49f92587285cffe8c71c",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/1987-strohs-beer-commercial/1987%20Stroh%27s%20Beer%20Commercial.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-2e18b080a8630e43c284",
+          "title": "Coors Light — Silver Bullet (1987)",
+          "season": 0,
+          "number": 9,
+          "durationSeconds": 29.97,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-2e18b080a8630e43c284",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/1987-cocos-light-silver-bullet-beer-commercial/1987%20Cocos%20Light%20%28Silver%20Bullet%29%20Beer%20Commercial.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-18916f1d7cfc3e3964aa",
+          "title": "1979 BLATZ LIGHT BEER COMMERCIAL  TASTE TEST VS. MILLER LITE  XD45054a",
+          "season": 0,
+          "number": 10,
+          "durationSeconds": 42.74,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-18916f1d7cfc3e3964aa",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/xd-45054a-blatz-americas-great-light-beer-commercial-vwr/XD45054a%2BBlatz%2BAmericas%2BGreat%2BLight%2BBeer%2BCommercial_vwr.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-3f86771e55a3dcf41517",
+          "title": "1987 Steve Winwood Michelob Beer Commercial",
+          "season": 0,
+          "number": 11,
+          "durationSeconds": 60.1,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-3f86771e55a3dcf41517",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/1987-steve-winwood-michelob-beer-commercial/1987%20Steve%20Winwood%20Michelob%20Beer%20Commercial.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-57d72ec841e4041fbc65",
+          "title": "Budweiser - \"Race Cars\" (Commercial, 1978)",
+          "season": 0,
+          "number": 12,
+          "durationSeconds": 29.95,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-57d72ec841e4041fbc65",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/youtube-cfAQIpnEWVE/cfAQIpnEWVE.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-1b99e2be2dd45ba942c5",
+          "title": "1977 Miller High Life Christmas Advert",
+          "season": 0,
+          "number": 13,
+          "durationSeconds": 60.14,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-1b99e2be2dd45ba942c5",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/miller-high-life-christmas-commercial-1977/miller-high-life-christmas-commercial-1977-ytmp4.savetube.vip.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-8678127db59479979e27",
+          "title": "Pabst Blue Ribbon With Jason Alexander (Commercial, 1984)",
+          "season": 0,
+          "number": 14,
+          "durationSeconds": 30.35,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-8678127db59479979e27",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/youtube-JYr6dZBNhBQ/JYr6dZBNhBQ.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-8ca2fafb5698f5d46b07",
+          "title": "Miller Lite Commercial 1989",
+          "season": 0,
+          "number": 15,
+          "durationSeconds": 32.23,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-8ca2fafb5698f5d46b07",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/miller-lite-1989-10-01-dwight-clark/Miller%20Lite%2C%201989%2010%2001%2C%20Dwight%20Clark.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-dfebbac166949bb52eb0",
+          "title": "Miller Lite Beer - Joe Piscopo - Night Of The Living Dead (1989) TV Commercial",
+          "season": 0,
+          "number": 16,
+          "durationSeconds": 29.63,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-dfebbac166949bb52eb0",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/joe-piscopo-miller-lite-night-of-the-living-dead/Joe%20Piscopo%20Miller%20Lite%20-%20Night%20Of%20The%20Living%20Dead.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-bded54dcfa9b416ff21d",
+          "title": "1979 Pabst Disco Commercial With Patrick Swayze",
+          "season": 0,
+          "number": 17,
+          "durationSeconds": 60.91,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-bded54dcfa9b416ff21d",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/1979-pabst-disco-commercial-with-patrick-swayze/1979%20Pabst%20Commercial%20with%20Patrick%20Swayze.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-52eb7ac4a8fc270ff191",
+          "title": "Bud Light Ad - Spuds McKenzie ABC/WEWS 5 1987-07-04",
+          "season": 0,
+          "number": 18,
+          "durationSeconds": 29.94,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-52eb7ac4a8fc270ff191",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/CLE-B18_134598-135496/134598_Bud-Light-Ad-Spuds-McKenzie_ABC-WEWS-5_1987-07-04.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-9b38a087000bba9f263e",
+          "title": "1976 Budweiser Clydesdales Commercial",
+          "season": 0,
+          "number": 19,
+          "durationSeconds": 29.03,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-9b38a087000bba9f263e",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/1976-budweiser-clydesdales-commercial-done/1976%20Budweiser%20Clydesdales%20commercial%20done.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-6c5c087cee19d9df1358",
+          "title": "Miller Lite Commercial 1983",
+          "season": 0,
+          "number": 20,
+          "durationSeconds": 29.84,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-6c5c087cee19d9df1358",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/y-2mate.is-charlie-waters-and-d.-d.-lewis-miller-lite-commercial-1983-7q-1-ycu-u_202307/y2mate.is%20-%20Charlie%20Waters%20and%20D.D.%20Lewis%20Miller%20Lite%20Commercial%201983-7q1YCuUUzyc-480pp-1690644531.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-f5d5486bc1596d85619c",
+          "title": "Commercial Interstitial: Coors Extra Gold Draft KTSW 11 1989-01-17",
+          "season": 0,
+          "number": 21,
+          "durationSeconds": 30.09,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-f5d5486bc1596d85619c",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/SEA-F46_120716-121618/120716_Commercial-Interstitial-Coors-Extra-Gold-Draft-KTSW-11_1989-01-17.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-32f1651f564892aa52ba",
+          "title": "Bud Light Ad ABC/WEWS 5 1987-11-15",
+          "season": 0,
+          "number": 22,
+          "durationSeconds": 15.22,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-32f1651f564892aa52ba",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/CLE-B19_209619-210075/209619_Bud-Light-Ad-ABC-WEWS-5_1987-11-15.ia.mp4"
+            }
+          ]
+        },
+        {
+          "id": "ad-0c1326b792551c560c3d",
+          "title": "Bud Light Ad - Life 50 Years ABC/WEWS 5 1987-11-15",
+          "season": 0,
+          "number": 23,
+          "durationSeconds": 14.9,
+          "group": "",
+          "kind": "bumper",
+          "sources": [
+            {
+              "id": "src-ad-0c1326b792551c560c3d",
+              "provider": "archive",
+              "availability": "verified",
+              "url": "https://archive.org/download/CLE-B19_212803-213249/212803_Bud-Light-Ad-Life-50-Years_ABC-WEWS-5_1987-11-15.ia.mp4"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
