@@ -1,0 +1,79 @@
+name: Android sideload release
+on:
+  push:
+    branches: [release/android-0.8.23]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  android:
+    if: github.ref == 'refs/heads/release/android-0.8.23'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check shared interface and release metadata
+        run: npm run check && npm test
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Set up Android SDK and platform 36
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
+      - name: Verify SDK setup
+        run: |
+          test -d "$ANDROID_HOME/platforms/android-36"
+          test -x "$ANDROID_HOME/build-tools/36.0.0/apksigner"
+          chmod +x mobile/android/gradlew
+      - name: Install locked mobile dependencies
+        run: npm ci --prefix mobile --no-audit --no-fund
+      - name: Build normal YATA package
+        run: npm run android:build --prefix mobile
+      - name: Verify package, signature and upgrade compatibility
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK=mobile/artifacts/YATA-0.8.23-android-debug.apk
+          SDK_TOOLS="$ANDROID_HOME/build-tools/36.0.0"
+          "$SDK_TOOLS/apksigner" verify --verbose --print-certs "$APK" | tee /tmp/yata-signature.txt
+          "$SDK_TOOLS/aapt" dump badging "$APK" | tee /tmp/yata-badging.txt
+          grep -F "package: name='com.doctorew.yata' versionCode='34' versionName='0.8.23'" /tmp/yata-badging.txt
+          grep -F "application-label:'YATA'" /tmp/yata-badging.txt
+          signer=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' /tmp/yata-signature.txt)
+          test -n "$signer"
+          prior=8df5bb76e05b581df6b379aa49d3b936018b956591fbb7bf5bbfc6d27328e572
+          {
+            echo 'Approved YATA 0.8.23 Android sideload release. Regular com.doctorew.yata package, version code 34. Includes shared channel-aware vintage commercial service, current verified catalog and web interface. Drew confirmed playback of Pontiac and Kodak commercials in the isolated preview; the regular-package artifact has not yet been physically tested.'
+            echo
+            echo 'Debug-signed GitHub APK, not a Google Play release.'
+            if [ "$signer" = "$prior" ]; then
+              echo 'The signing certificate matches the published 0.8.22 APK; an in-place upgrade from that APK is supported.'
+            else
+              echo 'IMPORTANT: The signing certificate differs from the published 0.8.22 APK. Android will reject an in-place update of that installation. Do not uninstall an existing app to overcome this without backing up your data. To keep its local settings, rebuild from this source on the original signing machine using its original Android debug key.'
+            fi
+            echo
+            echo "Signing certificate SHA-256: $signer"
+          } > /tmp/yata-release-notes.md
+          (cd mobile/artifacts && sha256sum YATA-0.8.23-android-debug.apk > YATA-0.8.23-android-debug.apk.sha256)
+      - name: Upload verified APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: yata-android-0.8.23
+          path: mobile/artifacts/*
+          if-no-files-found: error
+      - name: Publish Android sideload release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create yata-android-v0.8.23 \
+            --target "$GITHUB_SHA" --prerelease --title "YATA Android 0.8.23" \
+            --notes-file /tmp/yata-release-notes.md \
+            mobile/artifacts/YATA-0.8.23-android-debug.apk \
+            mobile/artifacts/YATA-0.8.23-android-debug.apk.sha256
