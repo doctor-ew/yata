@@ -2,6 +2,10 @@
 
 User-visible changes to YATA web, Android and Arcade. Versioned dates use GitHub release publication dates in UTC. Early web milestones are backfilled from repository history. Android downloads are debug-signed sideload prereleases; iOS/TestFlight is not released. Media availability can change.
 
+## Android distribution hold — 2026-12-20
+
+- Bitdefender reported a malicious-file detection for the 0.8.23 production debug APK. Do not install the flagged file or bypass device security. The verdict remains pending; see [the security hold and release recovery procedure](docs/releases/ANDROID-SECURITY-HOLD.md). No replacement APK has been approved.
+
 ## 0.8.23 — 2026-12-19 (web and Android)
 
 - Android: approved for promotion after Drew tested vintage Pontiac and Kodak commercials in the isolated preview. The normal package uses the shared commercial service and the current web interface (application ID `com.doctorew.yata`, version code 34). The GitHub release is a debug-signed sideload build; existing installations require their original signing certificate for an in-place upgrade.
