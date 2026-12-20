@@ -2,6 +2,13 @@
 
 User-visible changes to YATA web, Android and Arcade. Versioned dates use GitHub release publication dates in UTC. Early web milestones are backfilled from repository history. Android downloads are debug-signed sideload prereleases; iOS/TestFlight is not released. Media availability can change.
 
+## Remote content update — 2026-12-19
+
+- 2026-12-19 remote content update: five new sci-fi series and three Midnight Matinee films, with 98 checked full-length YouTube videos and four external Tubi links. Reload or relaunch compatible clients; no new APK is required.
+- Added five classic science-fiction series and three films: Thunderbirds, Captain Scarlet and the Mysterons, Terrahawks, Fireball XL5, Space Precinct, Battle Beyond the Stars, Dark Star and Buckaroo Banzai. 98 checked full-length YouTube entries and four external Tubi links; films remain in Midnight Matinee.
+- Compatible clients refresh the remote catalog and artwork after reload or relaunch. Original episodes and sources are preserved. No new APK or Apple build is required for this data-only update.
+- Availability varies by location and provider. New plot-summary retrieval coverage and device decoding are not claimed.
+
 ## 0.8.22 — 2026-11-20
 
 - Channel 11 is Game Shows: 20 existing vintage game-show collections have their own lineup. Nickelodeon game shows stay on Nick.
