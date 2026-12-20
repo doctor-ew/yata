@@ -26,6 +26,7 @@ import {mountChannelBuilder} from './channel-builder-ui.mjs';
 import {mountTvGuide} from './tv-guide-ui.mjs';
 import {guidePlayback} from './tv-guide.mjs';
 import { fetchPublishedCatalog, mergePublishedCatalog } from './published-catalog.mjs';
+import { addThemedAdOverlay } from './themed-ad-overlay.mjs';
 import { openCatalogStore, CatalogConflict } from './catalog-store.mjs';
 import { excludeEpisode, excludeSource, restoreExcluded } from './exclusions.mjs';
 import { MOVIE_SHOW_ID } from './collections.mjs';
@@ -1157,7 +1158,7 @@ async function applySharedCatalog(result) {
   const next=mergePublishedCatalog(result.catalog,ownerMode?catalog:viewerPreferences);next.publishedRevision=result.revision;
   if(!ownerMode)viewerPreferences={settings:next.settings,epoch:next.epoch};
   const currentSource=active&&catalog.shows.find(show=>show.id===active.showId)?.episodes.find(episode=>episode.id===active.episodeId)?.sources.find(source=>source.id===active.sourceId);
-  if(ownerMode&&catalogStore.writable){if(!await commit(next))return false;}else catalog=next;
+  if(ownerMode&&catalogStore.writable){if(!await commit(next))return false;}else catalog=ownerMode?next:addThemedAdOverlay(next);
   if(active&&currentSource){
     for(const show of catalog.shows){const episode=show.episodes.find(item=>item.sources.some(source=>source.url===currentSource.url));if(episode){const source=episode.sources.find(item=>item.url===currentSource.url);active={...active,showId:show.id,episodeId:episode.id,sourceId:source.id,queuePosition:null};break;}}
   }

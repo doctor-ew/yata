@@ -73,7 +73,7 @@ function spacedShowOrder(states, random, recent, opening, finalRound) {
   }
   return shuffled(states, random, recent.at(-1));
 }
-export function randomRotation(queues, bumpers, { seed = 1984, scope = '', storiesPerTurn = 1, includeBumpers = false, commercialCount = 1, orderedShowIds = [] } = {}) {
+export function randomRotation(queues, bumpers, { seed = 1984, scope = '', storiesPerTurn = 1, includeBumpers = false, commercialCount = 1, orderedShowIds = [], breakForShow } = {}) {
   const orderedIds = new Set(orderedShowIds);
   const states = queues.filter(queue => queue.length).map(queue => {
     const blocks = storyBlocks(queue), random = seededRandom(seed, `${scope}:${queue[0].show.id}`);
@@ -99,7 +99,7 @@ export function randomRotation(queues, bumpers, { seed = 1984, scope = '', stori
           state.cursor = 0;
         }
         const block = state.order[state.cursor++]; result.push(...block); state.last = block; usedThisTurn.add(block);
-        if (includeBumpers) result.push(...nextBreak());
+        if (includeBumpers) result.push(...(breakForShow?breakForShow(block[0].show):nextBreak()));
       }
       recent.push(state); if (recent.length > 2) recent.shift();
     }
