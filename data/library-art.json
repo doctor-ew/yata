@@ -5180,6 +5180,85 @@
       "image": "assets/show-art/fishcenter.jpg",
       "imageSource": "https://static.tvmaze.com/uploads/images/original_untouched/58/145809.jpg",
       "imageCreditUrl": "https://www.tvmaze.com/shows/17267/fishcenter"
+    },
+    "thunderbirds": {
+      "title": "Thunderbirds (1965)",
+      "premiered": "1965-09-30",
+      "ended": "1966-12-25",
+      "year": 1965,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Science-Fiction"
+      ],
+      "type": "Animation",
+      "sourceUrl": "https://www.tvmaze.com/shows/3474/thunderbirds",
+      "tvmazeId": 3474,
+      "image": "assets/show-art/thunderbirds.jpg",
+      "imageSource": "https://static.tvmaze.com/uploads/images/medium_portrait/18/46270.jpg"
+    },
+    "captain-scarlet": {
+      "title": "Captain Scarlet and the Mysterons (1967)",
+      "premiered": "1967-09-29",
+      "ended": "1968-05-14",
+      "year": 1967,
+      "genres": [
+        "Action",
+        "Children"
+      ],
+      "type": "Animation",
+      "sourceUrl": "https://www.tvmaze.com/shows/3650/captain-scarlet-and-the-mysterons",
+      "tvmazeId": 3650,
+      "image": "assets/show-art/captain-scarlet.jpg",
+      "imageSource": "https://static.tvmaze.com/uploads/images/medium_portrait/18/47291.jpg"
+    },
+    "terrahawks": {
+      "title": "Terrahawks (1983)",
+      "premiered": "1983-10-08",
+      "ended": "1986-07-26",
+      "year": 1983,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Science-Fiction"
+      ],
+      "type": "Scripted",
+      "sourceUrl": "https://www.tvmaze.com/shows/9535/terrahawks",
+      "tvmazeId": 9535,
+      "image": "assets/show-art/terrahawks.jpg",
+      "imageSource": "https://static.tvmaze.com/uploads/images/medium_portrait/33/83378.jpg"
+    },
+    "fireball-xl5": {
+      "title": "Fireball XL5 (1962)",
+      "premiered": "1962-10-28",
+      "ended": "1963-07-21",
+      "year": 1962,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Science-Fiction"
+      ],
+      "type": "Animation",
+      "sourceUrl": "https://www.tvmaze.com/shows/5916/fireball-xl5",
+      "tvmazeId": 5916,
+      "image": "assets/show-art/fireball-xl5.jpg",
+      "imageSource": "https://static.tvmaze.com/uploads/images/medium_portrait/250/627094.jpg"
+    },
+    "space-precinct": {
+      "title": "Space Precinct (1994)",
+      "premiered": "1994-10-03",
+      "ended": "1995-07-24",
+      "year": 1994,
+      "genres": [
+        "Drama",
+        "Crime",
+        "Science-Fiction"
+      ],
+      "type": "Scripted",
+      "sourceUrl": "https://www.tvmaze.com/shows/10656/space-precinct",
+      "tvmazeId": 10656,
+      "image": "assets/show-art/space-precinct.jpg",
+      "imageSource": "https://static.tvmaze.com/uploads/images/medium_portrait/35/89926.jpg"
     }
   }
 }

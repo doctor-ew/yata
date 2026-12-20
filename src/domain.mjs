@@ -1,3 +1,5 @@
+import {AD_POOL_IDS,isKidsProgram,eligibleAdPools,validateCommercialPolicy} from './commercial-policy.mjs';
+import{validateSavedLineups}from'./saved-lineups.mjs';
 import {DEFAULT_CHANNELS} from './channel-defaults.mjs';
 import {validateChannelRegistry} from './channel-registry.mjs';
 import{validateEpisodeQueue,episodeQueueSelected,resolveEpisodeQueue}from'./episode-queue.mjs';
@@ -192,6 +194,9 @@ export function validateCatalog(raw) {
   const channel = migratedStream ? shows.find(show=>show.id===streamShow).channel : raw.settings.channel;
   if (streamShows !== null && (streamShow !== null || channel !== 'mixed' || streamShows.some(sid => sid === COMMERCIAL_SHOW_ID || sid === MOVIE_SHOW_ID || !shows.some(show => show.id === sid)))) fail('Invalid bespoke channel selection.');
   if(customShows!==null&&customShows.some(sid=>sid===COMMERCIAL_SHOW_ID||sid===MOVIE_SHOW_ID||!shows.some(s=>s.id===sid)))fail('Invalid saved channel 00 lineup.');
+  const savedLineups=validateSavedLineups(raw.settings.savedLineups??[],new Set(shows.filter(s=>s.id!==COMMERCIAL_SHOW_ID&&s.id!==MOVIE_SHOW_ID).map(s=>s.id)));
+  const activeLineupId=raw.settings.activeLineupId;
+  if(activeLineupId!==undefined&&!savedLineups.some(item=>item.id===activeLineupId))fail('Invalid active personal lineup.');
   if (streamShow === COMMERCIAL_SHOW_ID) fail('Choose a program show for the stream.');
   if (streamShow !== null && !shows.some(show => show.id === streamShow && (channel === 'mixed' || show.channel === channel))) fail('The selected stream show is not in this channel.');
   if (raw.publishedRevision !== undefined && !/^[a-f0-9]{64}$/.test(raw.publishedRevision)) fail('Invalid published catalog revision.');
@@ -206,7 +211,7 @@ export function validateCatalog(raw) {
     const sources = input.sources.map(entry=>({showId:id(entry.showId),url:parseSourceUrl(entry.url).url}));
     if (episodes.length || sources.length) exclusions = {episodes,sources};
   }
-  return { version: 1, epoch: raw.epoch, shows, ...(registry?{channelRegistry:registry}:{}), ...(raw.publishedRevision ? {publishedRevision:raw.publishedRevision} : {}), ...(exclusions ? {exclusions} : {}), settings: { channel, bumpers: raw.settings.bumpers, rotation, shuffleSeed, storiesPerTurn, commercialCount, streamShow, ...(streamShows ? {streamShows} : {}),...(customQueue.length?{customQueue,customMode,customQueueActive}:{}),...(customShows?{customShows:[...customShows],customTitle:customTitle.trim(),customSeed,customEpoch,customRotation}:{}), ...(mixChannels!==null?{mixChannels:[...mixChannels]}:{}),...(Object.keys(channelRemixes).length?{channelRemixes:Object.fromEntries(Object.entries(channelRemixes).map(([key,value])=>[key,{seed:value.seed,epoch:value.epoch}]))}:{}) } };
+  return { version: 1, epoch: raw.epoch, shows, ...(raw.commercialPolicy?{commercialPolicy:validateCommercialPolicy(raw.commercialPolicy)}:{}), ...(registry?{channelRegistry:registry}:{}), ...(raw.publishedRevision ? {publishedRevision:raw.publishedRevision} : {}), ...(exclusions ? {exclusions} : {}), settings: { ...(raw.settings.savedLineups!==undefined?{savedLineups}:{}),...(activeLineupId!==undefined?{activeLineupId}:{}), channel, bumpers: raw.settings.bumpers, rotation, shuffleSeed, storiesPerTurn, commercialCount, streamShow, ...(streamShows ? {streamShows} : {}),...(customQueue.length?{customQueue,customMode,customQueueActive}:{}),...(customShows?{customShows:[...customShows],customTitle:customTitle.trim(),customSeed,customEpoch,customRotation}:{}), ...(mixChannels!==null?{mixChannels:[...mixChannels]}:{}),...(Object.keys(channelRemixes).length?{channelRemixes:Object.fromEntries(Object.entries(channelRemixes).map(([key,value])=>[key,{seed:value.seed,epoch:value.epoch}]))}:{}) } };
 }
 
 export function parseCatalogJson(input) {
@@ -242,16 +247,45 @@ export function stationSource(episode) {
   return episode.sources.find(s => s.availability === 'verified' && s.provider !== 'tubi' && parseSourceUrl(s.url).kind === 'video') ?? null;
 }
 
-// The reserved commercial collection supplies breaks across every station scope.
-// User bumpers remain scoped to the selected program shows.
-export function bumperPool(catalog, shows) {
-  const ids = new Set(shows.map(show => show.id)); ids.add(COMMERCIAL_SHOW_ID);
-  if(shows.some(show=>show.channel==='late-night'))ids.add('adult-swim-bumps');
-  if(shows.some(show=>show.channel==='cartoons'||show.channel==='nick'||['ycdtotv','turkey-tv','double-dare','out-control','salute-shorts','hey-dude','pete-pete'].includes(show.id)))ids.add('nickelodeon-bumps');
-  return catalog.shows.filter(show => ids.has(show.id)).flatMap(show => show.episodes
+// Older catalog clients retain the original global pool. A viewer-only overlay
+// activates audience-specific pools without changing the published master.
+const THEMED_AD_IDS=new Set(AD_POOL_IDS);
+const themedBreaks=catalog=>!!catalog.commercialPolicy||catalog.shows.some(show=>THEMED_AD_IDS.has(show.id));
+const adCollection=id=>THEMED_AD_IDS.has(id)||id===COMMERCIAL_SHOW_ID||id==='nickelodeon-bumps'||id==='adult-swim-bumps';
+
+export function bumperPool(catalog, shows, index=null) {
+  const scoped=shows.filter(show=>!adCollection(show.id));
+  const ids=new Set(scoped.map(show=>show.id));
+  if(!themedBreaks(catalog)){
+    ids.add(COMMERCIAL_SHOW_ID);
+    if(scoped.some(show=>show.channel==='late-night'))ids.add('adult-swim-bumps');
+    if(scoped.some(isKidsProgram))ids.add('nickelodeon-bumps');
+  }else if(scoped.length){
+    const pools=eligibleAdPools(scoped[0],catalog.commercialPolicy);
+    for(const pool of pools)if(scoped.every(show=>eligibleAdPools(show,catalog.commercialPolicy).includes(pool)))ids.add(pool);
+  }
+  const selected=index?[...ids].map(id=>index.get(id)).filter(Boolean).sort((a,b)=>a.position-b.position).map(x=>x.show):catalog.shows.filter(show=>ids.has(show.id));
+  return selected.flatMap(show => show.episodes
     .filter(episode => episode.kind === 'bumper' && parseDuration(episode.durationSeconds) !== null && stationSource(episode))
     .slice().sort((a, b) => a.season - b.season || a.number - b.number)
     .map(episode => ({ show, episode, source: stationSource(episode), duration: episode.durationSeconds })));
+}
+
+// Keep one deterministic cursor per eligible pool, not per episode. Mixed and
+// custom-show channels choose the pool from the preceding program, never the
+// aggregate channel scope. A missing themed pool yields no inappropriate fallback.
+function themedBreakPicker(catalog,options){
+  const cursors=new Map(), perShow=new Map(), index=new Map(catalog.shows.map((show,position)=>[show.id,{show,position}]));
+  return show=>{
+    let next=perShow.get(show.id);
+    if(!next){
+      const pool=bumperPool(catalog,[show],index),key=pool.map(e=>e.episode.id).join(',');
+      next=cursors.get(key);
+      if(!next){next=createCommercialBreak(pool,{...options,scope:options.scope+':'+key});cursors.set(key,next);}
+      perShow.set(show.id,next);
+    }
+    return next();
+  };
 }
 
 export function buildSchedule(catalog, channel = catalog.settings.channel) {
@@ -262,15 +296,17 @@ export function buildSchedule(catalog, channel = catalog.settings.channel) {
     .map(episode => ({ show: s, episode, source: stationSource(episode), duration: episode.durationSeconds }));
   const queues = shows.map(s => entries(s).filter(e => e.episode.kind === 'episode'));
   const bumpers = bumperPool(catalog, shows);
-  if (activeRotation(catalog) === 'random') return randomRotation(queues, bumpers, { seed: scheduleSeed(catalog,channel), scope: `${channel}:${catalog.settings.streamShows?.join(',') || catalog.settings.streamShow || 'all'}`, storiesPerTurn: catalog.settings.storiesPerTurn ?? 1, orderedShowIds: SERIAL_SHOW_IDS, includeBumpers: catalog.settings.bumpers, commercialCount: catalog.settings.commercialCount ?? 1 });
+  const breakOptions={seed:scheduleSeed(catalog,channel),scope:`${channel}:${catalog.settings.streamShows?.join(',') || catalog.settings.streamShow || 'all'}`,commercialCount:catalog.settings.commercialCount??1};
+  const breakForShow=themedBreaks(catalog)?themedBreakPicker(catalog,breakOptions):undefined;
+  if (activeRotation(catalog) === 'random') return randomRotation(queues, bumpers, { seed: scheduleSeed(catalog,channel), scope: `${channel}:${catalog.settings.streamShows?.join(',') || catalog.settings.streamShow || 'all'}`, storiesPerTurn: catalog.settings.storiesPerTurn ?? 1, orderedShowIds: SERIAL_SHOW_IDS, includeBumpers: catalog.settings.bumpers, commercialCount: catalog.settings.commercialCount ?? 1, breakForShow });
   const result = [];
-  const nextBreak = createCommercialBreak(bumpers, { seed: scheduleSeed(catalog,channel), scope: `${channel}:${catalog.settings.streamShows?.join(',') || catalog.settings.streamShow || 'all'}:ordered`, commercialCount: catalog.settings.commercialCount ?? 1, randomize: false });
+  const nextBreak = themedBreaks(catalog)?themedBreakPicker(catalog,{...breakOptions,scope:breakOptions.scope+':ordered',randomize:false}):createCommercialBreak(bumpers, { ...breakOptions,scope:breakOptions.scope+':ordered',randomize:false });
   while (queues.some(q => q.length)) {
     for (const queue of queues) {
       if (!queue.length) continue;
       const first = queue.shift(); result.push(first);
       while (first.episode.group && queue[0]?.episode.group === first.episode.group) result.push(queue.shift());
-      if (catalog.settings.bumpers) result.push(...nextBreak());
+      if (catalog.settings.bumpers) result.push(...nextBreak(first.show));
     }
   }
   return result;
