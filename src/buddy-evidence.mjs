@@ -14,9 +14,10 @@ export function normalizeBuddyConversation(value){
  for(const item of status==='ok'&&Array.isArray(retrieval?.results)?retrieval.results.slice(0,3):[]){
   if(!item||!text(item.showId,160)||!text(item.episodeId,160)||!text(item.sourceId,160)||!text(item.showTitle,300)||!text(item.episodeTitle,500))continue;
   let url;try{url=new URL(item.sourceUrl);}catch{continue;}
-  if(url.protocol!=='https:'||url.hostname!=='www.tvmaze.com'||url.port||url.username||url.password||url.search||url.hash||!/^\/episodes\/[1-9]\d*\/[a-zA-Z0-9_-]+\/?$/.test(url.pathname))continue;
-  if(item.provider!=='TVmaze'||item.evidenceType!=='episode-summary'||item.spoilerScope!=='whole-episode'||item.license!=='CC BY-SA'||!/^[a-f0-9]{64}$/.test(item.evidenceId||''))continue;
-  const record={showId:item.showId,episodeId:item.episodeId,sourceId:item.sourceId,showTitle:item.showTitle,episodeTitle:item.episodeTitle,sourceUrl:url.href,provider:'TVmaze',evidenceId:item.evidenceId,evidenceType:'episode-summary',spoilerScope:'whole-episode',license:'CC BY-SA'};
+  const tvmaze=item.provider==='TVmaze'&&item.license==='CC BY-SA'&&url.protocol==='https:'&&url.hostname==='www.tvmaze.com'&&!url.port&&!url.username&&!url.password&&!url.search&&!url.hash&&/^\/episodes\/[1-9]\d*\/[a-zA-Z0-9_-]+\/?$/.test(url.pathname);
+  const wikipedia=item.provider==='Wikipedia'&&item.license==='CC BY-SA 4.0'&&item.showId==='gi-joe'&&/^https:\/\/en\.wikipedia\.org\/w\/index\.php\?title=List_of_G\.I\._Joe:_A_Real_American_Hero_episodes&oldid=[1-9][0-9]*#ep[1-9][0-9]*$/.test(item.sourceUrl);
+  if(!(tvmaze||wikipedia)||item.evidenceType!=='episode-summary'||item.spoilerScope!=='whole-episode'||!/^[a-f0-9]{64}$/.test(item.evidenceId||''))continue;
+  const record={showId:item.showId,episodeId:item.episodeId,sourceId:item.sourceId,showTitle:item.showTitle,episodeTitle:item.episodeTitle,sourceUrl:url.href,provider:item.provider,evidenceId:item.evidenceId,evidenceType:'episode-summary',spoilerScope:'whole-episode',license:item.license};
   if(!evidence.some(e=>e.showId===record.showId&&e.episodeId===record.episodeId&&e.sourceId===record.sourceId))evidence.push(record);
  }
  return {answer:normalizeBuddyReply(answer),...(status?{retrieval:{status,notice:text(retrieval.notice,1000)||'',results:evidence}}:{})};
