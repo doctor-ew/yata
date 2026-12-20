@@ -2,7 +2,9 @@
 
 User-visible changes to YATA web, Android and Arcade. Versioned dates use GitHub release publication dates in UTC. Early web milestones are backfilled from repository history. Android downloads are debug-signed sideload prereleases; iOS/TestFlight is not released. Media availability can change.
 
-## 0.8.23 — 2026-12-19 (web)
+## 0.8.23 — 2026-12-19 (web and Android)
+
+- Android: approved for promotion after Drew tested vintage Pontiac and Kodak commercials in the isolated preview. The normal package uses the shared commercial service and the current web interface (application ID `com.doctorew.yata`, version code 34). The GitHub release is a debug-signed sideload build; existing installations require their original signing certificate for an in-place upgrade.
 
 - Shared commercial content service: 95 checked archival advertisements, with channel-aware routing for children’s programming, Action, Sci-Fi and adult-oriented channels. Policy and inventory refresh together from one validated revision.
 - Five added science-fiction series (Thunderbirds, Captain Scarlet and the Mysterons, Terrahawks, Fireball XL5 and Space Precinct) and three Midnight Matinee films (Battle Beyond the Stars, Dark Star and Buckaroo Banzai), with 98 checked full-length YouTube entries and four external Tubi links.
