@@ -115,3 +115,13 @@ Repeated Archive metadata events apply the initial seek only once. Page-cache tr
 The native reader explicitly permits the v3 publication manifest. The verified snapshot now contains its channel registry and show assignments together. Navigation, Guide, Library, mix and remix controls refresh from that data; future compatible ordinary channels need no new APK. Game Shows is channel 11. Older clients retain their compatible feed. See [registry architecture and rollout](../docs/channel-registry/ARCHITECTURE.md).
 
 For prepublication build checks only, `YATA_REVIEWED_CATALOG` may point to the exact frozen candidate and `YATA_REVIEWED_REVISION` must supply its SHA-256. This is explicitly logged as a reviewed local bundle, not a live publication. Release builds use the default verified public feed.
+
+## Isolated Android commercial-policy preview (0.8.23-preview.1)
+
+The preview branch builds a separate debug-signed test application,
+`com.doctorew.yata.preview`, displayed as **YATA Preview**. It can coexist
+with the existing YATA app, uses its own device-local preferences, and
+does not register production YATA links. It does not migrate saved data
+from the installed app. Build with `YATA_ANDROID_PREVIEW=1 npm run android:build`.
+The isolated CI workflow validates the APK's application ID, version and
+signature before publishing a prerelease with a SHA-256 checksum.
