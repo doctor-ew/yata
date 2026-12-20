@@ -37,6 +37,6 @@ export function mountMobileControls({Capacitor,App,Share,Catalog,Audio}){
   website:()=>Share.share({title:'YATA · It’s probably a rerun.',text:'Retro TV, personal channels and a vintage TV guide.',url:'https://doctorew.com/tv/',dialogTitle:'Share YATA'}),
   installer:async()=>{const file=await Catalog.packageFile();return Share.share({title:'YATA Android test app',text:'YATA test APK for Android. Install only if you trust the sender.',files:[file.url],dialogTitle:'Share Android installer'});}
  }});
- const incoming=url=>{try{const link=new URL(url);if(link.protocol==='yata:'&&link.hostname==='tv'&&link.hash.length<=6000)location.hash=link.hash;}catch{}};
+ const incoming=url=>{try{const link=new URL(url);if(['yata:','yata-preview:'].includes(link.protocol)&&link.hostname==='tv'&&link.hash.length<=6000)location.hash=link.hash;}catch{}};
  void App.addListener('appUrlOpen',event=>incoming(event.url));void App.getLaunchUrl().then(result=>{if(result?.url)incoming(result.url);});
 }

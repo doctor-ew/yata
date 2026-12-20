@@ -10,7 +10,7 @@
     <application
         android:allowBackup="false"
         android:icon="@drawable/yata_icon"
-        android:label="@string/app_name"
+        android:label="${yataAppLabel}"
         android:roundIcon="@drawable/yata_icon"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
@@ -18,7 +18,7 @@
         <activity
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation|density"
             android:name=".MainActivity"
-            android:label="@string/title_activity_main"
+            android:label="${yataAppLabel}"
             android:theme="@style/AppTheme.NoActionBarLaunch"
             android:launchMode="singleTask"
             android:exported="true">
@@ -32,7 +32,7 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="yata" android:host="tv" />
+                <data android:scheme="${yataScheme}" android:host="tv" />
             </intent-filter>
         </activity>
 

@@ -1,14 +1,18 @@
 apply plugin: 'com.android.application'
 
+// Preview builds never replace the owner's production/local-debug installation.
+def isolatedPreview = System.getenv('YATA_ANDROID_PREVIEW') == '1'
+
 android {
     namespace = "com.doctorew.yata"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.doctorew.yata"
+        applicationId(isolatedPreview ? "com.doctorew.yata.preview" : "com.doctorew.yata")
+        manifestPlaceholders = [yataAppLabel: isolatedPreview ? "YATA Preview" : "YATA", yataScheme: isolatedPreview ? "yata-preview" : "yata"]
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 33
-        versionName "0.8.22"
+        versionCode(isolatedPreview ? 34 : 33)
+        versionName(isolatedPreview ? "0.8.23-preview.1" : "0.8.22")
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

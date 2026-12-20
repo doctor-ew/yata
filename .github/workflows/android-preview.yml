@@ -1,0 +1,57 @@
+name: Android isolated preview
+on:
+  push:
+    branches: [preview/android-0.8.23]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/preview/android-0.8.23'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    env:
+      YATA_ANDROID_PREVIEW: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install Android SDK
+        run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
+      - name: Install locked mobile dependencies
+        run: npm ci --prefix mobile --no-audit --no-fund
+      - name: Build isolated APK
+        run: npm run android:build --prefix mobile
+      - name: Verify package and signature
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK=mobile/artifacts/YATA-0.8.23-preview.1-android-debug.apk
+          SDK_TOOLS="$ANDROID_HOME/build-tools/36.0.0"
+          "$SDK_TOOLS/apksigner" verify --verbose --print-certs "$APK"
+          "$SDK_TOOLS/aapt" dump badging "$APK" | tee /tmp/yata-badging.txt
+          grep -F "package: name='com.doctorew.yata.preview' versionCode='34' versionName='0.8.23-preview.1'" /tmp/yata-badging.txt
+          grep -F "application-label:'YATA Preview'" /tmp/yata-badging.txt
+          (cd mobile/artifacts && sha256sum YATA-0.8.23-preview.1-android-debug.apk > YATA-0.8.23-preview.1-android-debug.apk.sha256)
+      - name: Upload test build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: yata-android-preview
+          path: mobile/artifacts/*
+          if-no-files-found: error
+      - name: Publish Android test prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create yata-android-v0.8.23-preview.1 \
+            --target "$GITHUB_SHA" --prerelease --title "YATA Android 0.8.23 Preview 1" \
+            --notes "Isolated debug-signed Android preview (com.doctorew.yata.preview). Installs beside YATA without replacing its data. Includes the live commercial policy client and current shared web interface. Device testing pending; existing app preferences are not copied into this separate package." \
+            mobile/artifacts/YATA-0.8.23-preview.1-android-debug.apk \
+            mobile/artifacts/YATA-0.8.23-preview.1-android-debug.apk.sha256

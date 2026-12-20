@@ -2,6 +2,11 @@
 
 User-visible changes to YATA web, Android and Arcade. Versioned dates use GitHub release publication dates in UTC. Early web milestones are backfilled from repository history. Android downloads are debug-signed sideload prereleases; iOS/TestFlight is not released. Media availability can change.
 
+## 0.8.23-preview.1 — 2026-12-19 (Android test)
+
+- Android preview: shared commercial policy and 95 verified archival advertisements with channel-aware routing; isolated test package preserves the installed YATA app.
+- Bundles the currently deployed shared web interface, including saved lineups and fullscreen drawer. Device testing pending.
+
 ## Shared commercial content service — 2026-12-19 (web)
 
 - Shared commercial content service (web): 95 checked archival spots, including De Beers, Seiko, Commodore, automotive and classic beer ads. Inventory and routing refresh together from a validated revision; existing native builds require an update to use it.
@@ -20,6 +25,20 @@ User-visible changes to YATA web, Android and Arcade. Versioned dates use GitHub
 - Availability varies by location and provider. New plot-summary retrieval coverage and device decoding are not claimed.
 
 ## 0.8.22 — 2026-11-20
+
+- 2026-11-21 remote content update: added 10 cult TV shows and 280 selected entries, including Firefly, Metalocalypse, Garth Marenghi’s Darkplace and Monty Python’s Flying Circus. Adult Swim sources open at the provider; no new APK is required.
+
+- 2026-11-22 web update: fullscreen playback controls start collapsed behind an accessible arrow and restore normal controls on exit. Existing Android and Apple packages require a separate app update for these interface changes.
+
+- 2026-11-22 web update: planner-generated channels explain unmatched list requests and suggested alternatives, then wait for your review before saving or playing.
+
+- 2026-11-22 web update: save up to 50 named personal lineups and switch or remove them without replacing the others. Channel 00 plays the selected lineup; saved presets remain local to this browser.
+
+- 2026-11-22 web update: Requests & bugs uses Jev-assisted report intake with targeted follow-ups, editable review and a form fallback. Opening a GitHub draft is not reported as delivery.
+
+- 2026-12-14 remote content and web search update: repaired 95 G.I. Joe episodes with official Hasbro YouTube sources and added attributed whole-episode plot search. Search results require your selection before playback; exact dialogue and timestamps are not indexed.
+
+- 2026-12-14 catalog update: added all 24 Laff-A-Lympics episodes to Saturday Morning, with season and episode selection and original Archive source links. Source availability and codecs were checked; full-episode audio and language review remains incomplete.
 
 - Channel 11 is Game Shows: 20 existing vintage game-show collections have their own lineup. Nickelodeon game shows stay on Nick.
 - Channel navigation, guide, library filters, mix switches and remix choices now use the verified remote channel registry. After this app update, compatible new ordinary channels can arrive without another build.
