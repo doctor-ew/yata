@@ -3,7 +3,11 @@ import assert from 'node:assert/strict';
 import {buildSchedule,bumperPool,validateCatalog} from '../src/domain.mjs';
 import {compileGuide} from '../src/tv-guide.mjs';
 import {playbackQueue} from '../src/transport.mjs';
-import {addThemedAdOverlay,THEMED_AD_POOLS} from '../src/themed-ad-overlay.mjs';
+import {addThemedAdOverlay as applyOverlay,validateCommercialFeed} from '../src/themed-ad-overlay.mjs';
+import {readFileSync} from 'node:fs';
+const feed=await validateCommercialFeed(JSON.parse(readFileSync(new URL('../data/commercial-policy-v1.json',import.meta.url),'utf8')));
+const THEMED_AD_POOLS=feed.pools;
+const addThemedAdOverlay=catalog=>applyOverlay(catalog,{feed});
 
 const episode=(id,number=1,kind='episode')=>({id,title:id,season:1,number,durationSeconds:kind==='episode'?1200:30,group:'',kind,sources:[{id:'src-'+id,url:'https://archive.org/download/ad-fixture/'+id+'.mp4',provider:'archive',availability:'verified'}]});
 const show=(id,channel,kind='episode')=>({id,title:id,channel,imdbUrl:null,episodes:[episode(id+'-1',1,kind),episode(id+'-2',2,kind)]});
@@ -28,7 +32,7 @@ test('overlay is additive, validated, idempotent and leaves master unchanged',()
  const master=fixture(),before=structuredClone(master);
  const combined=addThemedAdOverlay(master);
  assert.deepEqual(master,before);
- assert.equal(addThemedAdOverlay(master,{pool:()=>[]}),master);
+ assert.equal(applyOverlay(master,{feed:{...feed,revision:'0'.repeat(64),pools:[]}}).shows.length,master.shows.length);
  assert.deepEqual(combined.shows.slice(0,master.shows.length),master.shows);
  assert.deepEqual(addThemedAdOverlay(combined),combined);
  assert.equal(combined.shows.length,master.shows.length+3);

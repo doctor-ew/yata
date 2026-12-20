@@ -49,6 +49,7 @@ class YataCatalogPlugin: CAPPlugin, CAPBridgedPlugin {
                     path != "/tv/data/published-catalog-v2-manifest.json" &&
                 path != "/tv/data/published-catalog-v3-manifest.json" &&
                     path != "/tv/data/library-art.json" &&
+                    path != "/tv/data/commercial-policy-v1.json" &&
                     path != "/tv/data/buddy-personas.json" && path != "/tv/data/arcade-games.json" &&
                     path.range(of: #"^/tv/data/catalogs/[a-f0-9]{64}\.json$"#, options: .regularExpression) == nil {
             call.reject("Unsupported catalog path."); return

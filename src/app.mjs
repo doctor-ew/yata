@@ -26,7 +26,7 @@ import {mountChannelBuilder} from './channel-builder-ui.mjs';
 import {mountTvGuide} from './tv-guide-ui.mjs';
 import {guidePlayback} from './tv-guide.mjs';
 import { fetchPublishedCatalog, mergePublishedCatalog } from './published-catalog.mjs';
-import { addThemedAdOverlay } from './themed-ad-overlay.mjs';
+import { addThemedAdOverlay,loadCommercialPolicy } from './themed-ad-overlay.mjs';
 import { openCatalogStore, CatalogConflict } from './catalog-store.mjs';
 import { excludeEpisode, excludeSource, restoreExcluded } from './exclusions.mjs';
 import { MOVIE_SHOW_ID } from './collections.mjs';
@@ -1153,12 +1153,18 @@ async function loadOwnerSharedCatalog() {
   const capability=await publisherRequest('capability');publisherCsrf=capability.csrfToken;
   return publisherRequest('shared');
 }
+let currentCommercialFeed=null;
+async function viewerCommercialFeed(){
+  const {data,source}=await loadCommercialPolicy();
+  if(source!=='offline'||!currentCommercialFeed)currentCommercialFeed=data;
+  return currentCommercialFeed;
+}
 async function applySharedCatalog(result) {
   if(result.manifest?.updatedAt)libraryUpdatedAt=result.manifest.updatedAt;
   const next=mergePublishedCatalog(result.catalog,ownerMode?catalog:viewerPreferences);next.publishedRevision=result.revision;
   if(!ownerMode)viewerPreferences={settings:next.settings,epoch:next.epoch};
   const currentSource=active&&catalog.shows.find(show=>show.id===active.showId)?.episodes.find(episode=>episode.id===active.episodeId)?.sources.find(source=>source.id===active.sourceId);
-  if(ownerMode&&catalogStore.writable){if(!await commit(next))return false;}else catalog=ownerMode?next:addThemedAdOverlay(next);
+  if(ownerMode&&catalogStore.writable){if(!await commit(next))return false;}else if(ownerMode)catalog=next;else catalog=addThemedAdOverlay(next,{feed:await viewerCommercialFeed()});
   if(active&&currentSource){
     for(const show of catalog.shows){const episode=show.episodes.find(item=>item.sources.some(source=>source.url===currentSource.url));if(episode){const source=episode.sources.find(item=>item.url===currentSource.url);active={...active,showId:show.id,episodeId:episode.id,sourceId:source.id,queuePosition:null};break;}}
   }
@@ -1180,7 +1186,7 @@ async function bootstrapSharedCatalog() {
 }
 async function refreshSharedCatalog() {
   if(publishedBusy||catalogStore.isStale()||ownerMode)return;publishedBusy=true;
-  try{const result=await fetchPublishedCatalog({currentRevision:publicCatalogReady?catalog.publishedRevision||null:null});if(!result.available)throw Error('No shared catalog is available.');if(!result.unchanged)await applySharedCatalog(result);}
+  try{const result=await fetchPublishedCatalog({currentRevision:publicCatalogReady?catalog.publishedRevision||null:null});if(!result.available)throw Error('No shared catalog is available.');if(!result.unchanged)await applySharedCatalog(result);else if(publicCatalogReady){const feed=await viewerCommercialFeed();if(catalog.commercialPolicy?.revision!==feed.revision){const next=addThemedAdOverlay(catalog,{feed});if(next!==catalog){catalog=next;render();renderTransport();}}}}
   catch(error){if(publicCatalogReady)notify(`Shared catalog refresh failed: ${error.message}. Current playback and catalog are unchanged.`);else showPublicCatalogError(error);}
   finally{publishedBusy=false;}
 }

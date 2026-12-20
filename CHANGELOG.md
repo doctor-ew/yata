@@ -2,6 +2,11 @@
 
 User-visible changes to YATA web, Android and Arcade. Versioned dates use GitHub release publication dates in UTC. Early web milestones are backfilled from repository history. Android downloads are debug-signed sideload prereleases; iOS/TestFlight is not released. Media availability can change.
 
+## Shared commercial content service — 2026-12-19 (web)
+
+- Shared commercial content service (web): 95 checked archival spots, including De Beers, Seiko, Commodore, automotive and classic beer ads. Inventory and routing refresh together from a validated revision; existing native builds require an update to use it.
+- One bounded v1 feed, SHA-256 revision, validated/cached reader and per-program scheduling; older catalog manifests unchanged. Native bridge allowlist updated in source, new binaries pending.
+
 ## Themed vintage commercial breaks — 2026-12-19 (web)
 
 - 33 decoded 1970s/1980s ad clips in three audience-specific pools; keep children’s ads in children’s programming, with car and general ads in Action/Sci-Fi, and historical beer ads restricted to adult-oriented channels. Mixed and custom show rotations follow the preceding show.

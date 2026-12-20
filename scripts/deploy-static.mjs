@@ -18,7 +18,7 @@ const manifest = JSON.parse(await readFile(path.join(output, 'release-manifest.j
 const uploads = [];
 // Upload imported modules before the coordinator, then expose the new HTML.
 const uploadOrder = name => name === 'index.html' ? 2 : name === 'src/app.mjs' ? 1 : 0;
-for (const file of manifest.files.sort((a, b) => uploadOrder(a.name) - uploadOrder(b.name))) {
+for (const file of manifest.files.filter(file=>file.name!=='data/commercial-policy-v1.json').sort((a, b) => uploadOrder(a.name) - uploadOrder(b.name))) {
  const key = config.base.slice(1) + file.name;
  const result = await aws(['s3api', 'put-object', '--bucket', config.bucket, '--key', key, '--body', path.join(output, file.name),
   '--content-type', file.contentType, '--cache-control', /\.(?:mjs|css|html)$/.test(file.name) ? 'no-cache, max-age=0, must-revalidate' : 'public, max-age=300', '--metadata', `sha256=${file.sha256}`]);
