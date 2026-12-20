@@ -23,3 +23,5 @@ All 314 automated tests pass; syntax checks pass. Simulation against the full pr
 ## Release
 
 This branch is stacked on catalog PR #65, which preserves the existing content release. The currently deployed web includes newer application features than GitHub main; preserve them when applying the minimal web patch. Do not deploy a full static bundle from the old main branch. Native builds, RAG/Pensieve handoff and physical device testing remain separate.
+
+Web publication completed: the exact newer deployed app/domain sources were patched in place, preserving saved lineups and prior release notes. Five conditional S3 writes succeeded; all five public CDN files matched the reviewed bytes. Invalidation I2L96H9OFDEVQM4J57HGSJXA1N requested. Live browser confirmed 360 viewer collections and 14,423 items including all three commercial pools; automotive collection lists the nine source links. No shared manifest changes.
