@@ -4,6 +4,10 @@ User-visible changes to YATA web, Android and Arcade. Versioned dates use GitHub
 
 ## 0.8.23 — 2026-12-19 (web)
 
+- Shared commercial content service: 95 checked archival advertisements, with channel-aware routing for children’s programming, Action, Sci-Fi and adult-oriented channels. Policy and inventory refresh together from one validated revision.
+- Five added science-fiction series (Thunderbirds, Captain Scarlet and the Mysterons, Terrahawks, Fireball XL5 and Space Precinct) and three Midnight Matinee films (Battle Beyond the Stars, Dark Star and Buckaroo Banzai), with 98 checked full-length YouTube entries and four external Tubi links.
+- The web release includes saved lineups, the fullscreen controls drawer and conversational feedback intake. Older native clients need a new build for the commercial policy and interface changes.
+
 - Shared commercial content service (web): 95 checked archival spots, including De Beers, Seiko, Commodore, automotive and classic beer ads. Inventory and routing refresh together from a validated revision; existing native builds require an update to use it.
 - One bounded v1 feed, SHA-256 revision, validated/cached reader and per-program scheduling; older catalog manifests unchanged. Native bridge allowlist updated in source, new binaries pending.
 
