@@ -242,16 +242,54 @@ export function stationSource(episode) {
   return episode.sources.find(s => s.availability === 'verified' && s.provider !== 'tubi' && parseSourceUrl(s.url).kind === 'video') ?? null;
 }
 
-// The reserved commercial collection supplies breaks across every station scope.
-// User bumpers remain scoped to the selected program shows.
+// Older catalog clients retain the original global pool. A viewer-only overlay
+// activates audience-specific pools without changing the published master.
+const PRIME_TIME_ADS = 'vintage-prime-time-bumps';
+const CAR_ADS = 'vintage-auto-bumps';
+const BEER_ADS = 'vintage-beer-bumps';
+const THEMED_AD_IDS = new Set([PRIME_TIME_ADS,CAR_ADS,BEER_ADS]);
+const NICK_AD_SHOWS = new Set(['ycdtotv','turkey-tv','double-dare','out-control','salute-shorts','hey-dude','pete-pete']);
+const themedBreaks = catalog => catalog.shows.some(show=>THEMED_AD_IDS.has(show.id));
+const kidsProgram = show => show.channel==='cartoons'||show.channel==='nick'||NICK_AD_SHOWS.has(show.id);
+
 export function bumperPool(catalog, shows) {
-  const ids = new Set(shows.map(show => show.id)); ids.add(COMMERCIAL_SHOW_ID);
-  if(shows.some(show=>show.channel==='late-night'))ids.add('adult-swim-bumps');
-  if(shows.some(show=>show.channel==='cartoons'||show.channel==='nick'||['ycdtotv','turkey-tv','double-dare','out-control','salute-shorts','hey-dude','pete-pete'].includes(show.id)))ids.add('nickelodeon-bumps');
+  const scoped=shows.filter(show=>!THEMED_AD_IDS.has(show.id)&&show.id!==COMMERCIAL_SHOW_ID&&show.id!=='nickelodeon-bumps'&&show.id!=='adult-swim-bumps');
+  const ids = new Set(scoped.map(show=>show.id));
+  if(!themedBreaks(catalog)){
+    ids.add(COMMERCIAL_SHOW_ID);
+    if(scoped.some(show=>show.channel==='late-night'))ids.add('adult-swim-bumps');
+    if(scoped.some(kidsProgram))ids.add('nickelodeon-bumps');
+  }else if(scoped.length&&scoped.every(kidsProgram)){
+    ids.add(COMMERCIAL_SHOW_ID);ids.add('nickelodeon-bumps');
+  }else if(scoped.length&&scoped.every(show=>!kidsProgram(show))){
+    ids.add(PRIME_TIME_ADS);
+    if(scoped.every(show=>['action','scifi','seventies'].includes(show.channel)))ids.add(CAR_ADS);
+    // Historical alcohol spots are confined to explicitly adult-oriented
+    // programming categories; never use them for cartoons, Nick or game shows.
+    if(scoped.every(show=>['action','seventies','late-night','drama'].includes(show.channel)))ids.add(BEER_ADS);
+    if(scoped.every(show=>show.channel==='late-night'))ids.add('adult-swim-bumps');
+  }
   return catalog.shows.filter(show => ids.has(show.id)).flatMap(show => show.episodes
     .filter(episode => episode.kind === 'bumper' && parseDuration(episode.durationSeconds) !== null && stationSource(episode))
     .slice().sort((a, b) => a.season - b.season || a.number - b.number)
     .map(episode => ({ show, episode, source: stationSource(episode), duration: episode.durationSeconds })));
+}
+
+// Keep one deterministic cursor per eligible pool, not per episode. Mixed and
+// custom-show channels choose the pool from the preceding program, never the
+// aggregate channel scope. A missing themed pool yields no inappropriate fallback.
+function themedBreakPicker(catalog,options){
+  const cursors=new Map(), perShow=new Map();
+  return show=>{
+    let next=perShow.get(show.id);
+    if(!next){
+      const pool=bumperPool(catalog,[show]),key=pool.map(e=>e.episode.id).join(',');
+      next=cursors.get(key);
+      if(!next){next=createCommercialBreak(pool,{...options,scope:options.scope+':'+key});cursors.set(key,next);}
+      perShow.set(show.id,next);
+    }
+    return next();
+  };
 }
 
 export function buildSchedule(catalog, channel = catalog.settings.channel) {
@@ -262,15 +300,17 @@ export function buildSchedule(catalog, channel = catalog.settings.channel) {
     .map(episode => ({ show: s, episode, source: stationSource(episode), duration: episode.durationSeconds }));
   const queues = shows.map(s => entries(s).filter(e => e.episode.kind === 'episode'));
   const bumpers = bumperPool(catalog, shows);
-  if (activeRotation(catalog) === 'random') return randomRotation(queues, bumpers, { seed: scheduleSeed(catalog,channel), scope: `${channel}:${catalog.settings.streamShows?.join(',') || catalog.settings.streamShow || 'all'}`, storiesPerTurn: catalog.settings.storiesPerTurn ?? 1, orderedShowIds: SERIAL_SHOW_IDS, includeBumpers: catalog.settings.bumpers, commercialCount: catalog.settings.commercialCount ?? 1 });
+  const breakOptions={seed:scheduleSeed(catalog,channel),scope:`${channel}:${catalog.settings.streamShows?.join(',') || catalog.settings.streamShow || 'all'}`,commercialCount:catalog.settings.commercialCount??1};
+  const breakForShow=themedBreaks(catalog)?themedBreakPicker(catalog,breakOptions):undefined;
+  if (activeRotation(catalog) === 'random') return randomRotation(queues, bumpers, { seed: scheduleSeed(catalog,channel), scope: `${channel}:${catalog.settings.streamShows?.join(',') || catalog.settings.streamShow || 'all'}`, storiesPerTurn: catalog.settings.storiesPerTurn ?? 1, orderedShowIds: SERIAL_SHOW_IDS, includeBumpers: catalog.settings.bumpers, commercialCount: catalog.settings.commercialCount ?? 1, breakForShow });
   const result = [];
-  const nextBreak = createCommercialBreak(bumpers, { seed: scheduleSeed(catalog,channel), scope: `${channel}:${catalog.settings.streamShows?.join(',') || catalog.settings.streamShow || 'all'}:ordered`, commercialCount: catalog.settings.commercialCount ?? 1, randomize: false });
+  const nextBreak = themedBreaks(catalog)?themedBreakPicker(catalog,{...breakOptions,scope:breakOptions.scope+':ordered',randomize:false}):createCommercialBreak(bumpers, { ...breakOptions,scope:breakOptions.scope+':ordered',randomize:false });
   while (queues.some(q => q.length)) {
     for (const queue of queues) {
       if (!queue.length) continue;
       const first = queue.shift(); result.push(first);
       while (first.episode.group && queue[0]?.episode.group === first.episode.group) result.push(queue.shift());
-      if (catalog.settings.bumpers) result.push(...nextBreak());
+      if (catalog.settings.bumpers) result.push(...nextBreak(first.show));
     }
   }
   return result;

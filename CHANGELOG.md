@@ -2,6 +2,11 @@
 
 User-visible changes to YATA web, Android and Arcade. Versioned dates use GitHub release publication dates in UTC. Early web milestones are backfilled from repository history. Android downloads are debug-signed sideload prereleases; iOS/TestFlight is not released. Media availability can change.
 
+## Themed vintage commercial breaks — 2026-12-19 (web)
+
+- 33 decoded 1970s/1980s ad clips in three audience-specific pools; keep children’s ads in children’s programming, with car and general ads in Action/Sci-Fi, and historical beer ads restricted to adult-oriented channels. Mixed and custom show rotations follow the preceding show.
+- Themed pools are viewer-only; no shared catalog manifest changes. Older binaries retain the original behavior until rebuilt.
+
 ## Remote content update — 2026-12-19
 
 - 2026-12-19 remote content update: five new sci-fi series and three Midnight Matinee films, with 98 checked full-length YouTube videos and four external Tubi links. Reload or relaunch compatible clients; no new APK is required.
