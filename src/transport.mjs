@@ -1,5 +1,5 @@
 import{resolveEpisodeQueue}from'./episode-queue.mjs';
-import { buildSchedule, parseSourceUrl, stationSource, bumperPool, COMMERCIAL_SHOW_ID } from './domain.mjs';
+import { buildSchedule, opensOnYouTube, parseSourceUrl, stationSource, bumperPool, COMMERCIAL_SHOW_ID } from './domain.mjs';
 import { createCommercialBreak } from './shuffle.mjs';
 
 export function playbackTime(seconds) {
@@ -18,7 +18,10 @@ export function playbackQueue(catalog, active) {
   const show = catalog.shows.find(show => show.id === ownerShowId && show.id !== COMMERCIAL_SHOW_ID);
   if (!show) return [];
   const programs = show.episodes.filter(episode => episode.kind === 'episode').slice().sort((a, b) => a.season - b.season || a.number - b.number).flatMap(episode => {
-    const source = stationSource(episode) || episode.sources.find(source => source.provider !== 'tubi' && ['video', 'playlist'].includes(parseSourceUrl(source.url).kind));
+    // Keep link-only rows in the library without advancing a running show into them.
+    const checked = stationSource(episode);
+    if (!checked && (episode.sources.some(opensOnYouTube) || episode.group?.includes('sign-in required') || episode.group === 'Source unavailable')) return [];
+    const source = checked || episode.sources.find(source => source.provider !== 'tubi' && ['video', 'playlist'].includes(parseSourceUrl(source.url).kind));
     return source ? [{ show, episode, source }] : [];
   });
   if (!catalog.settings.bumpers) return programs;
@@ -51,6 +54,30 @@ export function playbackPosition(queue, index, ownerShowId = null) {
     ...(ownerShowId ? {ownerShowId} : {}),
   };
 }
+// Prefer a verified backup for the same episode. On a complete failure skip
+// the intervening break so a failed program never creates an ad-only loop.
+export function recoverPlayback(catalog, active, failures) {
+  if (!active || failures.size >= 4) return null;
+  const show = catalog.shows.find(s => s.id === active.showId);
+  const episode = show?.episodes.find(e => e.id === active.episodeId);
+  if (!episode) return null;
+  const backup = stationSource({...episode, sources: episode.sources.filter(s => !failures.has(s.url))});
+  if (backup) return {show, episode, source: backup, queuePosition: active.queuePosition};
+  let cursor = active;
+  const seen = new Set([episode.id]);
+  for (let i = 0; i < 12; i++) {
+    const next = adjacentPlayback(catalog, cursor, 1);
+    if (!next || seen.has(next.episode.id)) return null;
+    if (next.episode.kind === 'episode') {
+      const source = stationSource({...next.episode, sources: next.episode.sources.filter(s => !failures.has(s.url))});
+      if (source) return {...next, source};
+      seen.add(next.episode.id);
+    }
+    cursor = {...cursor, showId: next.show.id, episodeId: next.episode.id, queuePosition: next.queuePosition};
+  }
+  return null;
+}
+
 export function adjacentPlayback(catalog, active, direction) {
   if(active?.queueMode==='custom-queue'){const queue=resolveEpisodeQueue(catalog),index=queue.findIndex(e=>e.episode.id===active.episodeId),target=index+direction;if(index<0){if(direction===1&&active.queuePosition?.index>=queue.length)return null;const neighbor=queue.findIndex(e=>e.episode.id===(direction===1?active.queuePosition?.nextId:active.queuePosition?.previousId));return neighbor<0?null:{...queue[neighbor],queuePosition:playbackPosition(queue,neighbor)};}if(target<0||target>=queue.length)return null;return{...queue[target],queuePosition:playbackPosition(queue,target)};}
   if (!active || ![-1, 1].includes(direction)) return null;

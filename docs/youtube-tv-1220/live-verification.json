@@ -1,0 +1,38 @@
+{
+  "3": {
+    "hashVerified": "e33433dd4768b4e16034d5b4d678b487af4b1c679289a711099256ecfe5b4ff4",
+    "counts": {
+      "shows": 357,
+      "episodes": 14743,
+      "sources": 15509
+    },
+    "manualLinks": 564,
+    "byShow": {
+      "Jem and the Holograms": 63,
+      "Mighty Morphin Power Rangers (1993)": 145,
+      "Starsky & Hutch (1975)": 58,
+      "The Love Boat": 102,
+      "Who’s the Boss?": 196
+    },
+    "signIn": 97,
+    "checkedAt": "2026-12-21T01:37:07.162063+00:00"
+  },
+  "2": {
+    "hashVerified": "8fd5f558162b6515bd50f81675a4143cdb54a585a651fd2e8d943c5dfbf2f86f",
+    "counts": {
+      "shows": 357,
+      "episodes": 14743,
+      "sources": 15509
+    },
+    "manualLinks": 564,
+    "byShow": {
+      "Jem and the Holograms": 63,
+      "Mighty Morphin Power Rangers (1993)": 145,
+      "Starsky & Hutch (1975)": 58,
+      "The Love Boat": 102,
+      "Who’s the Boss?": 196
+    },
+    "signIn": 97,
+    "checkedAt": "2026-12-21T01:37:08.791688+00:00"
+  }
+}

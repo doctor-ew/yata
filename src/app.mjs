@@ -18,7 +18,7 @@ import{displayEpisodeTitle}from'./display-title.mjs';
 import {createLineupLink,parseLineupLink,applySharedLineup} from './lineup-share.mjs';
 import {createEpisodeInformation} from './episode-information-ui.mjs';
 import {CUSTOM_CHANNEL,customShows,isCustomChannel,createCustomChannel,tuneCustomChannel} from './custom-channel.mjs';
-import { browseEpisodes,browseLibrary,showGenres,playableEpisodes} from './library-browser.mjs';
+import { browseEpisodes,browseLibrary,showGenres,playableEpisodes,libraryCoverage,krofftLineup} from './library-browser.mjs';
 import {scheduleEpoch,remixLineups,mountLineupRemix,activeRotation} from './remix.mjs';
 import {installArcadeEntry,ARCADE_CHANNEL,readArcadeUnlock,saveArcadeUnlock} from './arcade-entry.mjs';
 import {mountMixControls} from './mix-controls.mjs';
@@ -37,12 +37,12 @@ import { createEpisodeLink, parseEpisodeLink, findSharedEpisode } from './share.
 import { markCommercialPreference } from './preferences.mjs';
 import { mountRetroEffects } from './retro-effects.mjs';
 import { mountWindowMode } from './window-mode.mjs';
-import { playbackTime, adjacentPlayback, playbackPosition, playbackQueue } from './transport.mjs';
+import { playbackTime, recoverPlayback, adjacentPlayback, playbackPosition, playbackQueue } from './transport.mjs';
 import { STARTER_PACK } from './starter-pack.mjs';
 import { youtubeEpisodes, mergeBatch, mergeLibraryBatch, discoveryRows, extendLibraryCatalog } from './bulk.mjs';
 import { CHANNELS, createSeed } from './catalog.mjs';
 import { parseSourceUrl, parseDuration, importArchive, validateCatalog, parseCatalogJson,
-  readCatalog, buildSchedule, schedulePosition, stationSource, timeLabel, MAX_IMPORT_BYTES, COMMERCIAL_SHOW_ID, STORAGE_KEY } from './domain.mjs';
+  readCatalog, buildSchedule, schedulePosition, stationSource, opensOnYouTube, timeLabel, MAX_IMPORT_BYTES, COMMERCIAL_SHOW_ID, STORAGE_KEY } from './domain.mjs';
 import { createVideoSession, createYouTubeSession } from './players.mjs';
 
 initializeAppearance();
@@ -153,7 +153,8 @@ async function queueFromBuddy(showId,position){
  if(result.followCurrent&&active){active.queueMode='custom-queue';const queue=resolveEpisodeQueue(catalog);active.queuePosition=playbackPosition(queue,queue.findIndex(e=>e.episode.id===active.episodeId));playbackLifecycle.save();}
  render();queueUi.render();return `${result.entry.show.title} · ${result.entry.episode.title} ${result.followCurrent?'will play after this episode.':position==='next'?'is first on Channel 00. Resume Channel 00 when you’re ready.':'was added to the end of Channel 00.'} Your queue is saved.`;
 }
-async function addGuideEpisode(selection,position){const chosen=guidePlayback(catalog,selection);if(!chosen||chosen.episode.kind!=='episode')return false;try{const bookmark=readPlaybackBookmark(storage,QUEUE_BOOKMARK);const afterEpisodeId=active?.queueMode==='custom-queue'?active.episodeId:bookmark?.episodeId;const next=queueEpisode(copyCatalog(),chosen,{position,afterEpisodeId});if(!await commitSettings(next))return false;render();queueUi.render();notify(position==='next'?'Saved to play next on channel 00. Current playback is unchanged.':'Added to the end of channel 00. Saved for your next visit.');return true;}catch(error){notify(error.message);return false;}}
+async function addGuideEpisode(selection,position){return addQueueEntry(guidePlayback(catalog,selection),position);}
+async function addQueueEntry(chosen,position){if(!chosen||chosen.episode.kind!=='episode')return false;try{const bookmark=readPlaybackBookmark(storage,QUEUE_BOOKMARK);const afterEpisodeId=active?.queueMode==='custom-queue'?active.episodeId:bookmark?.episodeId;const next=queueEpisode(copyCatalog(),chosen,{position,afterEpisodeId});if(!await commitSettings(next))return false;render();queueUi.render();notify(position==='next'?'Saved to play next on channel 00. Current playback is unchanged.':'Added to the end of channel 00. Saved for your next visit.');return true;}catch(error){notify(error.message);return false;}}
 async function playQueuedEpisode(episodeId=null){if(!ownerMode&&!publicCatalogReady)return false;if(!hasEpisodeQueue(catalog)){if(customShows(catalog)?.length){if(!await commitSettings(tuneCustomChannel(copyCatalog())))return false;stopPlayer();render();tuneLive();return true;}return false;}const next=tuneCustomChannel(copyCatalog());if(!await commitSettings(next))return false;const queue=resolveEpisodeQueue(catalog),bookmark=readPlaybackBookmark(storage,QUEUE_BOOKMARK);let index=queue.findIndex(e=>e.episode.id===(episodeId||bookmark?.episodeId));if(index<0)index=0;const entry=queue[index];if(!entry){notify('No checked episodes remain in this queue. Remove unavailable entries or add another episode.');return false;}const seconds=!episodeId&&bookmark?.episodeId===entry.episode.id?Math.min(bookmark.seconds,entry.duration-.1):0;stopPlayer();render();playEpisode(entry.show,entry.episode,entry.source,seconds,'start','custom-queue',playbackPosition(queue,index));return true;}
 const resumeButton=button('Resume last episode',async()=>{const saved=resolvePlaybackBookmark(catalog,readPlaybackBookmark(storage));if(!saved)return;if(saved.queueMode==='custom-queue'){await playQueuedEpisode();return;}playEpisode(saved.show,saved.episode,saved.source,saved.seconds,'start',saved.queueMode);},'button');resumeButton.id='resume-last-episode';resumeButton.hidden=true;$('standby').append(resumeButton);
 function renderResume(){const saved=resolvePlaybackBookmark(catalog,readPlaybackBookmark(storage));resumeButton.hidden=!saved||!!active;if(saved)resumeButton.textContent=`Resume ${saved.show.title} · ${playbackTime(saved.seconds)}`;}
@@ -353,6 +354,22 @@ function renderGuide() {
 
 function renderLibrary() {
   episodeSearch.render();
+  let krofft = $('play-krofft');
+  if (!krofft) {
+    krofft = button('Play Krofft lineup', async () => {
+      if (!ownerMode && !publicCatalogReady) return;
+      const lineup = krofftLineup(catalog,newMix(),Date.now()/1000);
+      if (!lineup) return;
+      try {
+        if (!await commitSettings(applySharedLineup(copyCatalog(),lineup))) return;
+        stopPlayer(); render(); location.hash = 'watch'; tuneLive();
+        $('player-shell').scrollIntoView({block:'center'});
+      } catch (error) { notify(error.message); }
+    });
+    krofft.id = 'play-krofft';
+    $('library-count').after(krofft);
+  }
+  krofft.hidden = !catalog.shows.some(s => s.id.startsWith('krofft-') && playableEpisodes(s));
   const filters={query:$('search').value,channel:$('library-channel')?.value||'all',genre:$('library-genre')?.value||'all',decade:$('library-decade')?.value||'all',availability:$('library-availability')?.value||'all',sort:$('library-sort')?.value||'title'};
   const all=catalog.shows.filter(s=>s.id!==MOVIE_SHOW_ID),shows=browseLibrary(all,libraryMetadata,filters);
   const movies=catalog.shows.find(s=>s.id===MOVIE_SHOW_ID),q=filters.query.trim().toLocaleLowerCase();
@@ -370,7 +387,7 @@ function renderLibrary() {
     if(info?.image){const img=element('img',null,'show-backdrop');img.src=info.image;img.alt='';img.loading='lazy';img.decoding='async';let retried=false;img.addEventListener('error',()=>{const fallback=info.imageFallback&&new URL(info.imageFallback,document.baseURI).href;if(!retried&&fallback&&fallback!==img.src){retried=true;img.src=fallback;return;}img.remove();art.classList.remove('has-art');});art.append(img);art.classList.add('has-art');if(info.imageRole==='title-art')art.classList.add('has-title-art');}
     const channel=CHANNELS.find(c=>c.id===show.channel);art.append(element('small',[info?.year,channel?.name].filter(Boolean).join(' · '),'art-kicker'));
     if(info?.logo){const logo=element('img',null,'show-logo');logo.src=info.logo;logo.alt='';logo.loading='lazy';logo.decoding='async';let retriedLogo=false;logo.addEventListener('error',()=>{const fallback=info.logoFallback&&new URL(info.logoFallback,document.baseURI).href;if(!retriedLogo&&fallback&&fallback!==logo.src){retriedLogo=true;logo.src=fallback;return;}logo.remove();art.append(element('strong',show.title,'art-title'));});art.append(logo);}else art.append(element('strong',show.title,'art-title'));
-    const live=playableEpisodes(show),count=show.episodes.length;let status=live?`${live} checked ${live===1?'episode':'episodes'}`:count?`${count} listed · no checked episodes`:'Wishlist · no episode sources';
+    const live=playableEpisodes(show),count=show.episodes.length;let status=libraryCoverage(show);
     if(show.id===COMMERCIAL_SHOW_ID||show.id.endsWith('-bumps'))status=`${count} break clips`;
     card.append(art,element('h3',show.title,'show-title'));
     if(info?.year||genres.length){const end=info?.ended?.slice(0,4),years=info?.year?(end&&end!==String(info.year)?`${info.year}–${end}`:String(info.year)):null;card.append(element('p',[years,genres.slice(0,2).join(' / ')].filter(Boolean).join(' · '),'show-library-meta'));}
@@ -432,11 +449,13 @@ function openShow(showId, preserveFilters = false) {
     const sources = element('div', null, 'sources');
     for (const source of e.sources) {
       const parsed = parseSourceUrl(source.url);
-      if (parsed.kind === 'external') sources.append(link(`Watch on ${providerName[source.provider]} ↗`, source.url, 'button small'));
+      const handoff = opensOnYouTube(source);
+      if (handoff) sources.append(link('Open in YouTube ↗', source.url, 'button small'));
+      else if (parsed.kind === 'external') sources.append(link(`Watch on ${providerName[source.provider]} ↗`, source.url, 'button small'));
       else sources.append(button(`▶ ${providerName[source.provider]}${parsed.kind === 'playlist' ? ' playlist' : ''}`, () => {
         $('show-dialog').close(); location.hash = 'watch'; playEpisode(show, e, source, 0, 'start'); $('watch').scrollIntoView();
       }));
-      if (parsed.kind !== 'external') sources.append(link('Original ↗', source.url, 'button small'));
+      if (parsed.kind !== 'external' && !handoff) sources.append(link('Original ↗', source.url, 'button small'));
       if (ownerMode && catalogStore.writable) sources.append(button('Remove source',async()=>{
         const next=copyCatalog(), current=next.shows.find(item=>item.id===show.id)?.episodes.find(item=>item.id===e.id);
         if (!current) return;
@@ -445,10 +464,21 @@ function openShow(showId, preserveFilters = false) {
       },'text-button'));
     }
     row.append(sources);
-    const statuses = e.sources.map(s => `${providerName[s.provider]}: ${parseSourceUrl(s.url).kind === 'external' ? `opens on ${providerName[s.provider]}` : s.availability === 'verified' ? 'source checked; availability may change' : 'playback not checked'}`);
+    const statuses = e.sources.map(s => `${providerName[s.provider]}: ${opensOnYouTube(s) || parseSourceUrl(s.url).kind === 'external' ? `opens on ${providerName[s.provider]}` : s.availability === 'verified' ? 'source checked; availability may change' : 'playback not checked'}`);
     row.append(element('p', statuses.join(' · ') || 'No sources attached', 'episode-meta'));
     const tools = element('div', null, 'episode-tools');
-    const shareSource = stationSource(e) || e.sources[0];
+    const checked = stationSource(e);
+    if (checked && e.kind === 'episode' && e.durationSeconds > 0) {
+      const queued = () => catalog.settings.customQueue?.some(ref => ref.episodeId === e.id);
+      const add = button('Add to Channel 00', async () => {
+        add.disabled = true;
+        if (await addQueueEntry({show, episode:e, source:checked}, 'end')) add.textContent = 'In Channel 00';
+        else add.disabled = false;
+      }, 'text-button');
+      if (queued()) { add.disabled = true; add.textContent = 'In Channel 00'; }
+      tools.append(add);
+    }
+    const shareSource = checked || e.sources[0];
     if (shareSource) tools.append(button('Share episode ↗', () => { void copyEpisodeLink(show, shareSource); }, 'text-button'));
     if (ownerMode && catalogStore.writable) tools.append(button('Edit details / add another source', () => openSource(show.id, e.id), 'text-button'));
     if (ownerMode && catalogStore.writable) tools.append(button('Remove item', async () => {
@@ -502,12 +532,13 @@ function tuningFeedback(){
 
 let episodeArtPromise;
 const episodeInformation=createEpisodeInformation({root:$('episode-information'),artwork:()=>episodeArtPromise??=fetch(new URL('../data/library-art.json',import.meta.url)).then(r=>r.json()).then(data=>data.shows)});
-let tuningTimer;
+let tuningTimer, startupTimer;
 function showTuningStatic(show){
  clearTimeout(tuningTimer);$('source-tuning-static').hidden=!show;
  if(show)tuningTimer=setTimeout(()=>{$('source-tuning-static').hidden=true;},12000);
 }
 function stopPlayer() {
+  clearTimeout(startupTimer);
   playbackLifecycle.save();sampleWatch();watchTracker.stop();watchDimensions=null;
   window.dispatchEvent(new Event('yata:playback-changed'));
   showTuningStatic(false);
@@ -528,7 +559,7 @@ function playerError(message, generation) {
   $('playback-state').textContent = 'PLAYBACK NEEDS ATTENTION';
 }
 
-function playEpisode(show, episode, source, offset = 0, mode = 'start', queueMode = mode === 'live' ? 'station' : 'show', queuePosition = null, autoPlay = true) {
+function playEpisode(show, episode, source, offset = 0, mode = 'start', queueMode = mode === 'live' ? 'station' : 'show', queuePosition = null, autoPlay = true, failures = new Set()) {
   if(!ownerMode&&!publicCatalogReady)return;
   stopPlayer();
   const generation = playerGeneration;
@@ -562,9 +593,42 @@ function playEpisode(show, episode, source, offset = 0, mode = 'start', queueMod
     }
   };
   const ended = () => { if (generation === playerGeneration){sampleWatch();advance(false);} };
-  const error = message => playerError(message, generation);
+  // Direct selections keep their Retry / Original controls. Scheduled playback
+  // recovers without treating a user pause or browser gesture prompt as a failure.
+  const continuous = autoPlay && (queueMode === 'station' || queueMode === 'custom-queue' || queuePosition != null);
+  let recovering = false;
+  const started = () => {
+    if (generation !== playerGeneration) return;
+    clearTimeout(startupTimer);
+    // Keep the retry budget for this chain even if a backup fails midstream.
+  };
+  const error = (message, reason) => {
+    if (generation !== playerGeneration || recovering) return;
+    clearTimeout(startupTimer);
+    if (!continuous || reason === 'interaction' || document.hidden || !navigator.onLine) {
+      playerError(message, generation);
+      return;
+    }
+    failures.add(source.url);
+    const next = recoverPlayback(catalog,active,failures);
+    if (!next) { playerError(message, generation); return; }
+    recovering = true;
+    analytics.record('play_error',watchDimensions || {});
+    queueMicrotask(() => {
+      if (generation !== playerGeneration) return;
+      const same = next.episode.id === episode.id;
+      notify(same ? 'Trying another source for this episode.' : 'Skipped an unavailable stream.');
+      playEpisode(next.show,next.episode,next.source,same ? Math.floor(transportState()?.currentTime || offset) : 0,
+        'start',queueMode,next.queuePosition,true,failures);
+    });
+  };
+  if (continuous && (source.provider === 'archive' || (source.provider === 'youtube' && !opensOnYouTube(source)))) startupTimer = setTimeout(() => {
+    if (generation === playerGeneration && !document.hidden) error('The stream did not start. Retry or open the original.');
+  }, 25000);
   if (source.provider === 'archive') {
     const video = element('video'); video.controls = true; video.playsInline = true; video.preload = 'metadata';
+    video.addEventListener('playing', started, {once:true});
+    video.addEventListener('pause', () => { if (generation === playerGeneration) clearTimeout(startupTimer); });
     video.setAttribute('aria-label', `${show.title}: ${episode.title}`);
     $('player-host').append(video);
     session = createVideoSession(video, { url: source.url, offset, onVerified: verified, onEnd: ended, onError: error });
@@ -577,12 +641,21 @@ function playEpisode(show, episode, source, offset = 0, mode = 'start', queueMod
     video.addEventListener('pause', () => { if (generation === playerGeneration){playbackLifecycle.save();markTimeShift();$('playback-state').textContent = 'PAUSED';} });
     episodeInformation.show(show,episode,source,video);
     if(autoPlay)session.play();
+  } else if (opensOnYouTube(source)) {
+    showTuningStatic(false);
+    const box = element('div', null, 'external-player');
+    box.append(element('h3', episode.title), element('p', 'This episode opens on YouTube. You may need to sign in.'),
+      link('Open in YouTube ↗', source.url, 'button primary'));
+    $('player-host').append(box);
+    $('playback-state').textContent = 'OPENS ON YOUTUBE';
   } else if (source.provider === 'youtube') {
     episodeInformation.show(show,episode,source,null);
     const holder = element('div'); $('player-host').append(holder);
     session = createYouTubeSession(holder, { source, offset, origin: location.origin, onVerified: verified, onEnd: ended, onError: error,
       onState: state => {
         if (generation !== playerGeneration) return;
+        if (state === 1) started();
+        if (state === 2) clearTimeout(startupTimer);
         showTuningStatic(state===3);sampleWatch(); document.dispatchEvent(new Event('yata:playback-state'));
         if (state === 1) { $('playback-state').textContent = 'PLAYING · YOUTUBE'; $('player-error').hidden = true; }
         if (state === 2){playbackLifecycle.save();markTimeShift();$('playback-state').textContent = 'PAUSED';}

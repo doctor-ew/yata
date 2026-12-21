@@ -243,6 +243,14 @@ export function saveCatalog(storage, catalog) {
   return valid;
 }
 
+// Link-only releases use a source ID prefix compatible with older catalog readers.
+// A subsequently verified video can return to the embedded player.
+export function opensOnYouTube(source) {
+  if (source.provider !== 'youtube' || source.availability !== 'unverified') return false;
+  const parsed = parseSourceUrl(source.url);
+  return parsed.kind === 'video' && source.id === 'yt-open-' + parsed.videoId;
+}
+
 export function stationSource(episode) {
   return episode.sources.find(s => s.availability === 'verified' && s.provider !== 'tubi' && parseSourceUrl(s.url).kind === 'video') ?? null;
 }

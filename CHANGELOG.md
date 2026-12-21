@@ -2,6 +2,24 @@
 
 User-visible changes to YATA web, Android and Arcade. Versioned dates use GitHub release publication dates in UTC. Early web milestones are backfilled from repository history. Android downloads are debug-signed sideload prereleases; iOS/TestFlight is not released. Media availability can change.
 
+## 0.8.25 — Krofft lineup and embedded episodes — 2026-12-21
+
+- Play the Sid and Marty Krofft lineup from Library, including H.R. Pufnstuf, Lidsville and Land of the Lost. Ten added shows bring 77 new episodes.
+- Checked YouTube videos can play inside YATA on the web and join automatic lineups. Add individual episodes to Channel 00 from Library. Links that failed playback checks stay out of rotation.
+- With continuous playback, YATA tries a checked backup or skips an unavailable stream. A request to press Play waits for you.
+- [Catalog checks and client coverage](docs/krofft-1220/README.md). Apple TV uses Archive video and YouTube handoff. Public Android distribution remains [on hold](docs/releases/ANDROID-SECURITY-HOLD.md).
+
+## 0.8.24 — YouTube episode links — 2026-12-20
+
+- Open in YouTube takes you to the original video for 564 manually selected links across five shows. These links stay out of automatic playback. Some episodes require sign-in.
+- Web and private Android build 35 use the new button. The tvOS client includes an Apple TV handoff screen with a phone QR code. See [Apple beta delivery](mobile/APPLE-TESTFLIGHT.md) for build status.
+- [Episode list and verification](docs/youtube-tv-1220/README.md). The Android public download remains on hold.
+
+## Shared YouTube links — 2026-12-20
+
+- Shared catalog update on December 20 added 353 entries and 211 alternate links for Who’s the Boss?, The Love Boat, Starsky & Hutch, Mighty Morphin Power Rangers and Jem and the Holograms. Use Original beside YouTube to watch manually. Some episodes require sign-in.
+- [Publication and verification](docs/youtube-tv-1220/README.md) cover the current and compatibility feeds. Apple TV can display the listings but cannot play the YouTube sources.
+
 ## Android distribution hold — 2026-12-20
 
 - Bitdefender reported a malicious-file detection for the 0.8.23 production debug APK. Do not install the flagged file or bypass device security. The verdict remains pending; see [the security hold and release recovery procedure](docs/releases/ANDROID-SECURITY-HOLD.md). No replacement APK has been approved.
