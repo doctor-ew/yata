@@ -1,6 +1,6 @@
 # YATA YouTube episode links · 20 December 2026
 
-The approved edition was [published](publication-receipt.json) on 20 December Eastern time. Both [public feeds](live-verification.json) passed the post-publication hash, count and source checks. The shared catalog changed. No web or app binary was deployed.
+The approved edition was [published](publication-receipt.json) on 20 December Eastern time. Both [public feeds](live-verification.json) passed the post-publication hash, count and source checks. The shared catalog changed. The catalog update preceded the [client rollout](../../CHANGELOG.md).
 
 | Series | New entries | Alternate sources |
 | --- | ---: | ---: |
@@ -16,10 +16,10 @@ YouTube listing and oEmbed checks confirm provider and title. In signed-out Chro
 
 209 previously verified Archive sources point to items marked unavailable, with one HTTP 403 video sample per affected item. Their URLs are retained as unverified attribution. No other show changes. Existing clients still expose Original links. The new Open in YouTube label requires the updated web or mobile client.
 
-## Verification
+## Catalog verification before the 0.8.24 client update
 
 The [base snapshot](https://doctorew.com/tv/data/catalogs/05e2656b4a8fcb372f9005d4693e41a21f07d62a5e2c49a0d017ade14ff34405.json) and a new output path are the two arguments to [the offline preparation script](../../scripts/prepare-youtube-tv.mjs). It checks both hashes and rejects another base. The local reproduction was byte-identical to the preview. Both current and compatibility publisher previews added 353 episodes and 564 sources with no deletions. The published edition has 357 collections, 14,743 entries and 15,509 sources.
 
 All 326 Node tests passed. The mobile web bundle built with the reviewed snapshot. A Chrome test of that local bundle compared all 564 episode handoff URLs with the crosswalk. External requests were blocked during this UI check. The playback samples above used separate live checks.
 
-The current tvOS catalog tests accepted the downloaded production snapshot. Apple TV still filters playback to verified Archive videos. The Android 0.8.23 build 34 catalog reader was matched against the installed private package and ran against the live feed on the Mac. It accepted all 564 links. Use Original beside YouTube in existing clients. Device playback remains untested.
+The 0.8.23 tvOS catalog tests accepted the downloaded production snapshot. Apple TV still filters playback to verified Archive videos. The Android 0.8.23 build 34 catalog reader was matched against the installed private package and ran against the live feed on the Mac. It accepted all 564 links. Use Original beside YouTube in existing clients. Device playback remains untested.

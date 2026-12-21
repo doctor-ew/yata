@@ -2,7 +2,9 @@
 
 ## Status
 
-**Public Android APK distribution is paused.** See [security hold and signing procedure](../docs/releases/ANDROID-SECURITY-HOLD.md). Android local test build, with an iOS project prepared from the same web interface. No app-store publication is configured. Android uses API 36 with a minimum API 24. The current Mac has command-line Android tools and JDK 21; full Xcode is not installed, so the iOS project has not been compiled or tested.
+0.8.24 adds Open in YouTube for manual episode links. The private Android update is version code 35. On Apple TV, choose Library and select a YouTube episode to open the universal link or scan the QR code on a phone. These links stay out of channel rotation.
+
+**Public Android APK distribution is paused.** See [security hold and signing procedure](../docs/releases/ANDROID-SECURITY-HOLD.md). Android uses API 36 with a minimum API 24. For iOS and tvOS, see [Apple beta delivery](APPLE-TESTFLIGHT.md).
 
 The app bundles the TV interface, real artwork and an integrity-checked catalog snapshot. Public catalog updates use a narrowly scoped native reader. A failed update falls back to the bundled snapshot. Video requires an internet connection and streams directly from its provider. Personal preferences remain on this device; they do not sync with the website.
 
@@ -21,7 +23,7 @@ npm run android:build
 
 Set `JAVA_HOME` to a JDK 21 installation and `ANDROID_HOME` to an Android SDK containing the platform/build packages required by `android/variables.gradle`. `build.mjs` reads the current public catalog and checks its SHA-256 before bundling it. It does not bundle video files, credentials, APK backups or Arcade runtimes.
 
-The generated APK is copied to `artifacts/YATA-0.8.23-android-debug.apk`. The Gradle output remains `android/app/build/outputs/apk/debug/app-debug.apk`. It is signed with the build machine’s Android debug key for local sideload testing only; do not publish debug builds. To build a non-installable release candidate, use `npm run android:candidate`. A different signing certificate prevents an in-place upgrade; rebuild on the original signing machine to preserve existing app data. Do not uninstall an existing installation merely to resolve a signing mismatch. Connect one Android device with USB debugging enabled, authorize the Mac, and run from this directory:
+The generated APK is copied to `artifacts/YATA-0.8.24-android-debug.apk`. The Gradle output remains `android/app/build/outputs/apk/debug/app-debug.apk`. It is signed with the build machine’s Android debug key for local sideload testing only; do not publish debug builds. To build a non-installable release candidate, use `npm run android:candidate`. A different signing certificate prevents an in-place upgrade; rebuild on the original signing machine to preserve existing app data. Do not uninstall an existing installation merely to resolve a signing mismatch. Connect one Android device with USB debugging enabled, authorize the Mac, and run from this directory:
 
 ```sh
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk
@@ -34,7 +36,7 @@ npm run sync
 npm run ios
 ```
 
-Choose a signing team in Xcode before installing on a physical iPhone. iOS compilation, simulator playback and device signing remain unverified.
+Choose a signing team in Xcode before installing on a physical iPhone. See the [build 5 checks](APPLE-TESTFLIGHT.md) for simulator coverage and remaining device tests.
 
 ## Native boundary
 
@@ -52,7 +54,7 @@ The most recent Android sideload release, now under security hold, is 0.8.23 (ve
 
 **More → Playback settings → Static** saves the static preference and suppresses both channel-change and loading snow. Sound has its own setting. Zero strength, reduced-motion and forced-color preferences suppress animated snow. Enter sends buddy chat; Shift+Enter inserts a newline, and Talk remains available.
 
-Catalog, artwork, Arcade metadata and companion presentation updates can arrive through validated feeds without an APK rebuild. Changes to native behavior or shared application code still require an updated package. For Apple builds, follow [the current handoff](../docs/apple/TONIGHT-HANDOFF.md); no TestFlight or tvOS build is verified here.
+Catalog, artwork, Arcade metadata and companion presentation updates can arrive through validated feeds without an APK rebuild. Changes to native behavior or shared application code still require an updated package. Follow [Apple beta delivery](APPLE-TESTFLIGHT.md) for current iOS and tvOS builds.
 
 ## Implementation history
 

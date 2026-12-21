@@ -2,6 +2,12 @@
 
 User-visible changes to YATA web, Android and Arcade. Versioned dates use GitHub release publication dates in UTC. Early web milestones are backfilled from repository history. Android downloads are debug-signed sideload prereleases; iOS/TestFlight is not released. Media availability can change.
 
+## 0.8.24 — YouTube episode links — 2026-12-20
+
+- Open in YouTube takes you to the original video for 564 manually selected links across five shows. These links stay out of automatic playback. Some episodes require sign-in.
+- Web and private Android build 35 use the new button. The tvOS client includes an Apple TV handoff screen with a phone QR code. See [Apple beta delivery](mobile/APPLE-TESTFLIGHT.md) for build status.
+- [Episode list and verification](docs/youtube-tv-1220/README.md). The Android public download remains on hold.
+
 ## Shared YouTube links — 2026-12-20
 
 - Shared catalog update on December 20 added 353 entries and 211 alternate links for Who’s the Boss?, The Love Boat, Starsky & Hutch, Mighty Morphin Power Rangers and Jem and the Holograms. Use Original beside YouTube to watch manually. Some episodes require sign-in.
