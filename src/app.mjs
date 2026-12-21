@@ -42,7 +42,7 @@ import { STARTER_PACK } from './starter-pack.mjs';
 import { youtubeEpisodes, mergeBatch, mergeLibraryBatch, discoveryRows, extendLibraryCatalog } from './bulk.mjs';
 import { CHANNELS, createSeed } from './catalog.mjs';
 import { parseSourceUrl, parseDuration, importArchive, validateCatalog, parseCatalogJson,
-  readCatalog, buildSchedule, schedulePosition, stationSource, timeLabel, MAX_IMPORT_BYTES, COMMERCIAL_SHOW_ID, STORAGE_KEY } from './domain.mjs';
+  readCatalog, buildSchedule, schedulePosition, stationSource, opensOnYouTube, timeLabel, MAX_IMPORT_BYTES, COMMERCIAL_SHOW_ID, STORAGE_KEY } from './domain.mjs';
 import { createVideoSession, createYouTubeSession } from './players.mjs';
 
 initializeAppearance();
@@ -432,11 +432,13 @@ function openShow(showId, preserveFilters = false) {
     const sources = element('div', null, 'sources');
     for (const source of e.sources) {
       const parsed = parseSourceUrl(source.url);
-      if (parsed.kind === 'external') sources.append(link(`Watch on ${providerName[source.provider]} ↗`, source.url, 'button small'));
+      const handoff = opensOnYouTube(source);
+      if (handoff) sources.append(link('Open in YouTube ↗', source.url, 'button small'));
+      else if (parsed.kind === 'external') sources.append(link(`Watch on ${providerName[source.provider]} ↗`, source.url, 'button small'));
       else sources.append(button(`▶ ${providerName[source.provider]}${parsed.kind === 'playlist' ? ' playlist' : ''}`, () => {
         $('show-dialog').close(); location.hash = 'watch'; playEpisode(show, e, source, 0, 'start'); $('watch').scrollIntoView();
       }));
-      if (parsed.kind !== 'external') sources.append(link('Original ↗', source.url, 'button small'));
+      if (parsed.kind !== 'external' && !handoff) sources.append(link('Original ↗', source.url, 'button small'));
       if (ownerMode && catalogStore.writable) sources.append(button('Remove source',async()=>{
         const next=copyCatalog(), current=next.shows.find(item=>item.id===show.id)?.episodes.find(item=>item.id===e.id);
         if (!current) return;
@@ -445,7 +447,7 @@ function openShow(showId, preserveFilters = false) {
       },'text-button'));
     }
     row.append(sources);
-    const statuses = e.sources.map(s => `${providerName[s.provider]}: ${parseSourceUrl(s.url).kind === 'external' ? `opens on ${providerName[s.provider]}` : s.availability === 'verified' ? 'source checked; availability may change' : 'playback not checked'}`);
+    const statuses = e.sources.map(s => `${providerName[s.provider]}: ${opensOnYouTube(s) || parseSourceUrl(s.url).kind === 'external' ? `opens on ${providerName[s.provider]}` : s.availability === 'verified' ? 'source checked; availability may change' : 'playback not checked'}`);
     row.append(element('p', statuses.join(' · ') || 'No sources attached', 'episode-meta'));
     const tools = element('div', null, 'episode-tools');
     const shareSource = stationSource(e) || e.sources[0];
@@ -577,6 +579,13 @@ function playEpisode(show, episode, source, offset = 0, mode = 'start', queueMod
     video.addEventListener('pause', () => { if (generation === playerGeneration){playbackLifecycle.save();markTimeShift();$('playback-state').textContent = 'PAUSED';} });
     episodeInformation.show(show,episode,source,video);
     if(autoPlay)session.play();
+  } else if (opensOnYouTube(source)) {
+    showTuningStatic(false);
+    const box = element('div', null, 'external-player');
+    box.append(element('h3', episode.title), element('p', 'This episode opens on YouTube. You may need to sign in.'),
+      link('Open in YouTube ↗', source.url, 'button primary'));
+    $('player-host').append(box);
+    $('playback-state').textContent = 'OPENS ON YOUTUBE';
   } else if (source.provider === 'youtube') {
     episodeInformation.show(show,episode,source,null);
     const holder = element('div'); $('player-host').append(holder);
