@@ -21,7 +21,11 @@ export function createVideoSession(video, { url, offset = 0, onEnd = () => {}, o
     async play() {
       if (disposed) return;
       try { await video.play(); }
-      catch { if (!disposed) onError('Playback needs your click. Use the player’s Play control, or Retry.'); }
+      catch (reason) {
+        if (disposed || failed || reason?.name === 'AbortError') return;
+        if (reason?.name === 'NotSupportedError') error();
+        else onError('Playback needs your click. Use the player’s Play control, or Retry.', 'interaction');
+      }
     },
     pause() { if (!disposed) video.pause(); },
     getState() { return { ready: !disposed && metadataReady && !failed, currentTime: Number(video.currentTime) || 0,
@@ -93,7 +97,7 @@ export function createYouTubeSession(host, { source, offset = 0, origin = global
       width: '100%', height: '100%', videoId: parsed.videoId, playerVars,
       events: {
         onReady: safe(event => { playerReady = true; event.target.playVideo(); }),
-        onAutoplayBlocked: safe(() => onError('YouTube needs a click. Press Play in the embedded player.')),
+        onAutoplayBlocked: safe(() => onError('YouTube needs a click. Press Play in the embedded player.', 'interaction')),
         onError: safe(event => { failed = true; onError(YOUTUBE_ERRORS[event.data] || 'YouTube playback failed. Retry or open the original source.'); }),
         onStateChange: safe(event => {
           onState(event.data);

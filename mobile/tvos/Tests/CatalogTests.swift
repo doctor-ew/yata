@@ -16,6 +16,15 @@ struct CatalogTests {
         let data = try Data(contentsOf: root.appendingPathComponent("catalog.json"))
         let catalog = try CatalogReader.decode(data, manifest: manifest)
         let channels = catalog.channelRegistry.channels
+        let stations = TVChannel.withKrofft(channels, shows: catalog.shows)
+        let krofft = TVChannel.playlist(TVChannel.krofft.id, shows: catalog.shows, channels: stations)
+        let expected = catalog.shows.filter(\.isKrofft).flatMap(\.episodes).filter { $0.kind == "episode" && $0.playableURL != nil }
+        if catalog.shows.contains(where: { $0.id.hasPrefix("krofft-") }) {
+            precondition(!krofft.isEmpty && Set(krofft.map(\.id)) == Set(expected.map(\.id)))
+            precondition(krofft.count == expected.count)
+            print("PASS: Krofft preset contains \(krofft.count) native episodes")
+        }
+        precondition(TVChannel.withKrofft(channels, shows: []).count == channels.count)
         precondition(channels.contains { $0.id == "game-shows" && $0.number == "11" })
         precondition(!TVChannel.playlist("game-shows", shows: catalog.shows, channels: channels).isEmpty)
         precondition(!catalog.channelRegistry.valid(for: Array(manifest.channelIds.reversed())))

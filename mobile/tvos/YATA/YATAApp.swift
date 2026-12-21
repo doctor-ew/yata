@@ -14,7 +14,10 @@ struct LibraryView: View {
     @State private var tab = "watch"
 
     var filteredShows: [Show] {
-        catalog.shows.filter { query.isEmpty || $0.title.localizedCaseInsensitiveContains(query) }
+        catalog.shows.filter {
+            query.isEmpty || $0.title.localizedCaseInsensitiveContains(query) ||
+            ($0.isKrofft && "Sid and Marty Krofft".localizedCaseInsensitiveContains(query))
+        }
             .sorted { $0.title.localizedStandardCompare($1.title) == .orderedAscending }
     }
 
@@ -70,7 +73,7 @@ struct WatchView: View {
                 Text("YATA").font(.headline)
                 Picker("Channel", selection: $selected) {
                     ForEach(catalog.channels) { channel in
-                        Text(channel.number).tag(channel.id).accessibilityLabel(channel.name)
+                        Text(channel.id == TVChannel.krofft.id ? "Krofft" : channel.number).tag(channel.id).accessibilityLabel(channel.name)
                     }
                 }.onChange(of: selected) { _, _ in tune() }
             }
@@ -108,20 +111,24 @@ struct WatchView: View {
             }
             guard !Task.isCancelled, active, player.currentItem === item else { return }
             if item.status != .failed && player.timeControlStatus == .paused { return }
-            if attempts.canSkip(playlistCount: playlist.count) {
-                index = (index + 1) % playlist.count
-                playCurrent()
-            } else {
-                player.pause()
-                playbackError = true
-            }
+            skipFailedItem()
         }
         .onReceive(NotificationCenter.default.publisher(for: .AVPlayerItemDidPlayToEndTime)) { notice in
             guard active, let item = notice.object as? AVPlayerItem, item === player.currentItem else { return }
             advance()
         }
         .onReceive(NotificationCenter.default.publisher(for: .AVPlayerItemFailedToPlayToEndTime)) { notice in
-            guard let item = notice.object as? AVPlayerItem, item === player.currentItem else { return }
+            guard active, let item = notice.object as? AVPlayerItem, item === player.currentItem else { return }
+            skipFailedItem()
+        }
+    }
+
+    private func skipFailedItem() {
+        if attempts.canSkip(playlistCount: playlist.count) {
+            index = (index + 1) % playlist.count
+            playCurrent()
+        } else {
+            player.pause()
             playbackError = true
         }
     }

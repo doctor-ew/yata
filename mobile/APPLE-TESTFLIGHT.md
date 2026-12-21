@@ -1,5 +1,11 @@
 # Apple beta delivery
 
+## iOS and tvOS 0.8.25 (7) — 2026-12-20
+
+Both internal-only uploads to [App Store Connect](https://appstoreconnect.apple.com/apps/6836149390/testflight) succeeded. Apple reported processing started at 21:19 Eastern for tvOS and 21:20 for iOS. Tester assignment and readiness remain unverified. The iPhone simulator loaded the channel screen. The Apple TV simulator displayed video from Cha-Ka in the Krofft preset. No physical Apple device was tested.
+
+The [catalog report](../docs/krofft-1220/README.md) covers the web transition test and native limits. The original checkout retains local evidence under `mobile/artifacts/YATA-Krofft-1220/` in `ios-upload.log`, `tvos-upload.log`, `iphone-loaded.png`, `tv-start.png`, `tv-play.png` and `tv-tests.log`.
+
 ## iOS and tvOS 0.8.24 (6) — 2026-12-20
 
 Xcode reported successful internal-only uploads of both builds to [Yet Another Television App](https://appstoreconnect.apple.com/apps/6836149390/testflight). Processing started at upload. Test availability and group assignment require a separate check. No external invitations or public beta submissions were sent.

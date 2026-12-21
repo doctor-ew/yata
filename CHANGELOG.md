@@ -2,6 +2,13 @@
 
 User-visible changes to YATA web, Android and Arcade. Versioned dates use GitHub release publication dates in UTC. Early web milestones are backfilled from repository history. Android downloads are debug-signed sideload prereleases; iOS/TestFlight is not released. Media availability can change.
 
+## 0.8.25 — Krofft lineup and embedded episodes — 2026-12-21
+
+- Play the Sid and Marty Krofft lineup from Library, including H.R. Pufnstuf, Lidsville and Land of the Lost. Ten added shows bring 77 new episodes.
+- Checked YouTube videos can play inside YATA on the web and join automatic lineups. Add individual episodes to Channel 00 from Library. Links that failed playback checks stay out of rotation.
+- With continuous playback, YATA tries a checked backup or skips an unavailable stream. A request to press Play waits for you.
+- [Catalog checks and client coverage](docs/krofft-1220/README.md). Apple TV uses Archive video and YouTube handoff. Public Android distribution remains [on hold](docs/releases/ANDROID-SECURITY-HOLD.md).
+
 ## 0.8.24 — YouTube episode links — 2026-12-20
 
 - Open in YouTube takes you to the original video for 564 manually selected links across five shows. These links stay out of automatic playback. Some episodes require sign-in.

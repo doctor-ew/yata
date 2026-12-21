@@ -13,7 +13,7 @@ test('Android release matches shared version and retains normal app identity',()
   assert.equal(lock.packages[''].version,version);
   assert.ok(gradle.includes('applicationId "com.doctorew.yata"'));
   assert.ok(gradle.includes('versionName "'+version+'"'));
-  assert.ok(gradle.includes('versionCode 35'));
+  assert.ok(gradle.includes('versionCode 36'));
   assert.ok(manifest.includes('android:scheme="yata"'));
   assert.ok(manifest.includes('${applicationId}.fileprovider'));
 });

@@ -9,6 +9,7 @@ struct Catalog: Decodable {
 }
 
 struct Show: Decodable, Identifiable {
+    var isKrofft: Bool { id == "land-lost" || id.hasPrefix("krofft-") }
     let id: String
     let title: String
     let channel: String
@@ -154,7 +155,10 @@ enum CatalogReader {
 final class CatalogStore: ObservableObject {
     @Published private var current: Catalog?
     var shows: [Show] { current?.shows ?? [] }
-    var channels: [TVChannel] { current?.channelRegistry.channels.sorted { $0.number < $1.number } ?? TVChannel.all }
+    var channels: [TVChannel] {
+        let stations = current?.channelRegistry.channels.sorted { $0.number < $1.number } ?? TVChannel.all
+        return TVChannel.withKrofft(stations, shows: shows)
+    }
     @Published var status = "Loading your television library…"
 
     func load() async {
@@ -200,6 +204,14 @@ struct TVChannel: Identifiable, Decodable {
         TVChannel(id: "scifi", number: "10", name: "Sci-Fi")
     ]
 
+    // A local preset keeps the shared catalog registry and station numbers intact.
+    static let krofft = TVChannel(id: "preset:krofft", number: "K", name: "Sid and Marty Krofft")
+    static func withKrofft(_ channels: [TVChannel], shows: [Show]) -> [TVChannel] {
+        guard shows.contains(where: { $0.id.hasPrefix("krofft-") && $0.episodes.contains { $0.playableURL != nil } }),
+              !channels.contains(where: { $0.id == krofft.id }) else { return channels }
+        return channels + [krofft]
+    }
+
     static func startup(last: String, shows: [Show], channels: [TVChannel] = all) -> String {
         !playlist(last, shows: shows, channels: channels).isEmpty ? last : "mixed"
     }
@@ -207,7 +219,8 @@ struct TVChannel: Identifiable, Decodable {
     static func playlist(_ channel: String, shows: [Show], channels: [TVChannel] = all) -> [Episode] {
         guard channels.contains(where: { $0.id == channel }) else { return [] }
         let queues = shows.filter {
-            (channel == "mixed" || $0.channel == channel) && $0.id != "vintage-commercials"
+            if channel == krofft.id { return $0.isKrofft }
+            return (channel == "mixed" || $0.channel == channel) && $0.id != "vintage-commercials"
         }.map { $0.episodes.filter { $0.kind == "episode" && $0.playableURL != nil } }
         var result: [Episode] = []
         for index in 0..<(queues.map(\.count).max() ?? 0) {
