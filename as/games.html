@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" data-shelf="adult-swim"><head>
+<!-- launcher-head -->
+<title>Adult Swim games · Doctor Ew</title>
+<style>
+body{background:#050505;color:white;font-family:Arial,sans-serif;--paper:white;--muted:#bbb;--line:#555;--orange:white}
+body header{flex-wrap:wrap}
+h1.archive{font:bold clamp(35px,7vw,90px)/1 Arial,sans-serif;letter-spacing:-.06em;margin:5vh 0;text-shadow:none;color:white;transform:none}
+.shelves{display:flex;gap:8px;flex-wrap:wrap}
+.shelves button,#machines button,#load-more{font:bold 15px Arial,sans-serif;background:#050505;color:white;border:1px solid white;padding:10px 15px;border-radius:0;box-shadow:none}
+.shelves .active,.shelves button:hover,#machines button:enabled:hover,#load-more:hover{background:white;color:black}
+#machines button:disabled{opacity:.55;cursor:default}
+.library-search #game-search{background:#171717;color:white;border:1px solid #777;border-radius:0}
+#machines{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,265px),1fr));gap:42px 24px;margin:2rem 0}
+#machines article{display:flex;flex-direction:column;gap:10px;overflow-wrap:anywhere;border-top:1px solid #666;padding-top:12px}
+#machines img{width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:#111}
+#machines h3{font-size:24px;line-height:1.05;letter-spacing:-.035em;margin:0}
+#machines p,#machines small{color:#bbb;margin:0}
+#machines p{margin-bottom:auto}
+</style></head>
+<body class="arcade-buddy-page">
+<header><a href="/as/">← [adult swim]</a><a href="/arcade/">Arcade &amp; cartridges ↗</a><a href="/tv/">YATA ↗</a></header>
+<main><h1 class="archive">[adult swim] games</h1>
+<nav class="shelves" aria-label="Game shelves">
+<button data-filter="all">All games <span></span></button>
+<button data-filter="athf">Aqua Teen Hunger Force <span></span></button>
+<button data-filter="needs-work">Workshop <span></span></button>
+</nav>
+<div class="library-search"><label for="game-search">SEARCH GAMES</label><input type="search" id="game-search" placeholder="Title, developer or show"><span id="match-count" role="status"></span></div>
+<a id="other-search" hidden></a>
+<p id="catalog-note" class="hint"></p>
+<section id="machines" aria-label="Adult Swim games"></section>
+<p id="empty-games" hidden>No games match that search.</p><button id="load-more" hidden>More games</button>
+<!-- credits-and-player -->
