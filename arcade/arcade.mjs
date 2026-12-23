@@ -21,10 +21,17 @@ function matchesTab(game,key){
 const text=(tag,value,className)=>{const node=document.createElement(tag);node.textContent=value;if(className)node.className=className;return node;};
 function card(game){const article=document.createElement('article');article.className='machine '+(game.theme||'archive-machine');article.dataset.category=game.category;const sign=text('div','','machine-sign');sign.append(text('span',game.tag||'ADULT SWIM · FLASH ARCHIVE'));if(game.cover){const img=document.createElement('img');img.src=game.cover;img.alt='';img.loading='lazy';img.className='game-cover';img.onerror=()=>img.remove();sign.append(img);}sign.append(text('b',game.title),text('p',game.review));const info=text('div','','machine-info');info.append(text('span',game.tag||'ADULT SWIM ARCHIVE','tag'),text('h3',game.title),text('p',game.description||[game.developer,game.publisher].filter(Boolean).join(' · ')));const button=text('button',game.status==='installed'?'PLAY ↗':'NEEDS RECOVERY');button.dataset.game=game.id;button.disabled=game.status!=='installed';button.addEventListener('click',()=>startGame(game,button));if(game.portIcon){const icon=document.createElement('img');icon.src=game.portIcon;icon.alt='Preservation build illustration';icon.className='port-icon';icon.loading='lazy';info.prepend(icon);}info.append(button,text('small',game.reason||game.review));if(game.originalFrame){const original=text('button','ARCHIVE BUILD ↗','phone-build');original.addEventListener('click',()=>launch(game.title+' · archive build','Original archive build; preservation controls and mods are on the main PLAY build.',game.originalFrame,original));info.append(original);}if(game.phone&&game.frame!==game.phone.frame){const phone=text('button','PHONE BUILD ↗','phone-build');phone.addEventListener('click',()=>launch(game.title+' · phone build','Modified build copied from your phone. Touch controls and mods are supplied by that preservation build.',game.phone.frame,phone));info.append(phone);}if(game.archiveNotes)info.append(text('small',game.archiveNotes));if(adultSwim){
   article.className='archive-game';
-  const cover=sign.querySelector('img');
-  if(cover)article.append(cover);
+  const screen=text('div',game.title,'screen');
+  screen.setAttribute('aria-hidden','true');
+  const cover=sign.querySelector('img.game-cover');
+  if(cover)screen.append(cover);
+  const details=document.createElement('details');
+  const title=info.querySelector('h3');
+  article.append(title,screen,text('div','','panel'),button);
+  button.setAttribute('aria-label',button.textContent+' '+game.title);
   info.querySelector('.tag').remove();
-  article.append(...info.children);
+  details.append(text('summary','Game info'),...info.children);
+  article.append(details);
   return article;
 }
 const topper=text('div',game.title,'machine-topper');const deck=text('div','','machine-deck');deck.setAttribute('aria-hidden','true');deck.innerHTML='<i class=mini-stick></i><span class=mini-buttons><i></i><i></i><i></i></span>';const coins=text('div','','coin-door');coins.setAttribute('aria-hidden','true');coins.innerHTML='<span>25¢</span><i></i><small>PUSH TO REJECT</small>';article.append(topper,sign,deck,info,coins);return article;}
@@ -33,6 +40,14 @@ function render(){
   const matches=g=>[g.title,g.developer,...(g.tags||[])].join(' ').toLowerCase().includes(query);
   const shelf=games.filter(g=>isSwim(g)===adultSwim);
   const shown=shelf.filter(g=>matchesTab(g,filter)&&matches(g));
+  const shuffle=$('shuffle');
+  if(shuffle){
+    const playable=shown.filter(g=>g.status==='installed');
+    shuffle.disabled=!playable.length;
+    shuffle.onclick=()=>{
+      if(playable.length)void startGame(playable[Math.floor(Math.random()*playable.length)],shuffle);
+    };
+  }
   $('machines').replaceChildren(...shown.slice(0,limit).map(card));
   if($('slot-card'))$('slot-card').hidden=filter==='needs-work'||!!query;
   $('match-count').textContent=`${shown.length} games · ${shown.filter(g=>g.status==='installed').length} installed`;

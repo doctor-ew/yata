@@ -20,6 +20,7 @@ test('collection build only emits the launchers, directory and controller',async
     for(const marker of ['id="game-dialog"','data-filter="athf"','Ruffle MIT license','buddy.mjs','href="/arcade/"'])assert.ok(page.includes(marker),marker);
     const directory=await readFile(path.join(out,'as/index.html'),'utf8');
     for(const html of [page,directory])assert.ok(html.includes('href="/shuttlebay/athflb/index.html"'));
+    assert.match(page,/id="shuffle" disabled/);
     assert.doesNotMatch(page,/cartridge-dialog|rel="manifest"/);
   }finally{await rm(tmp,{recursive:true,force:true});}
 });
