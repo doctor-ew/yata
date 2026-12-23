@@ -5,7 +5,7 @@ User-visible changes to YATA web, Android and Arcade. Versioned dates use GitHub
 ## Unreleased
 
 - Split Adult Swim games into `/as/games/` with an Aqua Teen Hunger Force filter. Channel 03 still opens the Arcade, with links and search across both collections. Existing game links use the same IDs and players.
-- Added an independent archive directory at `/as/` linking the games and Santana Tracker.
+- Added an independent archive directory at `/as/` linking the games, Santana Tracker and the original ATHF Low Bandwidth movie site. The Aqua Teen filter also links to the movie site.
 
 ## 0.8.25 — Krofft lineup and embedded episodes — 2026-12-21
 

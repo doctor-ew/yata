@@ -17,6 +17,7 @@ h1.archive{font:bold clamp(35px,7vw,90px)/1 Arial,sans-serif;letter-spacing:-.06
 #machines h3{font-size:24px;line-height:1.05;letter-spacing:-.035em;margin:0}
 #machines p,#machines small{color:#bbb;margin:0}
 #machines p{margin-bottom:auto}
+.shelves:not(:has([data-filter="athf"][aria-pressed="true"])) + .movie{display:none}
 </style></head>
 <body class="arcade-buddy-page">
 <header><a href="/as/">← [adult swim]</a><a href="/arcade/">Arcade &amp; cartridges ↗</a><a href="/tv/">YATA ↗</a></header>
@@ -26,6 +27,7 @@ h1.archive{font:bold clamp(35px,7vw,90px)/1 Arial,sans-serif;letter-spacing:-.06
 <button data-filter="athf">Aqua Teen Hunger Force <span></span></button>
 <button data-filter="needs-work">Workshop <span></span></button>
 </nav>
+<p class="movie"><a href="/shuttlebay/athflb/index.html">ATHF Colon Movie Film for Theaters · Low Bandwidth site ↗</a></p>
 <div class="library-search"><label for="game-search">SEARCH GAMES</label><input type="search" id="game-search" placeholder="Title, developer or show"><span id="match-count" role="status"></span></div>
 <a id="other-search" hidden></a>
 <p id="catalog-note" class="hint"></p>

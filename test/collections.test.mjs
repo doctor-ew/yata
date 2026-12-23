@@ -18,6 +18,8 @@ test('collection build only emits the launchers, directory and controller',async
     const page=await readFile(path.join(out,'as/games/index.html'),'utf8');
     assert.match(page,/Content-Security-Policy.*challenges.cloudflare.com.*<base href="\/arcade\/">/);
     for(const marker of ['id="game-dialog"','data-filter="athf"','Ruffle MIT license','buddy.mjs','href="/arcade/"'])assert.ok(page.includes(marker),marker);
+    const directory=await readFile(path.join(out,'as/index.html'),'utf8');
+    for(const html of [page,directory])assert.ok(html.includes('href="/shuttlebay/athflb/index.html"'));
     assert.doesNotMatch(page,/cartridge-dialog|rel="manifest"/);
   }finally{await rm(tmp,{recursive:true,force:true});}
 });
