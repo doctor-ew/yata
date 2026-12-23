@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-shelf="adult-swim"><head>
+<!-- launcher-head -->
+<title>Adult Swim Arcade · Doctor Ew</title>
+<style>
+body{background:#100e19;color:#fff6da;--paper:#fff6da;--muted:#c1bcd1;--line:#484358;--orange:#ffb547;--mint:#63f8d0}
+body header a:last-child{display:block}body header{flex-wrap:wrap;gap:16px;font:bold 13px monospace;letter-spacing:0}
+header a:first-child{margin-right:auto;font:bold 24px Arial,sans-serif;letter-spacing:-1.5px;color:white}
+header a:hover{color:var(--mint)}
+main .banner{position:relative;isolation:isolate;overflow:hidden;border:2px solid #756187;border-radius:12px;background:linear-gradient(#191528,#30203f);box-shadow:0 6px #08070c,inset 0 0 0 5px #12101a;padding:30px 6%;display:flex;align-items:center;justify-content:space-between}
+.banner:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(#aea0db50 1px,transparent 1px) 0 0/9px 9px;mask-image:linear-gradient(90deg,transparent,#000)}
+.banner h1{font:1000 italic clamp(56px,9.5vw,134px)/1 Arial,sans-serif;letter-spacing:-.065em;color:#fff3bf;text-shadow:0 .035em #fb9749,0 .07em #fa465c,0 .105em #ab2357,0 .14em #090711;margin:0 0 .27em -.035em}
+.banner p{margin:0;color:var(--mint);font:900 13px monospace;letter-spacing:.2em}
+#shuffle{background:#ffca52;color:#181120;border:2px solid #100e19;border-radius:7px;padding:12px 20px;box-shadow:0 4px #ae5827;font:900 15px monospace}
+#shuffle:enabled:hover{background:#ffe29a}
+#shuffle:active{transform:translateY(3px);box-shadow:none}
+#shuffle:disabled{opacity:.6}
+.banner svg{width:43%;max-width:470px;position:absolute;right:3%;z-index:-1}
+.controls,.shelves{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.controls{justify-content:space-between;margin:32px 0 15px;gap:16px}
+.shelves button,#load-more{font:bold 14px monospace;background:transparent;color:var(--paper);border:1px solid #726783;border-radius:6px;padding:12px}
+.shelves button.active,.shelves button:hover,#load-more:hover{color:#11101a;background:var(--mint);border-color:var(--mint)}
+.shelves span{opacity:.8}
+#game-search{background:#211e2e;border:1px solid #726783;color:white;border-radius:6px;min-width:0;width:min(100%,325px);padding:11px 15px}
+#game-search::placeholder{color:#c1bcd1}
+#match-count,#other-search,.movie{font:bold 13px monospace;color:var(--mint)}
+main:has([data-filter=athf][aria-pressed=false]) .movie{display:none}
+#machines{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:36px 24px;margin:20px 0}
+#machines article{--trim:#ff8651;display:flex;flex-direction:column;position:relative;border:3px solid var(--trim);border-radius:12px 12px 5px 5px;background:#242031;box-shadow:0 8px #07060b,inset 0 0 0 4px #100f19;overflow-wrap:anywhere;padding:0 12px 15px}
+#machines article:nth-child(4n+2){--trim:#64ebcf}
+#machines article:nth-child(4n+3){--trim:#ff79ac}
+#machines article:nth-child(4n){--trim:#b59aff}
+#machines article:hover,#machines article:focus-within{box-shadow:0 0 18px color-mix(in srgb,var(--trim) 30%,transparent)}
+#machines h3{order:-1;margin:0 -12px 8px;padding:5px 8px 8px;min-height:60px;display:grid;place-items:center;font:900 19px/1.05 Arial,sans-serif;letter-spacing:-.03em;text-align:center;background:linear-gradient(#fff6,transparent),var(--trim);color:#120e19;border-radius:8px 8px 0 0;border-bottom:5px solid #0d0c13}
+#machines .screen{position:relative;display:grid;place-items:center;background:#09080d;aspect-ratio:1.55;border:6px solid #0a090f;box-shadow:0 2px #59516b;border-radius:12px;overflow:hidden}
+#machines .screen img{position:absolute;width:100%;height:100%;object-fit:contain;background:#08070a}
+#machines .screen:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(#0001 0 1px,transparent 1px 4px);pointer-events:none}
+#machines .panel{margin:8px -16px 12px;height:31px;border:2px solid #090811;border-bottom:6px solid #090811;border-radius:5px;background:radial-gradient(circle at 18% 33%,#ff6574 5px,#721d42 6px,transparent 7px),linear-gradient(#d3d2e1,#68627a) calc(18% + 1px) 10px/4px 12px no-repeat,radial-gradient(circle at 70% 50%,var(--trim) 5px,#110f1c 6px 8px,transparent 9px),radial-gradient(circle at 80% 50%,var(--trim) 5px,#110f1c 6px 8px,transparent 9px),radial-gradient(circle at 90% 50%,var(--trim) 5px,#110f1c 6px 8px,transparent 9px),linear-gradient(#49425a,#302b42)}
+#machines button{padding:11px;border-radius:4px;border:0;color:#100e19;font:900 15px monospace;background:var(--trim);box-shadow:0 3px #08070e}
+#machines button:enabled:hover{background:#fff6da}
+#machines button:disabled{background:#aea8b6;cursor:default}
+#machines details{margin-top:12px;color:#d4cfe2;font:13px/1.4 monospace}
+#machines summary{cursor:pointer;text-align:center}
+#machines details>*:not(summary){display:block;margin:10px 0;width:100%}
+#machines .port-icon{display:none}
+#load-more{display:block;margin:auto}
+#load-more[hidden]{display:none}
+@media(max-width:1050px){#machines{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:780px){#machines{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}#game-search{width:100%}.banner svg{right:-5%}.banner p{font-size:10px}}
+@media(max-width:580px){
+ body header,body main{padding:14px}body header{font-size:11px;gap:8px}header a:first-child{font-size:19px}
+ main .banner{padding:21px 14px}.banner h1{font-size:12vw}.banner p{letter-spacing:.08em}.banner svg{width:52%;right:-10%;top:5%}
+ #shuffle{font-size:12px;padding:9px 12px}.controls{margin-top:25px;gap:12px}.shelves{gap:6px}.shelves button{padding:10px 8px;font-size:12px}
+ #machines article{padding:0 5px 12px}#machines h3{font-size:15px;margin:0 -5px 5px;min-height:62px}#machines .panel{margin:6px -9px 9px;background-size:auto,4px 12px,auto,auto,auto,auto}
+ #machines details{font-size:11px}#machines button{font-size:13px;padding:10px 3px}
+}
+</style></head>
+<body class="arcade-buddy-page">
+<header><a href="/as/">[adult swim]</a><a href="/arcade/">Arcade &amp; cartridges ↗</a><a href="/tv/">YATA ↗</a></header>
+<main>
+<section class="banner">
+<div><p>★ FREE PLAY ★</p><h1>ARCADE</h1>
+<button id="shuffle" disabled>▶ PLAY RANDOM</button></div>
+<svg viewBox="0 0 420 260" aria-hidden="true" shape-rendering="crispEdges">
+<path fill="#ff5789" d="M0 150 420 60v16L0 166z"/>
+<path fill="#ffbc50" d="M0 172 420 82v16L0 188z"/>
+<path fill="#62f4d1" d="M0 194 420 104v16L0 210z"/>
+<g transform="translate(64 0) rotate(9 142 140)" stroke="#100c21" stroke-width="8" stroke-linejoin="bevel">
+<path fill="#57458d" d="M28 175h229v46H28z"/>
+<path fill="#b2a2fa" d="M28 175 59 122h165l33 53z"/>
+<path fill="#231935" d="M65 155h82l-11-17H76z"/>
+<path fill="#e9e5ff" d="M94 60h24v86H94z"/>
+<path fill="#d52161" d="M77 24h58v10h12v14h8v39h-11v12h-14v9H81v-9H68V87H57V47h8V34h12z"/>
+<path fill="#ff5275" stroke="none" d="M82 28h48v11h10v30h-10v13H90v-7H69V46h13z"/>
+<path fill="#fff0c4" stroke="none" d="M81 44h12v-7h18v10H94v12H81z"/>
+<path fill="#ffb441" d="M173 132h38v21h-38z"/>
+<path stroke="#57f9d2" d="M48 197h58m11 0h18"/>
+</g>
+<path fill="#fff4b9" d="M64 39h7v11h11v7H71v11h-7V57H53v-7h11zm247-17h6v9h9v6h-9v9h-6v-9h-9v-6h9zm48 156h8v13h13v8h-13v13h-8v-13h-13v-8h13z"/>
+</svg>
+</section>
+<div class="controls">
+<nav class="shelves" aria-label="Game shelves">
+<button data-filter="all">All games <span></span></button>
+<button data-filter="athf">ATHF <span></span></button>
+<button data-filter="needs-work">Workshop <span></span></button>
+</nav>
+<input type="search" id="game-search" aria-label="Search games" placeholder="Search games, developers or shows">
+</div>
+<span id="match-count" role="status"></span>
+<p class="movie"><a href="/shuttlebay/athflb/index.html">ATHF Colon Movie Film for Theaters · Low Bandwidth site ↗</a></p>
+<a id="other-search" hidden></a>
+
+<section id="machines" aria-label="Adult Swim games"></section>
+<p id="empty-games" hidden>No games match that search.</p><button id="load-more" hidden>More games</button>
+<p id="catalog-note" role="status" class="hint"></p>
+<!-- credits-and-player -->

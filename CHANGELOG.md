@@ -2,6 +2,13 @@
 
 User-visible changes to YATA web, Android and Arcade. Versioned dates use GitHub release publication dates in UTC. Early web milestones are backfilled from repository history. Android downloads are debug-signed sideload prereleases; iOS/TestFlight is not released. Media availability can change.
 
+## Unreleased
+
+- Added a cabinet grid and Play Random to the Adult Swim arcade. Random play uses installed games matching the current shelf and search.
+
+- Split Adult Swim games into `/as/games/` with an Aqua Teen Hunger Force filter. Channel 03 still opens the Arcade, with links and search across both collections. Existing game links use the same IDs and players.
+- Added an independent archive directory at `/as/` linking the games, Santana Tracker and the original ATHF Low Bandwidth movie site. The Aqua Teen filter also links to the movie site.
+
 ## 0.8.25 — Krofft lineup and embedded episodes — 2026-12-21
 
 - Play the Sid and Marty Krofft lineup from Library, including H.R. Pufnstuf, Lidsville and Land of the Lost. Ten added shows bring 77 new episodes.
