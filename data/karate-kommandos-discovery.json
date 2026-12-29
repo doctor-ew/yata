@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "reviewedOn": "2026-12-28",
+  "showId": "karate-kommandos",
+  "title": "Chuck Norris: Karate Kommandos",
+  "proposedChannel": "cartoons",
+  "references": [
+    "https://www.bcdb.com/cartoons/1150-chuck-norris-karate-kommandos",
+    "https://tubitv.com/series/4821/chuck-norris-karate-kommandos",
+    "https://www.justwatch.com/us/tv-show/chuck-norris-karate-kommandos"
+  ],
+  "notes": [
+    "Tubi lists TV-Y7 but content unavailable. No authorized supported playable source confirmed; leave these episodes out of rotation."
+  ],
+  "episodes": [
+    {
+      "id": "karate-kommandos-01",
+      "number": 1,
+      "title": "Deadly Dolphin",
+      "airdate": "1986-09-15",
+      "sources": []
+    },
+    {
+      "id": "karate-kommandos-02",
+      "number": 2,
+      "title": "Target: Chuck Norris",
+      "airdate": "1986-09-16",
+      "sources": []
+    },
+    {
+      "id": "karate-kommandos-03",
+      "number": 3,
+      "title": "Terror Train",
+      "airdate": "1986-09-17",
+      "sources": []
+    },
+    {
+      "id": "karate-kommandos-04",
+      "number": 4,
+      "title": "Menace from Space",
+      "airdate": "1986-09-18",
+      "sources": []
+    },
+    {
+      "id": "karate-kommandos-05",
+      "number": 5,
+      "title": "Island of the Walking Dead",
+      "airdate": "1986-09-19",
+      "sources": []
+    }
+  ]
+}
