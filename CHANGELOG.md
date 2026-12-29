@@ -2,6 +2,11 @@
 
 User-visible changes to YATA web, Android and Arcade. Versioned dates use GitHub release publication dates in UTC. Early web milestones are backfilled from repository history. Android downloads are debug-signed sideload prereleases; iOS/TestFlight is not released. Media availability can change.
 
+## Shared catalog update — 2026-12-29 UTC
+
+- Added 31 Famous Classic Tales specials and all five Chuck Norris: Karate Kommandos episodes to Saturday Morning as wishlist listings. No new playable sources; these titles remain outside automatic rotation.
+- Both shared manifests verified; 369 collections, 14,856 entries, 15,602 sources. Existing recordings and commercial routing remain unchanged. The Powers of Matthew Star already has 22 entries and was not duplicated. [Publication receipt](docs/catalog-1228/publication-receipt.json).
+
 ## 0.8.25 — Krofft lineup and embedded episodes — 2026-12-21
 
 - Play the Sid and Marty Krofft lineup from Library, including H.R. Pufnstuf, Lidsville and Land of the Lost. Ten added shows bring 77 new episodes.
