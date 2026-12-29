@@ -1,0 +1,277 @@
+{
+  "version": 1,
+  "reviewedOn": "2026-12-25",
+  "showId": "famous-classic-tales",
+  "title": "Famous Classic Tales",
+  "proposedChannel": "cartoons",
+  "references": [
+    "https://www.thetvdb.com/series/344390-show/seasons/official/1",
+    "https://www.worldradiohistory.com/Archive-BC/BC-1970/1970-11-16-BC.pdf#page=32",
+    "https://www.bcdb.com/cartoons/2209-air-programs-international",
+    "https://en.wikipedia.org/wiki/Famous_Classic_Tales"
+  ],
+  "notes": [
+    "Chronological order; TVDB lists the final two in reverse date order. Kidnapped has conflicting October 1973 air dates; date omitted. Dates are research metadata only, not playback runtimes.",
+    "No supported authorized embedded sources verified. Prime listings are references only; do not treat their provider ratings as a series-wide rating or a guarantee of playback."
+  ],
+  "episodes": [
+    {
+      "id": "famous-classic-tales-01",
+      "number": 1,
+      "title": "Tales of Washington Irving",
+      "airdate": "1970-11-01",
+      "providerReferences": [
+        {
+          "url": "https://www.primevideo.com/-/es/detail/0U2KWCX4265E5ISKDH7H1QRE3T",
+          "status": "listing only; purchase/rental indicated; actual playback untested; TV-14 listed"
+        }
+      ],
+      "sources": []
+    },
+    {
+      "id": "famous-classic-tales-02",
+      "number": 2,
+      "title": "A Connecticut Yankee in King Arthur's Court",
+      "airdate": "1970-11-26",
+      "providerReferences": [],
+      "sources": []
+    },
+    {
+      "id": "famous-classic-tales-03",
+      "number": 3,
+      "title": "A Christmas Carol",
+      "airdate": "1970-12-13",
+      "providerReferences": [],
+      "sources": []
+    },
+    {
+      "id": "famous-classic-tales-04",
+      "number": 4,
+      "title": "The Legend of Robin Hood",
+      "airdate": "1971-11-14",
+      "providerReferences": [],
+      "sources": []
+    },
+    {
+      "id": "famous-classic-tales-05",
+      "number": 5,
+      "title": "Treasure Island",
+      "airdate": "1971-11-28",
+      "providerReferences": [],
+      "sources": []
+    },
+    {
+      "id": "famous-classic-tales-06",
+      "number": 6,
+      "title": "Travels of Marco Polo",
+      "airdate": "1972-01-01",
+      "providerReferences": [],
+      "sources": []
+    },
+    {
+      "id": "famous-classic-tales-07",
+      "number": 7,
+      "title": "Robinson Crusoe",
+      "airdate": "1972-11-23",
+      "providerReferences": [
+        {
+          "url": "https://www.primevideo.com/-/es/detail/0JMM48FQA4FLWEVFIFQSB7S9UE?tr=us",
+          "status": "listing only; availability varies; actual playback untested; TV-14 listed"
+        }
+      ],
+      "sources": []
+    },
+    {
+      "id": "famous-classic-tales-08",
+      "number": 8,
+      "title": "The Prince and the Pauper",
+      "airdate": "1972-11-26",
+      "providerReferences": [],
+      "sources": []
+    },
+    {
+      "id": "famous-classic-tales-09",
+      "number": 9,
+      "title": "The Count of Monte Cristo",
+      "airdate": "1973-09-23",
+      "providerReferences": [],
+      "sources": []
+    },
+    {
+      "id": "famous-classic-tales-10",
+      "number": 10,
+      "title": "Kidnapped",
+      "airdate": null,
+      "providerReferences": [],
+      "sources": []
+    },
+    {
+      "id": "famous-classic-tales-11",
+      "number": 11,
+      "title": "The Swiss Family Robinson",
+      "airdate": "1973-10-28",
+      "providerReferences": [],
+      "sources": []
+    },
+    {
+      "id": "famous-classic-tales-12",
+      "number": 12,
+      "title": "Twenty Thousand Leagues Under the Sea",
+      "airdate": "1973-11-22",
+      "providerReferences": [],
+      "sources": []
+    },
+    {
+      "id": "famous-classic-tales-13",
+      "number": 13,
+      "title": "The Three Musketeers",
+      "airdate": "1973-11-23",
+      "providerReferences": [],
+      "sources": []
+    },
+    {
+      "id": "famous-classic-tales-14",
+      "number": 14,
+      "title": "The Black Arrow",
+      "airdate": "1973-12-02",
+      "providerReferences": [],
+      "sources": []
+    },
+    {
+      "id": "famous-classic-tales-15",
+      "number": 15,
+      "title": "The Gentlemen of Titipu",
+      "airdate": "1974-01-15",
+      "providerReferences": [],
+      "sources": []
+    },
+    {
+      "id": "famous-classic-tales-16",
+      "number": 16,
+      "title": "Moby-Dick",
+      "airdate": "1975-01-01",
+      "providerReferences": [],
+      "sources": []
+    },
+    {
+      "id": "famous-classic-tales-17",
+      "number": 17,
+      "title": "The Mysterious Island",
+      "airdate": "1975-11-15",
+      "providerReferences": [],
+      "sources": []
+    },
+    {
+      "id": "famous-classic-tales-18",
+      "number": 18,
+      "title": "The Last of the Mohicans",
+      "airdate": "1975-11-27",
+      "providerReferences": [],
+      "sources": []
+    },
+    {
+      "id": "famous-classic-tales-19",
+      "number": 19,
+      "title": "Ivanhoe",
+      "airdate": "1975-11-27",
+      "providerReferences": [],
+      "sources": []
+    },
+    {
+      "id": "famous-classic-tales-20",
+      "number": 20,
+      "title": "From the Earth to the Moon",
+      "airdate": "1976-01-01",
+      "providerReferences": [],
+      "sources": []
+    },
+    {
+      "id": "famous-classic-tales-21",
+      "number": 21,
+      "title": "Off on a Comet",
+      "airdate": "1976-01-01",
+      "providerReferences": [],
+      "sources": []
+    },
+    {
+      "id": "famous-classic-tales-22",
+      "number": 22,
+      "title": "Master of the World",
+      "airdate": "1976-10-23",
+      "providerReferences": [],
+      "sources": []
+    },
+    {
+      "id": "famous-classic-tales-23",
+      "number": 23,
+      "title": "Davy Crockett on the Mississippi",
+      "airdate": "1976-11-20",
+      "providerReferences": [],
+      "sources": []
+    },
+    {
+      "id": "famous-classic-tales-24",
+      "number": 24,
+      "title": "A Journey to the Center of the Earth",
+      "airdate": "1977-11-13",
+      "providerReferences": [],
+      "sources": []
+    },
+    {
+      "id": "famous-classic-tales-25",
+      "number": 25,
+      "title": "Five Weeks in a Balloon",
+      "airdate": "1977-11-24",
+      "providerReferences": [],
+      "sources": []
+    },
+    {
+      "id": "famous-classic-tales-26",
+      "number": 26,
+      "title": "Black Beauty",
+      "airdate": "1978-10-28",
+      "providerReferences": [],
+      "sources": []
+    },
+    {
+      "id": "famous-classic-tales-27",
+      "number": 27,
+      "title": "Gulliver's Travels",
+      "airdate": "1979-11-18",
+      "providerReferences": [],
+      "sources": []
+    },
+    {
+      "id": "famous-classic-tales-28",
+      "number": 28,
+      "title": "The Adventures of Sinbad",
+      "airdate": "1979-11-23",
+      "providerReferences": [],
+      "sources": []
+    },
+    {
+      "id": "famous-classic-tales-29",
+      "number": 29,
+      "title": "Daniel Boone",
+      "airdate": "1981-11-27",
+      "providerReferences": [],
+      "sources": []
+    },
+    {
+      "id": "famous-classic-tales-30",
+      "number": 30,
+      "title": "Beauty and the Beast",
+      "airdate": "1983-11-25",
+      "providerReferences": [],
+      "sources": []
+    },
+    {
+      "id": "famous-classic-tales-31",
+      "number": 31,
+      "title": "The Adventures of Huckleberry Finn",
+      "airdate": "1984-11-23",
+      "providerReferences": [],
+      "sources": []
+    }
+  ]
+}
