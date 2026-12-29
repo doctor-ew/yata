@@ -1,0 +1,60 @@
+{
+  "publishedAt": "2026-12-29T02:17:16.827Z",
+  "type": "catalog metadata only",
+  "verified": true,
+  "manifestPaths": [
+    "data/published-catalog-v3-manifest.json",
+    "data/published-catalog-v2-manifest.json"
+  ],
+  "canonical": {
+    "baseRevision": "aac6187e13eaaf74e47d78ea8b0b030f9dc0857cb0c2525deb2c82e8a268ca27",
+    "revision": "34f371e94b5e7e5772e9f5715e2f06a00db68a7a84cd381a458a2ff9f0e2dfe1"
+  },
+  "compatibility": {
+    "baseRevision": "48eefc4508f0b90108f8dadadb7ff861054038387cac6f26c7746a96957db5c9",
+    "revision": "ea8a8b7191cb6209c96619c998a3d21a86dd62427f4aaced4902533c049a8c64"
+  },
+  "counts": {
+    "shows": 369,
+    "episodes": 14856,
+    "sources": 15602
+  },
+  "addedShows": [
+    {
+      "id": "famous-classic-tales",
+      "episodes": 31,
+      "playable": 0
+    },
+    {
+      "id": "karate-kommandos",
+      "episodes": 5,
+      "playable": 0
+    }
+  ],
+  "removedShows": 0,
+  "removedEpisodes": 0,
+  "removedSources": 0,
+  "changedExistingShows": 0,
+  "addedSources": 0,
+  "commercialPolicyChanged": false,
+  "tests": {
+    "nodePassed": 340,
+    "nodeFailed": 0,
+    "syntaxChecks": "passed",
+    "appleDeviceTests": "not run"
+  },
+  "invalidation": {
+    "id": "IEW21YCAKU8K9N8XY98HYQ6E59",
+    "status": "Completed"
+  },
+  "publicReadback": "Both manifest bodies matched reviewed manifests byte for byte; both public snapshot SHA-256 digests matched reviewed revisions.",
+  "mergeCommits": [
+    "5150e644df564190374d026d4083d0905f4fc0db",
+    "19ba3ded8455f91bc0705d6af9b832322dbc8cc8"
+  ],
+  "openIssues": [
+    73,
+    75
+  ],
+  "pensieve": "No authenticated remote Pensieve tool available; remote receipt pending."
+}
